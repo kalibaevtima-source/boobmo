@@ -433,20 +433,46 @@
       font-size: 14px;
       padding: 13px;
       border-radius: 10px;
-      margin-bottom: 8px;
+    }
+
+    .support-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .support-info {
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .support-handle {
+      display: block;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .support-sub {
+      color: var(--muted);
+      font-size: 11px;
     }
 
     .support-link {
-      display: block;
-      text-align: center;
       text-decoration: none;
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
       font-weight: 700;
-      font-size: 13px;
-      padding: 11px;
+      font-size: 12px;
+      padding: 10px 12px;
       border-radius: 10px;
+      white-space: nowrap;
     }
 
     .footer-note {
@@ -513,9 +539,16 @@
         <div class="cta-title" id="cta-title"></div>
         <div class="cta-text" id="cta-text"></div>
         <a class="cta-link" id="cta-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleCtaClick(event)"></a>
-        <a class="support-link" id="support-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()"></a>
       </div>
     </section>
+
+    <div class="support-card">
+      <div class="support-info">
+        <span class="support-handle">@mehmet_para</span>
+        <span class="support-sub" id="support-sub"></span>
+      </div>
+      <a class="support-link" id="support-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()"></a>
+    </div>
 
     <p class="footer-note" id="footer-note"></p>
   </div>
@@ -531,7 +564,8 @@
       amounts: [500, 1000, 2000, 5000],
       defaultAmount: 500,
       supportUrl: "https://t.me/mehmet_para",
-      supportText: "Destek Sohbeti (@mehmet_para)",
+      supportSub: "Sinyal ve yatırım desteği",
+      supportText: "Sohbete Git",
       redirectOnCta: false,
       winners: [
         { name: "Emre K.", city: "İstanbul", game: "Aviator", amount: "1.450 ₺", tag: "FTD", ago: "1 dk önce" },
@@ -637,6 +671,7 @@
       ctaLink.href = target;
       ctaLink.target = CONFIG.redirectOnCta ? "_self" : "_blank";
 
+      document.getElementById("support-sub").textContent = CONFIG.supportSub;
       const supportLink = document.getElementById("support-link");
       supportLink.textContent = CONFIG.supportText;
       supportLink.href = CONFIG.supportUrl;
