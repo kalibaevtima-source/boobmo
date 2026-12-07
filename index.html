@@ -25,36 +25,18 @@
     }
 
     @keyframes screenEnterNext {
-      from {
-        opacity: 0;
-        transform: translateX(26px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      from { opacity: 0; transform: translateX(26px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes screenEnterPrev {
-      from {
-        opacity: 0;
-        transform: translateX(-26px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      from { opacity: 0; transform: translateX(-26px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     @keyframes pulseDot {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
-      }
-      50% {
-        transform: scale(1.2);
-        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
-      }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
     }
 
     body {
@@ -116,9 +98,22 @@
       font-weight: 700;
     }
 
-    .badge.gold {
-      color: var(--gold);
+    .badge.gold { color: var(--gold); }
+
+    .stage-banner {
+      display: none;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #86efac;
+      justify-content: space-between;
+      align-items: center;
     }
+
+    .stage-banner.show { display: flex; }
 
     .step-indicator {
       display: grid;
@@ -151,17 +146,9 @@
       gap: 14px;
     }
 
-    .screen.active {
-      display: flex;
-    }
-
-    .screen.anim-next {
-      animation: screenEnterNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .screen.anim-prev {
-      animation: screenEnterPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .screen.active { display: flex; }
+    .screen.anim-next { animation: screenEnterNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .screen.anim-prev { animation: screenEnterPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     .timer-banner {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(34, 197, 94, 0.12));
@@ -254,21 +241,9 @@
       font-size: 12px;
     }
 
-    .feed-user {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .feed-meta {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .feed-win {
-      font-weight: 800;
-      color: var(--gold);
-      white-space: nowrap;
-    }
+    .feed-user { font-weight: 700; color: var(--text); }
+    .feed-meta { color: var(--muted); font-size: 11px; }
+    .feed-win { font-weight: 800; color: var(--gold); white-space: nowrap; }
 
     .mode-switch {
       display: grid;
@@ -279,6 +254,8 @@
       padding: 6px;
       border-radius: 12px;
     }
+
+    .mode-switch.hidden { display: none; }
 
     .mode-btn {
       border: none;
@@ -336,18 +313,8 @@
       background: rgba(34, 197, 94, 0.14);
     }
 
-    .game-name {
-      display: block;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-
-    .game-sub {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .game-name { display: block; font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+    .game-sub { display: block; font-size: 11px; color: var(--muted); }
 
     .amount-box {
       background: var(--card-2);
@@ -366,10 +333,7 @@
       margin-bottom: 8px;
     }
 
-    .amount-selected {
-      color: var(--gold);
-      font-weight: 800;
-    }
+    .amount-selected { color: var(--gold); font-weight: 800; }
 
     .amounts-grid {
       display: grid;
@@ -409,21 +373,9 @@
       margin-bottom: 6px;
     }
 
-    .profile-tag {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .profile-split {
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .amount-note {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .profile-tag { color: var(--accent); font-weight: 700; }
+    .profile-split { color: var(--gold); font-weight: 700; }
+    .amount-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
     .signal-card {
       background: var(--card-2);
@@ -465,18 +417,8 @@
       overflow: hidden;
     }
 
-    .signal-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .signal-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .signal-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .signal-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
     .btn-row {
       display: grid;
@@ -497,9 +439,7 @@
       transition: all 0.2s ease;
     }
 
-    .btn-back:hover {
-      border-color: var(--gold);
-    }
+    .btn-back:hover { border-color: var(--gold); }
 
     .btn-primary {
       width: 100%;
@@ -514,10 +454,7 @@
       transition: all 0.2s ease;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
-    }
+    .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
 
     .btn-secondary {
       width: 100%;
@@ -540,19 +477,8 @@
       padding: 14px;
     }
 
-    .cta-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .cta-text {
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
+    .cta-title { font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .cta-text { font-size: 13px; color: var(--text); line-height: 1.45; margin-bottom: 12px; }
 
     .cta-link {
       display: block;
@@ -584,18 +510,8 @@
       gap: 10px;
     }
 
-    .support-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 2px;
-    }
-
-    .support-desc {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .support-title { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
+    .support-desc { font-size: 11px; color: var(--muted); line-height: 1.35; }
 
     .support-btn {
       text-decoration: none;
@@ -619,11 +535,7 @@
       gap: 8px;
     }
 
-    .template-preview {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .template-preview { font-size: 11px; color: var(--muted); line-height: 1.35; }
 
     .copy-msg-btn {
       border: 1px solid var(--border);
@@ -656,13 +568,18 @@
       </div>
     </header>
 
+    <div class="stage-banner" id="stage-banner">
+      <span id="stage-banner-title"></span>
+      <span id="stage-banner-tag"></span>
+    </div>
+
     <div class="step-indicator">
       <div class="step-pill active" id="pill-1" onclick="goToScreen(1, 'prev')">1. Seçim</div>
       <div class="step-pill" id="pill-2" onclick="goToScreen(2, currentScreen > 2 ? 'prev' : 'next')">2. Sinyal Kartı</div>
       <div class="step-pill" id="pill-3" onclick="goToScreen(3, 'next')">3. Erişim</div>
     </div>
 
-    <!-- ЭКРАН 1: Выбор режима, игры, суммы + лента и таймер -->
+    <!-- ЭКРАН 1 -->
     <div class="screen active" id="screen-1">
       <div class="timer-banner">
         <div>
@@ -680,7 +597,7 @@
         <div class="feed-list" id="feed-list"></div>
       </section>
 
-      <div class="mode-switch">
+      <div class="mode-switch" id="mode-switch">
         <button class="mode-btn active" id="btn-ftd" onclick="setMode('ftd')">İlk Adım (FTD)</button>
         <button class="mode-btn" id="btn-rdp" onclick="setMode('rdp')">Devam Adımı (RDP)</button>
       </div>
@@ -706,7 +623,7 @@
       </section>
     </div>
 
-    <!-- ЭКРАН 2: Визуальная карточка сигнала -->
+    <!-- ЭКРАН 2 -->
     <div class="screen" id="screen-2">
       <section class="panel">
         <div class="section-title">Seçilen Adım ve Görsel Sinyal Önizlemesi</div>
@@ -734,7 +651,7 @@
       </section>
     </div>
 
-    <!-- ЭКРАН 3: Финальный CTA + поддержка @mehmet_para -->
+    <!-- ЭКРАН 3 -->
     <div class="screen" id="screen-3">
       <section class="panel">
         <div class="cta-box">
@@ -770,7 +687,7 @@
   <script>
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
     const SUPPORT_URL = "https://t.me/mehmet_para";
-    const STORAGE_KEY = "ali_hassan_tr_state_v2";
+    const STORAGE_KEY = "ali_hassan_tr_state_v3";
 
     const ART_SVGS = {
       aviator: `
@@ -868,6 +785,8 @@
       ],
       modes: {
         ftd: {
+          bannerTitle: "Yeni Üye Başlangıç Akışı Aktif",
+          bannerTag: "FTD • 1. Aşama",
           subtitle: "İlk yatırım (min. 500 ₺) sonrası sinyal erişim akışı",
           level: "Seviye 1 / 4",
           slotsText: "Aktif FTD Paketi: 4 / 12 slot",
@@ -882,6 +801,8 @@
           footer: "18+ • Sorumlu kullanım. Sinyaller yatırım sonrası @mehmet_para üzerinden sağlanır."
         },
         rdp: {
+          bannerTitle: "Mevcut Üye Devam Akışı Aktif",
+          bannerTag: "RDP • 2. Aşama",
           subtitle: "Devam yatırımı (min. 500 ₺) sonrası yeni sinyal akışı",
           level: "Seviye 2 / 4",
           slotsText: "Aktif RDP Paketi: 3 / 10 slot",
@@ -897,6 +818,10 @@
         }
       }
     };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const lockedStageParam = (urlParams.get("stage") || urlParams.get("mode") || "").toLowerCase();
+    const isStageLocked = lockedStageParam === "ftd" || lockedStageParam === "rdp";
 
     let currentMode = "ftd";
     let currentGame = CONFIG.games[0];
@@ -982,6 +907,7 @@
     function buildTargetUrl(baseUrl) {
       const params = new URLSearchParams(window.location.search);
       params.delete("mode");
+      params.delete("stage");
       params.set("step", currentMode);
       params.set("game", currentGame.id);
       params.set("amount", String(currentAmount));
@@ -1091,9 +1017,21 @@
       document.getElementById("btn-ftd").classList.toggle("active", currentMode === "ftd");
       document.getElementById("btn-rdp").classList.toggle("active", currentMode === "rdp");
 
+      const switchEl = document.getElementById("mode-switch");
+      const bannerEl = document.getElementById("stage-banner");
+      if (isStageLocked) {
+        switchEl.classList.add("hidden");
+        bannerEl.classList.add("show");
+        document.getElementById("stage-banner-title").textContent = m.bannerTitle;
+        document.getElementById("stage-banner-tag").textContent = m.bannerTag;
+      } else {
+        switchEl.classList.remove("hidden");
+        bannerEl.classList.remove("show");
+      }
+
       renderSignalCard();
       renderAmounts();
-      trackEvent("switch_step", { step: currentMode });
+      trackEvent("switch_step", { step: currentMode, locked: isStageLocked });
     }
 
     function nextSignalPreview() {
@@ -1139,17 +1077,32 @@
       }
     }
 
+    const paramGame = (urlParams.get("game") || "").toLowerCase();
+    if (paramGame) {
+      const foundGame = CONFIG.games.find(g => g.id === paramGame);
+      if (foundGame) currentGame = foundGame;
+    }
+
+    const paramAmount = Number(urlParams.get("amount"));
+    if (paramAmount >= 500) {
+      currentAmount = paramAmount;
+    }
+
     renderFeed();
     setInterval(renderFeed, 4000);
     updateTimer();
     setInterval(updateTimer, 1000);
     renderGames();
 
-    const urlMode = new URLSearchParams(window.location.search).get("mode");
-    const initialMode = urlMode === "rdp" || urlMode === "ftd"
-      ? urlMode
+    const initialMode = isStageLocked
+      ? lockedStageParam
       : (saved && (saved.mode === "rdp" || saved.mode === "ftd") ? saved.mode : "ftd");
     setMode(initialMode);
+
+    const initialStep = Number(urlParams.get("step"));
+    if (initialStep >= 1 && initialStep <= 3) {
+      goToScreen(initialStep, "next");
+    }
   </script>
 </body>
 </html>
