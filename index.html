@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALI HASSAN — Türkiye Erişim ve Analiz</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #1a2540;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --gold: #f59e0b;
+      --border: #273554;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .badge {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .badge.gold {
+      color: var(--gold);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .game-btn {
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .game-btn.active {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .game-name {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .game-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .amount-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .amount-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .amount-selected {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .amounts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .amount-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .amount-chip.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold);
+    }
+
+    .amount-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .status-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .status-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .signal-output {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.45;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .checklist li {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .cta-box {
+      display: none;
+      margin-top: 14px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .cta-box.show {
+      display: block;
+    }
+
+    .cta-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .cta-text {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .cta-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .support-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px;
+      border-radius: 10px;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" id="brand-title"></div>
+      <div class="badges">
+        <span class="badge gold" id="balance-badge"></span>
+        <span class="badge" id="level-badge"></span>
+      </div>
+    </header>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btn-ftd" onclick="setMode('ftd')">İlk Adım (FTD)</button>
+      <button class="mode-btn" id="btn-rdp" onclick="setMode('rdp')">Devam Adımı (RDP)</button>
+    </div>
+
+    <section class="panel">
+      <div class="section-title" id="mode-subtitle"></div>
+
+      <div class="games-grid" id="games-grid"></div>
+
+      <div class="amount-box">
+        <div class="amount-head">
+          <span id="amount-label"></span>
+          <span class="amount-selected" id="amount-selected"></span>
+        </div>
+        <div class="amounts-grid" id="amounts-grid"></div>
+        <div class="amount-note" id="amount-note"></div>
+      </div>
+
+      <div class="status-box">
+        <div class="status-head">
+          <span id="active-game-label"></span>
+          <span id="attempt-label"></span>
+        </div>
+        <div class="signal-output" id="signal-output"></div>
+      </div>
+
+      <ul class="checklist" id="checklist"></ul>
+
+      <button class="btn-primary" id="generate-btn" onclick="generateSignal()"></button>
+
+      <div class="cta-box" id="cta-box">
+        <div class="cta-title" id="cta-title"></div>
+        <div class="cta-text" id="cta-text"></div>
+        <a class="cta-link" id="cta-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleCtaClick(event)"></a>
+        <a class="support-link" id="support-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()"></a>
+      </div>
+    </section>
+
+    <p class="footer-note" id="footer-note"></p>
+  </div>
+
+  <script>
+    const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
+
+    const CONFIG = {
+      brand: "ALI HASSAN • TÜRKİYE",
+      balance: "30 ₺",
+      currency: "₺",
+      amounts: [100, 250, 500, 1000],
+      defaultAmount: 250,
+      supportUrl: "https://t.me/your_support_or_chat",
+      supportText: "Sohbete Dön / Destek Al",
+      redirectOnCta: false,
+      idlePrompt: "Strateji önerisi almak için butona dokunun.",
+      games: [
+        { id: "aviator", name: "Aviator", sub: "Çarpan takibi", tips: ["1.45x - 1.75x kademeli çıkış", "Seri sonrası temkinli başlangıç"] },
+        { id: "mines", name: "Mines 5x5", sub: "Alan seçimi", tips: ["İlk 3 güvenli kare odağı", "Tek seri içinde limit kontrolü"] },
+        { id: "apple", name: "Apple Fortune", sub: "Adım planı", tips: ["İlk 2 satırda sabit tempo", "Hedef kademede durma kuralı"] },
+        { id: "penalty", name: "Penalty", sub: "Köşe senaryosu", tips: ["Sol / sağ dönüşümlü plan", "Düşük bakiye ile test adımı"] }
+      ],
+      modes: {
+        ftd: {
+          subtitle: "Yeni başlayanlar için ilk adım ve temel erişim akışı",
+          level: "Seviye 1 / 4",
+          maxAttempts: 2,
+          amountLabel: "İlk adım bütçesi (TRY)",
+          amountNote: "Seçtiğiniz tutar adımlı başlangıç planı için referans olarak kaydedilir.",
+          generateText: "Öneri Oluştur",
+          checklist: [
+            "1. Oyun modunu ve bütçe adımını seçin.",
+            "2. Hazır bağlantıya geçip ilk adımı tamamlayın."
+          ],
+          ctaTitle: "İlk Erişim ve Aktivasyon Adımı",
+          ctaText: "İlk adımı tamamlamak ve güncel erişimi açmak için bağlantıya geçin.",
+          ctaButton: "İlk Adıma Geç (FTD)",
+          ctaUrl: REF_URL,
+          showCtaImmediately: false,
+          footer: "18+ • Sorumlu kullanım. Sayfa bilgilendirme ve adım yönlendirmesi amaçlıdır."
+        },
+        rdp: {
+          subtitle: "İlk adımı tamamlayanlar için devam ve seviye güncelleme akışı",
+          level: "Seviye 2 / 4",
+          maxAttempts: 2,
+          amountLabel: "Devam adımı bütçesi (TRY)",
+          amountNote: "Mevcut hesabınız için devam adımı ve limit planını seçin.",
+          generateText: "Devam Planı Oluştur",
+          checklist: [
+            "1. Mevcut hesabınızın aktif olduğunu doğrulayın.",
+            "2. Yeni aşama için devam bağlantısını açın."
+          ],
+          ctaTitle: "Devam Adımı ve Güncel Erişim (RDP)",
+          ctaText: "Önceki adımı tamamladıysanız güncel devam akışına geçmek için bağlantıyı açın.",
+          ctaButton: "Devam Adımına Geç (RDP)",
+          ctaUrl: REF_URL,
+          showCtaImmediately: true,
+          footer: "18+ • Sorumlu kullanım. Devam akışı yalnızca mevcut kullanıcılar içindir."
+        }
+      }
+    };
+
+    let currentMode = "ftd";
+    let currentGame = CONFIG.games[0];
+    let currentAmount = CONFIG.defaultAmount;
+    let attempts = 0;
+
+    function trackEvent(eventName, payload = {}) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: eventName, ...payload });
+      if (typeof window.fbq === "function") {
+        window.fbq("trackCustom", eventName, payload);
+      }
+    }
+
+    function buildTargetUrl(baseUrl) {
+      const params = new URLSearchParams(window.location.search);
+      params.delete("mode");
+      params.set("step", currentMode);
+      params.set("game", currentGame.id);
+      params.set("amount", String(currentAmount));
+
+      const query = params.toString();
+      if (!query) return baseUrl;
+      return baseUrl + (baseUrl.includes("?") ? "&" : "?") + query;
+    }
+
+    function refreshLinks() {
+      const target = buildTargetUrl(CONFIG.modes[currentMode].ctaUrl);
+      const ctaLink = document.getElementById("cta-link");
+      ctaLink.href = target;
+      ctaLink.target = CONFIG.redirectOnCta ? "_self" : "_blank";
+
+      const supportLink = document.getElementById("support-link");
+      supportLink.textContent = CONFIG.supportText;
+      supportLink.href = buildTargetUrl(CONFIG.supportUrl);
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("games-grid");
+      grid.innerHTML = CONFIG.games.map(g => `
+        <button class="game-btn ${g.id === currentGame.id ? "active" : ""}" onclick="selectGame('${g.id}')">
+          <span class="game-name">${g.name}</span>
+          <span class="game-sub">${g.sub}</span>
+        </button>
+      `).join("");
+      document.getElementById("active-game-label").textContent = currentGame.name;
+      refreshLinks();
+    }
+
+    function renderAmounts() {
+      const grid = document.getElementById("amounts-grid");
+      grid.innerHTML = CONFIG.amounts.map(val => `
+        <button class="amount-chip ${val === currentAmount ? "active" : ""}" onclick="selectAmount(${val})">
+          ${val} ${CONFIG.currency}
+        </button>
+      `).join("");
+      document.getElementById("amount-selected").textContent = `${currentAmount} ${CONFIG.currency}`;
+      refreshLinks();
+    }
+
+    function selectGame(id) {
+      currentGame = CONFIG.games.find(g => g.id === id) || CONFIG.games[0];
+      trackEvent("select_game", { step: currentMode, game: currentGame.id });
+      renderGames();
+    }
+
+    function selectAmount(val) {
+      currentAmount = val;
+      trackEvent("select_amount", { step: currentMode, amount: currentAmount, currency: "TRY" });
+      renderAmounts();
+    }
+
+    function setMode(mode) {
+      currentMode = CONFIG.modes[mode] ? mode : "ftd";
+      attempts = 0;
+
+      const m = CONFIG.modes[currentMode];
+      document.getElementById("brand-title").textContent = CONFIG.brand;
+      document.getElementById("balance-badge").textContent = CONFIG.balance;
+      document.getElementById("level-badge").textContent = m.level;
+      document.getElementById("mode-subtitle").textContent = m.subtitle;
+      document.getElementById("amount-label").textContent = m.amountLabel;
+      document.getElementById("amount-note").textContent = m.amountNote;
+      document.getElementById("generate-btn").textContent = m.generateText;
+      document.getElementById("cta-title").textContent = m.ctaTitle;
+      document.getElementById("cta-text").textContent = m.ctaText;
+      document.getElementById("footer-note").textContent = m.footer;
+      document.getElementById("cta-link").textContent = m.ctaButton;
+
+      document.getElementById("checklist").innerHTML = m.checklist
+        .map(item => `<li>${item}</li>`)
+        .join("");
+
+      document.getElementById("btn-ftd").classList.toggle("active", currentMode === "ftd");
+      document.getElementById("btn-rdp").classList.toggle("active", currentMode === "rdp");
+      document.getElementById("cta-box").classList.toggle("show", Boolean(m.showCtaImmediately));
+      document.getElementById("signal-output").textContent = CONFIG.idlePrompt;
+
+      updateAttemptsLabel();
+      renderAmounts();
+      trackEvent("switch_step", { step: currentMode });
+    }
+
+    function updateAttemptsLabel() {
+      const max = CONFIG.modes[currentMode].maxAttempts;
+      document.getElementById("attempt-label").textContent = `Deneme: ${attempts} / ${max}`;
+    }
+
+    function generateSignal() {
+      const max = CONFIG.modes[currentMode].maxAttempts;
+      if (attempts >= max) {
+        document.getElementById("cta-box").classList.add("show");
+        return;
+      }
+
+      attempts += 1;
+      updateAttemptsLabel();
+
+      const tips = currentGame.tips;
+      const tip = tips[(attempts - 1) % tips.length];
+      document.getElementById("signal-output").textContent =
+        `${currentGame.name} (${currentAmount} ${CONFIG.currency}): ${tip}`;
+
+      trackEvent("generate_tip", {
+        step: currentMode,
+        game: currentGame.id,
+        amount: currentAmount,
+        attempt: attempts
+      });
+
+      if (attempts >= max) {
+        document.getElementById("cta-box").classList.add("show");
+      }
+    }
+
+    function handleCtaClick(event) {
+      refreshLinks();
+      const url = document.getElementById("cta-link").href;
+      trackEvent("click_cta", {
+        step: currentMode,
+        game: currentGame.id,
+        amount: currentAmount,
+        url
+      });
+      if (CONFIG.redirectOnCta) {
+        event.preventDefault();
+        window.location.assign(url);
+      }
+    }
+
+    function handleSupportClick() {
+      refreshLinks();
+      trackEvent("click_support", { step: currentMode, game: currentGame.id });
+    }
+
+    renderGames();
+    const initialParam = new URLSearchParams(window.location.search).get("mode");
+    setMode(initialParam === "rdp" ? "rdp" : "ftd");
+  </script>
+</body>
+</html>
