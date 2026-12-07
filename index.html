@@ -6,15 +6,15 @@
   <title>ALI HASSAN — Türkiye Erişim ve Analiz</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card-2: #1a2540;
+      --bg: #060b16;
+      --card: rgba(15, 25, 46, 0.82);
+      --card-2: rgba(23, 37, 66, 0.78);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #9fb0c9;
       --accent: #22c55e;
       --accent-hover: #16a34a;
       --gold: #f59e0b;
-      --border: #273554;
+      --border: rgba(148, 163, 184, 0.18);
     }
 
     * {
@@ -25,7 +25,14 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 60%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -43,6 +50,7 @@
 
     .topbar {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
@@ -51,6 +59,7 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
@@ -80,9 +89,11 @@
 
     .feed-box {
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
     }
 
     .feed-head {
@@ -150,6 +161,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       background: var(--card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       padding: 6px;
       border-radius: 12px;
@@ -174,9 +186,11 @@
 
     .panel {
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
 
     .section-title {
@@ -206,7 +220,7 @@
 
     .game-btn.active {
       border-color: var(--accent);
-      background: rgba(34, 197, 94, 0.12);
+      background: rgba(34, 197, 94, 0.14);
     }
 
     .game-name {
@@ -253,7 +267,7 @@
 
     .amount-chip {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: rgba(6, 11, 22, 0.7);
       color: var(--text);
       padding: 8px 4px;
       border-radius: 8px;
@@ -265,7 +279,7 @@
 
     .amount-chip.active {
       border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.16);
+      background: rgba(245, 158, 11, 0.18);
       color: var(--gold);
     }
 
@@ -275,96 +289,57 @@
       line-height: 1.4;
     }
 
-    .game-stage {
-      display: none;
+    .signal-card {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
-    .game-stage.show {
-      display: block;
-    }
-
-    .stage-top {
+    .signal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
       font-size: 12px;
       color: var(--muted);
-    }
-
-    .multiplier-box {
-      text-align: center;
-      padding: 14px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
       margin-bottom: 10px;
     }
 
-    .multiplier-val {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .mines-board {
+    .signal-visual-wrap {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .mine-cell {
-      height: 40px;
-      border-radius: 8px;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: rgba(6, 11, 22, 0.72);
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .mine-cell.safe {
-      border-color: var(--accent);
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-    }
-
-    .choice-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .choice-btn {
+      border-radius: 12px;
       padding: 10px;
-      border-radius: 8px;
+    }
+
+    .signal-art {
+      width: 112px;
+      height: 84px;
+      border-radius: 10px;
+      background: #0b1324;
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
-    .stage-log {
-      font-size: 13px;
-      font-weight: 700;
+    .signal-title {
+      font-size: 14px;
+      font-weight: 800;
       color: var(--text);
-      min-height: 20px;
+      margin-bottom: 4px;
     }
 
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
+    .signal-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     .btn-primary {
@@ -374,8 +349,8 @@
       background: var(--accent);
       color: #052e16;
       font-weight: 800;
-      font-size: 14px;
-      padding: 13px;
+      font-size: 15px;
+      padding: 14px;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -385,22 +360,11 @@
       color: #ffffff;
     }
 
-    .btn-secondary {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 13px 14px;
-      cursor: pointer;
-    }
-
     .cta-box {
       display: none;
       margin-top: 14px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.48);
       border-radius: 14px;
       padding: 14px;
     }
@@ -435,9 +399,10 @@
       border-radius: 10px;
     }
 
-    .support-card {
+    .support-banner {
       background: var(--card);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 158, 11, 0.48);
       border-radius: 14px;
       padding: 12px 14px;
       display: flex;
@@ -446,29 +411,24 @@
       gap: 10px;
     }
 
-    .support-info {
-      font-size: 12px;
+    .support-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .support-desc {
+      font-size: 11px;
+      color: var(--muted);
       line-height: 1.35;
     }
 
-    .support-handle {
-      display: block;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 13px;
-    }
-
-    .support-sub {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .support-link {
+    .support-btn {
       text-decoration: none;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
       font-size: 12px;
       padding: 10px 12px;
       border-radius: 10px;
@@ -521,19 +481,21 @@
         <div class="amount-note" id="amount-note"></div>
       </div>
 
-      <div class="game-stage" id="game-stage">
-        <div class="stage-top">
-          <span id="stage-game-title"></span>
-          <span id="stage-step-label"></span>
+      <div class="signal-card">
+        <div class="signal-top">
+          <span id="signal-game-label"></span>
+          <span id="signal-step-label"></span>
         </div>
-        <div id="stage-interactive"></div>
-        <div class="stage-log" id="stage-log"></div>
+        <div class="signal-visual-wrap">
+          <div class="signal-art" id="signal-art"></div>
+          <div>
+            <div class="signal-title" id="signal-title"></div>
+            <div class="signal-desc" id="signal-desc"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="action-row">
-        <button class="btn-primary" id="enter-game-btn" onclick="openGameStage()"></button>
-        <button class="btn-secondary" id="reset-game-btn" onclick="resetStage()">Sıfırla</button>
-      </div>
+      <button class="btn-primary" id="generate-btn" onclick="nextSignalPreview()"></button>
 
       <div class="cta-box" id="cta-box">
         <div class="cta-title" id="cta-title"></div>
@@ -542,12 +504,12 @@
       </div>
     </section>
 
-    <div class="support-card">
-      <div class="support-info">
-        <span class="support-handle">@mehmet_para</span>
-        <span class="support-sub" id="support-sub"></span>
+    <div class="support-banner">
+      <div>
+        <div class="support-title">Destek Hattı • @mehmet_para</div>
+        <div class="support-desc">Yatırım sonrası sinyal aktivasyonu ve yardım için yazın</div>
       </div>
-      <a class="support-link" id="support-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()"></a>
+      <a class="support-btn" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()">@mehmet_para</a>
     </div>
 
     <p class="footer-note" id="footer-note"></p>
@@ -555,6 +517,47 @@
 
   <script>
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
+    const SUPPORT_URL = "https://t.me/mehmet_para";
+
+    const ART_SVGS = {
+      aviator: `
+        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 56C30 50 52 34 82 14" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="82" cy="14" r="5" fill="#f59e0b"/>
+          <text x="12" y="24" fill="#f8fafc" font-size="13" font-weight="800">1.65x</text>
+        </svg>
+      `,
+      mines: `
+        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="10" width="18" height="14" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
+          <rect x="38" y="10" width="18" height="14" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
+          <rect x="62" y="10" width="18" height="14" rx="4" fill="#1e293b" stroke="#334155"/>
+          <rect x="14" y="29" width="18" height="14" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
+          <rect x="38" y="29" width="18" height="14" rx="4" fill="#1e293b" stroke="#334155"/>
+          <rect x="62" y="29" width="18" height="14" rx="4" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b"/>
+          <text x="19" y="21" fill="#86efac" font-size="10" font-weight="800">OK</text>
+          <text x="43" y="21" fill="#86efac" font-size="10" font-weight="800">OK</text>
+          <text x="19" y="40" fill="#86efac" font-size="10" font-weight="800">OK</text>
+        </svg>
+      `,
+      apple: `
+        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="20" height="16" rx="5" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
+          <rect x="38" y="14" width="20" height="16" rx="5" fill="#1e293b" stroke="#334155"/>
+          <rect x="64" y="14" width="20" height="16" rx="5" fill="#1e293b" stroke="#334155"/>
+          <circle cx="22" cy="22" r="5" fill="#22c55e"/>
+          <text x="14" y="50" fill="#f59e0b" font-size="11" font-weight="800">1. SIRA • SOL</text>
+        </svg>
+      `,
+      penalty: `
+        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="12" width="68" height="32" rx="4" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="26" cy="22" r="6" fill="#22c55e"/>
+          <path d="M48 56L28 26" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3 3"/>
+          <text x="20" y="62" fill="#f8fafc" font-size="10" font-weight="700">SOL KÖŞE</text>
+        </svg>
+      `
+    };
 
     const CONFIG = {
       brand: "ALI HASSAN • TÜRKİYE",
@@ -563,9 +566,6 @@
       feedTitle: "Son İşlem ve Kazanç Akışı (500 ₺+)",
       amounts: [500, 1000, 2000, 5000],
       defaultAmount: 500,
-      supportUrl: "https://t.me/mehmet_para",
-      supportSub: "Sinyal ve yatırım desteği",
-      supportText: "Sohbete Git",
       redirectOnCta: false,
       winners: [
         { name: "Emre K.", city: "İstanbul", game: "Aviator", amount: "1.450 ₺", tag: "FTD", ago: "1 dk önce" },
@@ -573,44 +573,74 @@
         { name: "Burak Y.", city: "İzmir", game: "Apple Fortune", amount: "920 ₺", tag: "FTD", ago: "3 dk önce" },
         { name: "Merve T.", city: "Bursa", game: "Penalty", amount: "4.150 ₺", tag: "RDP", ago: "4 dk önce" },
         { name: "Caner D.", city: "Antalya", game: "Aviator", amount: "670 ₺", tag: "FTD", ago: "5 dk önce" },
-        { name: "Elif S.", city: "Adana", game: "Mines 5x5", amount: "3.300 ₺", tag: "RDP", ago: "6 dk önce" },
-        { name: "Kaan Ö.", city: "Gaziantep", game: "Penalty", amount: "1.180 ₺", tag: "FTD", ago: "7 dk önce" },
-        { name: "Selin M.", city: "Konya", game: "Apple Fortune", amount: "5.400 ₺", tag: "RDP", ago: "8 dk önce" },
-        { name: "Hakan B.", city: "Mersin", game: "Aviator", amount: "780 ₺", tag: "FTD", ago: "9 dk önce" },
-        { name: "Derya Ç.", city: "Kayseri", game: "Mines 5x5", amount: "2.190 ₺", tag: "RDP", ago: "11 dk önce" }
+        { name: "Elif S.", city: "Adana", game: "Mines 5x5", amount: "3.300 ₺", tag: "RDP", ago: "6 dk önce" }
       ],
       games: [
-        { id: "aviator", name: "Aviator", sub: "Çarpan ekranı" },
-        { id: "mines", name: "Mines 5x5", sub: "5x5 alan ekranı" },
-        { id: "apple", name: "Apple Fortune", sub: "Adım seçimi" },
-        { id: "penalty", name: "Penalty", sub: "Köşe seçimi" }
+        {
+          id: "aviator",
+          name: "Aviator",
+          sub: "Çarpan sinyali",
+          previews: [
+            { title: "Örnek Çıkış: 1.65x", desc: "Tam sinyal için bağlantıdan yatırım yapıp @mehmet_para ile onaylayın." },
+            { title: "Örnek Çıkış: 1.80x", desc: "Sinyal akışı yatırım sonrası aktifleşir. Destek: @mehmet_para." }
+          ]
+        },
+        {
+          id: "mines",
+          name: "Mines 5x5",
+          sub: "Kare şeması",
+          previews: [
+            { title: "Örnek Şema: 3 Güvenli Kare", desc: "Güncel 5x5 sinyal şeması yatırım sonrası @mehmet_para üzerinden verilir." },
+            { title: "Örnek Şema: Kademeli Adım", desc: "Yatırım sonrası yeni tur şeması açılır. Destek: @mehmet_para." }
+          ]
+        },
+        {
+          id: "apple",
+          name: "Apple Fortune",
+          sub: "Satır şeması",
+          previews: [
+            { title: "Örnek Adım: 1. Sıra Sol", desc: "Gerçek sıra sinyalleri yatırım sonrası @mehmet_para ile paylaşılır." },
+            { title: "Örnek Adım: 2. Sıra Sağ", desc: "Yatırım tamamlandıktan sonra @mehmet_para hesabına yazın." }
+          ]
+        },
+        {
+          id: "penalty",
+          name: "Penalty",
+          sub: "Köşe şeması",
+          previews: [
+            { title: "Örnek Yön: Sol Köşe", desc: "Canlı şema sinyalleri yatırım sonrası @mehmet_para üzerinden açılır." },
+            { title: "Örnek Yön: Sağ Köşe", desc: "Devam sinyalleri için yatırım yapıp @mehmet_para ile görüşün." }
+          ]
+        }
       ],
       modes: {
         ftd: {
-          subtitle: "Yeni başlayanlar için oyun ekranı ve yatırım sonrası sinyal akışı (Min. 500 ₺)",
+          subtitle: "İlk yatırım (min. 500 ₺) sonrası sinyal erişim akışı",
           level: "Seviye 1 / 4",
+          maxAttempts: 2,
           amountLabel: "İlk yatırım tutarı (Min. 500 ₺)",
-          amountNote: "Örnek oyun ekranını test edin; tam sinyaller en az 500 ₺ yatırım sonrası açılır.",
-          enterGameText: "Oyuna Geç",
+          amountNote: "Sayfadaki kartlar ön izlemedir; sinyaller en az 500 ₺ yatırım sonrası açılır.",
+          generateText: "Örnek Sinyal Kartını Değiştir",
           ctaTitle: "Sinyaller Yatırım Sonrası Açılır (FTD)",
-          ctaText: "Örnek adım tamamlandı. Güncel sinyalleri almak için bağlantıdan ilk yatırımı (min. 500 ₺) tamamlayın ve @mehmet_para desteğine yazın.",
+          ctaText: "Bağlantıdan ilk yatırımı (min. 500 ₺) yapın ve sinyalleri almak için @mehmet_para desteğine yazın.",
           ctaButton: "İlk Adıma Geç (FTD)",
           ctaUrl: REF_URL,
           showCtaImmediately: false,
-          footer: "18+ • Sorumlu kullanım. Sinyaller yatırım adımı sonrasında sağlanır."
+          footer: "18+ • Sorumlu kullanım. Sinyaller yatırım sonrası @mehmet_para üzerinden sağlanır."
         },
         rdp: {
-          subtitle: "İlk adımı tamamlayanlar için devam ekranı ve ek yatırım sinyalleri (Min. 500 ₺)",
+          subtitle: "Devam yatırımı (min. 500 ₺) sonrası yeni sinyal akışı",
           level: "Seviye 2 / 4",
+          maxAttempts: 2,
           amountLabel: "Devam yatırım tutarı (Min. 500 ₺)",
-          amountNote: "Devam ekranını inceleyin; yeni aşama sinyalleri 500 ₺ üzeri yatırım sonrası aktifleşir.",
-          enterGameText: "Devam Ekranına Geç",
+          amountNote: "Yeni sinyal kartları 500 ₺ üzeri devam yatırımı sonrası aktifleşir.",
+          generateText: "Devam Sinyal Kartını Değiştir",
           ctaTitle: "Devam Sinyalleri Yatırım Sonrası (RDP)",
-          ctaText: "Yeni aşama sinyalleri için bağlantıdan devam yatırımını (min. 500 ₺) tamamlayın ve @mehmet_para hesabına bildirin.",
+          ctaText: "Bağlantıdan devam yatırımını (min. 500 ₺) tamamlayın ve yeni sinyaller için @mehmet_para ile yazışın.",
           ctaButton: "Devam Adımına Geç (RDP)",
           ctaUrl: REF_URL,
           showCtaImmediately: true,
-          footer: "18+ • Sorumlu kullanım. Devam sinyalleri ek yatırım sonrasında açılır."
+          footer: "18+ • Sorumlu kullanım. Devam sinyalleri ek yatırım sonrası açılır."
         }
       }
     };
@@ -618,16 +648,13 @@
     let currentMode = "ftd";
     let currentGame = CONFIG.games[0];
     let currentAmount = CONFIG.defaultAmount;
+    let attempts = 0;
     let feedOffset = 0;
-    let stageActions = 0;
-    let aviatorInterval = null;
-    let aviatorMult = 1.0;
 
     function renderFeed() {
       document.getElementById("feed-title").textContent = CONFIG.feedTitle;
       const list = document.getElementById("feed-list");
       const items = [];
-
       for (let i = 0; i < 3; i++) {
         const entry = CONFIG.winners[(feedOffset + i) % CONFIG.winners.length];
         items.push(`
@@ -640,7 +667,6 @@
           </div>
         `);
       }
-
       list.innerHTML = items.join("");
       feedOffset = (feedOffset + 1) % CONFIG.winners.length;
     }
@@ -659,10 +685,8 @@
       params.set("step", currentMode);
       params.set("game", currentGame.id);
       params.set("amount", String(currentAmount));
-
       const query = params.toString();
-      if (!query) return baseUrl;
-      return baseUrl + (baseUrl.includes("?") ? "&" : "?") + query;
+      return query ? baseUrl + (baseUrl.includes("?") ? "&" : "?") + query : baseUrl;
     }
 
     function refreshLinks() {
@@ -670,11 +694,18 @@
       const ctaLink = document.getElementById("cta-link");
       ctaLink.href = target;
       ctaLink.target = CONFIG.redirectOnCta ? "_self" : "_blank";
+    }
 
-      document.getElementById("support-sub").textContent = CONFIG.supportSub;
-      const supportLink = document.getElementById("support-link");
-      supportLink.textContent = CONFIG.supportText;
-      supportLink.href = CONFIG.supportUrl;
+    function renderSignalCard() {
+      const max = CONFIG.modes[currentMode].maxAttempts;
+      const idx = Math.min(attempts, currentGame.previews.length - 1);
+      const item = currentGame.previews[idx];
+
+      document.getElementById("signal-game-label").textContent = `${currentGame.name} • ${currentAmount} ${CONFIG.currency}`;
+      document.getElementById("signal-step-label").textContent = `Kart: ${attempts} / ${max}`;
+      document.getElementById("signal-art").innerHTML = ART_SVGS[currentGame.id] || ART_SVGS.aviator;
+      document.getElementById("signal-title").textContent = item.title;
+      document.getElementById("signal-desc").textContent = item.desc;
     }
 
     function renderGames() {
@@ -685,6 +716,7 @@
           <span class="game-sub">${g.sub}</span>
         </button>
       `).join("");
+      renderSignalCard();
       refreshLinks();
     }
 
@@ -699,16 +731,15 @@
         </button>
       `).join("");
       document.getElementById("amount-selected").textContent = `${currentAmount} ${CONFIG.currency}`;
+      renderSignalCard();
       refreshLinks();
     }
 
     function selectGame(id) {
       currentGame = CONFIG.games.find(g => g.id === id) || CONFIG.games[0];
+      attempts = 0;
       trackEvent("select_game", { step: currentMode, game: currentGame.id });
       renderGames();
-      if (document.getElementById("game-stage").classList.contains("show")) {
-        openGameStage();
-      }
     }
 
     function selectAmount(val) {
@@ -717,103 +748,9 @@
       renderAmounts();
     }
 
-    function stopAviatorLoop() {
-      if (aviatorInterval) {
-        clearInterval(aviatorInterval);
-        aviatorInterval = null;
-      }
-    }
-
-    function completeStageStep(summaryText) {
-      stageActions += 1;
-      document.getElementById("stage-step-label").textContent = `Adım: ${stageActions} / 2`;
-      document.getElementById("stage-log").textContent = summaryText;
-      if (stageActions >= 2) {
-        document.getElementById("cta-box").classList.add("show");
-      }
-    }
-
-    function lockAviator() {
-      stopAviatorLoop();
-      completeStageStep(`Çarpan ${aviatorMult.toFixed(2)}x kaydedildi (${currentAmount} ${CONFIG.currency}). Sinyaller için yatırım adımına geçin.`);
-    }
-
-    function pickMine(btn, idx) {
-      if (btn.dataset.opened) return;
-      btn.dataset.opened = "1";
-      btn.classList.add("safe");
-      btn.textContent = "✓";
-      completeStageStep(`Kare #${idx + 1} kontrol edildi (${currentAmount} ${CONFIG.currency}). Tam sinyaller yatırım sonrası açılır.`);
-    }
-
-    function pickDirection(label) {
-      completeStageStep(`Seçim "${label}" kaydedildi (${currentAmount} ${CONFIG.currency}). Güncel sinyaller yatırım sonrası aktifleşir.`);
-    }
-
-    function openGameStage() {
-      stopAviatorLoop();
-      stageActions = 0;
-      const stage = document.getElementById("game-stage");
-      const container = document.getElementById("stage-interactive");
-      stage.classList.add("show");
-      document.getElementById("stage-game-title").textContent = `${currentGame.name} • ${currentAmount} ${CONFIG.currency}`;
-      document.getElementById("stage-step-label").textContent = "Adım: 0 / 2";
-      document.getElementById("stage-log").textContent = "Ekran içinde bir adım yapın.";
-
-      trackEvent("open_game_stage", { step: currentMode, game: currentGame.id, amount: currentAmount });
-
-      if (currentGame.id === "aviator") {
-        aviatorMult = 1.0;
-        container.innerHTML = `
-          <div class="multiplier-box">
-            <div class="multiplier-val" id="mult-val">1.00x</div>
-          </div>
-          <button class="btn-primary" onclick="lockAviator()">Çarpanı Sabitle</button>
-        `;
-        aviatorInterval = setInterval(() => {
-          aviatorMult = Math.min(2.45, aviatorMult + 0.08);
-          const el = document.getElementById("mult-val");
-          if (el) el.textContent = `${aviatorMult.toFixed(2)}x`;
-          if (aviatorMult >= 2.45) stopAviatorLoop();
-        }, 220);
-        return;
-      }
-
-      if (currentGame.id === "mines") {
-        const cells = Array.from({ length: 10 }, (_, i) =>
-          `<button class="mine-cell" onclick="pickMine(this, ${i})">?</button>`
-        ).join("");
-        container.innerHTML = `<div class="mines-board">${cells}</div>`;
-        return;
-      }
-
-      if (currentGame.id === "apple") {
-        container.innerHTML = `
-          <div class="choice-row">
-            <button class="choice-btn" onclick="pickDirection('1. Sıra Sol')">1. Sıra Sol</button>
-            <button class="choice-btn" onclick="pickDirection('1. Sıra Sağ')">1. Sıra Sağ</button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = `
-        <div class="choice-row">
-          <button class="choice-btn" onclick="pickDirection('Sol Köşe')">Sol Köşe</button>
-          <button class="choice-btn" onclick="pickDirection('Sağ Köşe')">Sağ Köşe</button>
-        </div>
-      `;
-    }
-
-    function resetStage() {
-      stopAviatorLoop();
-      stageActions = 0;
-      document.getElementById("game-stage").classList.remove("show");
-      document.getElementById("cta-box").classList.toggle("show", Boolean(CONFIG.modes[currentMode].showCtaImmediately));
-    }
-
     function setMode(mode) {
       currentMode = CONFIG.modes[mode] ? mode : "ftd";
+      attempts = 0;
       const m = CONFIG.modes[currentMode];
 
       document.getElementById("brand-title").textContent = CONFIG.brand;
@@ -822,7 +759,7 @@
       document.getElementById("mode-subtitle").textContent = m.subtitle;
       document.getElementById("amount-label").textContent = m.amountLabel;
       document.getElementById("amount-note").textContent = m.amountNote;
-      document.getElementById("enter-game-btn").textContent = m.enterGameText;
+      document.getElementById("generate-btn").textContent = m.generateText;
       document.getElementById("cta-title").textContent = m.ctaTitle;
       document.getElementById("cta-text").textContent = m.ctaText;
       document.getElementById("footer-note").textContent = m.footer;
@@ -830,21 +767,29 @@
 
       document.getElementById("btn-ftd").classList.toggle("active", currentMode === "ftd");
       document.getElementById("btn-rdp").classList.toggle("active", currentMode === "rdp");
+      document.getElementById("cta-box").classList.toggle("show", Boolean(m.showCtaImmediately));
 
-      resetStage();
+      renderSignalCard();
       renderAmounts();
       trackEvent("switch_step", { step: currentMode });
+    }
+
+    function nextSignalPreview() {
+      const max = CONFIG.modes[currentMode].maxAttempts;
+      if (attempts < max) {
+        attempts += 1;
+      }
+      renderSignalCard();
+      trackEvent("preview_signal_card", { step: currentMode, game: currentGame.id, amount: currentAmount, stepCount: attempts });
+      if (attempts >= max) {
+        document.getElementById("cta-box").classList.add("show");
+      }
     }
 
     function handleCtaClick(event) {
       refreshLinks();
       const url = document.getElementById("cta-link").href;
-      trackEvent("click_cta", {
-        step: currentMode,
-        game: currentGame.id,
-        amount: currentAmount,
-        url
-      });
+      trackEvent("click_cta", { step: currentMode, game: currentGame.id, amount: currentAmount, url });
       if (CONFIG.redirectOnCta) {
         event.preventDefault();
         window.location.assign(url);
@@ -852,8 +797,7 @@
     }
 
     function handleSupportClick() {
-      refreshLinks();
-      trackEvent("click_support", { step: currentMode, game: currentGame.id });
+      trackEvent("click_support", { step: currentMode, game: currentGame.id, support: "@mehmet_para" });
     }
 
     renderFeed();
