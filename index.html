@@ -78,6 +78,73 @@
       color: var(--gold);
     }
 
+    .feed-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .feed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feed-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .feed-user {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .feed-meta {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .feed-win {
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -341,6 +408,14 @@
       </div>
     </header>
 
+    <section class="feed-box">
+      <div class="feed-head">
+        <span id="feed-title"></span>
+        <span class="live-dot">CANLI</span>
+      </div>
+      <div class="feed-list" id="feed-list"></div>
+    </section>
+
     <div class="mode-switch">
       <button class="mode-btn active" id="btn-ftd" onclick="setMode('ftd')">İlk Adım (FTD)</button>
       <button class="mode-btn" id="btn-rdp" onclick="setMode('rdp')">Devam Adımı (RDP)</button>
@@ -388,14 +463,27 @@
 
     const CONFIG = {
       brand: "ALI HASSAN • TÜRKİYE",
-      balance: "30 ₺",
+      balance: "500 ₺",
       currency: "₺",
-      amounts: [100, 250, 500, 1000],
-      defaultAmount: 250,
+      feedTitle: "Son İşlem ve Kazanç Akışı (500 ₺+)",
+      amounts: [500, 1000, 2000, 5000],
+      defaultAmount: 500,
       supportUrl: "https://t.me/your_support_or_chat",
       supportText: "Sohbete Dön / Destek Al",
       redirectOnCta: false,
       idlePrompt: "Strateji önerisi almak için butona dokunun.",
+      winners: [
+        { name: "Emre K.", city: "İstanbul", game: "Aviator", amount: "1.450 ₺", tag: "FTD", ago: "1 dk önce" },
+        { name: "Zeynep A.", city: "Ankara", game: "Mines 5x5", amount: "2.800 ₺", tag: "RDP", ago: "2 dk önce" },
+        { name: "Burak Y.", city: "İzmir", game: "Apple Fortune", amount: "920 ₺", tag: "FTD", ago: "3 dk önce" },
+        { name: "Merve T.", city: "Bursa", game: "Penalty", amount: "4.150 ₺", tag: "RDP", ago: "4 dk önce" },
+        { name: "Caner D.", city: "Antalya", game: "Aviator", amount: "670 ₺", tag: "FTD", ago: "5 dk önce" },
+        { name: "Elif S.", city: "Adana", game: "Mines 5x5", amount: "3.300 ₺", tag: "RDP", ago: "6 dk önce" },
+        { name: "Kaan Ö.", city: "Gaziantep", game: "Penalty", amount: "1.180 ₺", tag: "FTD", ago: "7 dk önce" },
+        { name: "Selin M.", city: "Konya", game: "Apple Fortune", amount: "5.400 ₺", tag: "RDP", ago: "8 dk önce" },
+        { name: "Hakan B.", city: "Mersin", game: "Aviator", amount: "780 ₺", tag: "FTD", ago: "9 dk önce" },
+        { name: "Derya Ç.", city: "Kayseri", game: "Mines 5x5", amount: "2.190 ₺", tag: "RDP", ago: "11 dk önce" }
+      ],
       games: [
         { id: "aviator", name: "Aviator", sub: "Çarpan takibi", tips: ["1.45x - 1.75x kademeli çıkış", "Seri sonrası temkinli başlangıç"] },
         { id: "mines", name: "Mines 5x5", sub: "Alan seçimi", tips: ["İlk 3 güvenli kare odağı", "Tek seri içinde limit kontrolü"] },
@@ -404,14 +492,14 @@
       ],
       modes: {
         ftd: {
-          subtitle: "Yeni başlayanlar için ilk adım ve temel erişim akışı",
+          subtitle: "Yeni başlayanlar için ilk adım ve temel erişim akışı (Min. 500 ₺)",
           level: "Seviye 1 / 4",
           maxAttempts: 2,
-          amountLabel: "İlk adım bütçesi (TRY)",
-          amountNote: "Seçtiğiniz tutar adımlı başlangıç planı için referans olarak kaydedilir.",
+          amountLabel: "İlk adım bütçesi (Min. 500 ₺)",
+          amountNote: "Seçtiğiniz tutar (500 ₺ ve üzeri) başlangıç planı için referans olarak kaydedilir.",
           generateText: "Öneri Oluştur",
           checklist: [
-            "1. Oyun modunu ve bütçe adımını seçin.",
+            "1. Oyun modunu ve 500 ₺ üzeri bütçe adımını seçin.",
             "2. Hazır bağlantıya geçip ilk adımı tamamlayın."
           ],
           ctaTitle: "İlk Erişim ve Aktivasyon Adımı",
@@ -422,11 +510,11 @@
           footer: "18+ • Sorumlu kullanım. Sayfa bilgilendirme ve adım yönlendirmesi amaçlıdır."
         },
         rdp: {
-          subtitle: "İlk adımı tamamlayanlar için devam ve seviye güncelleme akışı",
+          subtitle: "İlk adımı tamamlayanlar için devam ve seviye güncelleme akışı (Min. 500 ₺)",
           level: "Seviye 2 / 4",
           maxAttempts: 2,
-          amountLabel: "Devam adımı bütçesi (TRY)",
-          amountNote: "Mevcut hesabınız için devam adımı ve limit planını seçin.",
+          amountLabel: "Devam adımı bütçesi (Min. 500 ₺)",
+          amountNote: "Mevcut hesabınız için 500 ₺ üzeri devam adımı ve limit planını seçin.",
           generateText: "Devam Planı Oluştur",
           checklist: [
             "1. Mevcut hesabınızın aktif olduğunu doğrulayın.",
@@ -446,6 +534,29 @@
     let currentGame = CONFIG.games[0];
     let currentAmount = CONFIG.defaultAmount;
     let attempts = 0;
+    let feedOffset = 0;
+
+    function renderFeed() {
+      document.getElementById("feed-title").textContent = CONFIG.feedTitle;
+      const list = document.getElementById("feed-list");
+      const items = [];
+
+      for (let i = 0; i < 3; i++) {
+        const entry = CONFIG.winners[(feedOffset + i) % CONFIG.winners.length];
+        items.push(`
+          <div class="feed-item">
+            <div>
+              <div class="feed-user">${entry.name} • ${entry.city}</div>
+              <div class="feed-meta">${entry.game} • ${entry.tag} • ${entry.ago}</div>
+            </div>
+            <div class="feed-win">+${entry.amount}</div>
+          </div>
+        `);
+      }
+
+      list.innerHTML = items.join("");
+      feedOffset = (feedOffset + 1) % CONFIG.winners.length;
+    }
 
     function trackEvent(eventName, payload = {}) {
       window.dataLayer = window.dataLayer || [];
@@ -491,8 +602,11 @@
     }
 
     function renderAmounts() {
+      const validAmounts = CONFIG.amounts.filter(v => v >= 500);
+      if (currentAmount < 500) currentAmount = validAmounts[0] || 500;
+
       const grid = document.getElementById("amounts-grid");
-      grid.innerHTML = CONFIG.amounts.map(val => `
+      grid.innerHTML = validAmounts.map(val => `
         <button class="amount-chip ${val === currentAmount ? "active" : ""}" onclick="selectAmount(${val})">
           ${val} ${CONFIG.currency}
         </button>
@@ -508,7 +622,7 @@
     }
 
     function selectAmount(val) {
-      currentAmount = val;
+      currentAmount = Math.max(500, Number(val) || 500);
       trackEvent("select_amount", { step: currentMode, amount: currentAmount, currency: "TRY" });
       renderAmounts();
     }
@@ -596,6 +710,8 @@
       trackEvent("click_support", { step: currentMode, game: currentGame.id });
     }
 
+    renderFeed();
+    setInterval(renderFeed, 4000);
     renderGames();
     const initialParam = new URLSearchParams(window.location.search).get("mode");
     setMode(initialParam === "rdp" ? "rdp" : "ftd");
