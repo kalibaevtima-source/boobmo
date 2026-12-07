@@ -24,6 +24,61 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+      }
+      50% {
+        transform: scale(1.18);
+        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+      }
+      50% {
+        box-shadow: 0 8px 28px rgba(34, 197, 94, 0.48);
+      }
+    }
+
+    @keyframes feedSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scanFlash {
+      0% {
+        opacity: 0.45;
+        transform: scale(0.985);
+        border-color: rgba(34, 197, 94, 0.7);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        border-color: var(--border);
+      }
+    }
+
     body {
       background-color: var(--bg);
       background-image:
@@ -47,6 +102,13 @@
       flex-direction: column;
       gap: 14px;
     }
+
+    .reveal-1 { animation: fadeSlideUp 0.38s ease-out both; }
+    .reveal-2 { animation: fadeSlideUp 0.46s ease-out both; }
+    .reveal-3 { animation: fadeSlideUp 0.54s ease-out both; }
+    .reveal-4 { animation: fadeSlideUp 0.62s ease-out both; }
+    .reveal-5 { animation: fadeSlideUp 0.70s ease-out both; }
+    .reveal-6 { animation: fadeSlideUp 0.78s ease-out both; }
 
     .topbar {
       background: var(--card);
@@ -81,10 +143,56 @@
       padding: 5px 9px;
       border-radius: 999px;
       font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .badge.gold {
       color: var(--gold);
+    }
+
+    .timer-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(34, 197, 94, 0.12));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .timer-banner:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.16);
+    }
+
+    .timer-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .timer-slots {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .timer-clock {
+      background: rgba(6, 11, 22, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .feed-box {
@@ -120,6 +228,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--accent);
+      animation: pulseDot 1.8s infinite ease-in-out;
     }
 
     .feed-list {
@@ -138,6 +247,7 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 12px;
+      animation: feedSlideIn 0.35s ease-out both;
     }
 
     .feed-user {
@@ -176,12 +286,17 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+    }
+
+    .mode-btn:active {
+      transform: scale(0.97);
     }
 
     .mode-btn.active {
       background: var(--accent);
       color: #052e16;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
     }
 
     .panel {
@@ -215,12 +330,22 @@
       padding: 10px 12px;
       border-radius: 12px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.18s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .game-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .game-btn:active {
+      transform: scale(0.98);
     }
 
     .game-btn.active {
       border-color: var(--accent);
       background: rgba(34, 197, 94, 0.14);
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.16);
     }
 
     .game-name {
@@ -274,7 +399,16 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .amount-chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .amount-chip:active {
+      transform: scale(0.96);
     }
 
     .amount-chip.active {
@@ -294,6 +428,7 @@
       padding: 7px 9px;
       font-size: 11px;
       margin-bottom: 6px;
+      transition: border-color 0.25s ease;
     }
 
     .profile-tag {
@@ -312,35 +447,17 @@
       line-height: 1.4;
     }
 
-    .queue-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      margin-bottom: 10px;
-    }
-
-    .queue-slots {
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .queue-timer {
-      color: var(--text);
-      font-weight: 700;
-    }
-
     .signal-card {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 14px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .signal-card.flash {
+      animation: scanFlash 0.36s ease-out;
     }
 
     .signal-top {
@@ -373,6 +490,11 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .signal-card:hover .signal-art {
+      transform: scale(1.03);
     }
 
     .signal-title {
@@ -398,12 +520,18 @@
       font-size: 15px;
       padding: 14px;
       cursor: pointer;
-      transition: 0.2s;
+      animation: glowPulse 2.6s infinite ease-in-out;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
       color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
     }
 
     .cta-box {
@@ -417,6 +545,7 @@
 
     .cta-box.show {
       display: block;
+      animation: fadeSlideUp 0.35s ease-out both;
     }
 
     .cta-title {
@@ -443,6 +572,13 @@
       font-size: 14px;
       padding: 13px;
       border-radius: 10px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-link:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
     }
 
     .support-card {
@@ -454,6 +590,11 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .support-card:hover {
+      border-color: rgba(245, 158, 11, 0.8);
     }
 
     .support-top {
@@ -485,6 +626,12 @@
       padding: 10px 12px;
       border-radius: 10px;
       white-space: nowrap;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .support-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     .template-box {
@@ -514,6 +661,12 @@
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .copy-msg-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
     }
 
     .footer-note {
@@ -527,7 +680,7 @@
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
+    <header class="topbar reveal-1">
       <div class="brand" id="brand-title"></div>
       <div class="badges">
         <span class="badge gold" id="balance-badge"></span>
@@ -535,7 +688,15 @@
       </div>
     </header>
 
-    <section class="feed-box">
+    <div class="timer-banner reveal-2">
+      <div>
+        <div class="timer-label" id="timer-label">Sinyal paketi yenileme süresi</div>
+        <div class="timer-slots" id="queue-slots"></div>
+      </div>
+      <div class="timer-clock" id="queue-timer">04:59</div>
+    </div>
+
+    <section class="feed-box reveal-3">
       <div class="feed-head">
         <span id="feed-title"></span>
         <span class="live-dot">CANLI</span>
@@ -543,12 +704,12 @@
       <div class="feed-list" id="feed-list"></div>
     </section>
 
-    <div class="mode-switch">
+    <div class="mode-switch reveal-4">
       <button class="mode-btn active" id="btn-ftd" onclick="setMode('ftd')">İlk Adım (FTD)</button>
       <button class="mode-btn" id="btn-rdp" onclick="setMode('rdp')">Devam Adımı (RDP)</button>
     </div>
 
-    <section class="panel">
+    <section class="panel reveal-5">
       <div class="section-title" id="mode-subtitle"></div>
 
       <div class="games-grid" id="games-grid"></div>
@@ -566,12 +727,7 @@
         <div class="amount-note" id="amount-note"></div>
       </div>
 
-      <div class="queue-bar">
-        <span class="queue-slots" id="queue-slots"></span>
-        <span class="queue-timer" id="queue-timer"></span>
-      </div>
-
-      <div class="signal-card">
+      <div class="signal-card" id="signal-card">
         <div class="signal-top">
           <span id="signal-game-label"></span>
           <span id="signal-step-label"></span>
@@ -594,7 +750,7 @@
       </div>
     </section>
 
-    <div class="support-card">
+    <div class="support-card reveal-6">
       <div class="support-top">
         <div>
           <div class="support-title">Destek Hattı • @mehmet_para</div>
@@ -608,7 +764,7 @@
       </div>
     </div>
 
-    <p class="footer-note" id="footer-note"></p>
+    <p class="footer-note reveal-6" id="footer-note"></p>
   </div>
 
   <script>
@@ -749,7 +905,15 @@
     let currentAmount = CONFIG.defaultAmount;
     let attempts = 0;
     let feedOffset = 0;
-    let remainingSeconds = 285;
+    let remainingSeconds = 299;
+
+    function triggerSignalFlash() {
+      const card = document.getElementById("signal-card");
+      if (!card) return;
+      card.classList.remove("flash");
+      void card.offsetWidth;
+      card.classList.add("flash");
+    }
 
     function saveState() {
       try {
@@ -771,10 +935,10 @@
     }
 
     function updateTimer() {
-      remainingSeconds = remainingSeconds > 1 ? remainingSeconds - 1 : 299;
       const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
       const secs = String(remainingSeconds % 60).padStart(2, "0");
-      document.getElementById("queue-timer").textContent = `Yeni paket: ${mins}:${secs}`;
+      document.getElementById("queue-timer").textContent = `${mins}:${secs}`;
+      remainingSeconds = remainingSeconds > 0 ? remainingSeconds - 1 : 299;
     }
 
     function renderFeed() {
@@ -784,7 +948,7 @@
       for (let i = 0; i < 3; i++) {
         const entry = CONFIG.winners[(feedOffset + i) % CONFIG.winners.length];
         items.push(`
-          <div class="feed-item">
+          <div class="feed-item" style="animation-delay: ${i * 60}ms">
             <div>
               <div class="feed-user">${entry.name} • ${entry.city}</div>
               <div class="feed-meta">${entry.game} • ${entry.tag} • ${entry.ago}</div>
@@ -886,6 +1050,7 @@
       saveState();
       trackEvent("select_game", { step: currentMode, game: currentGame.id });
       renderGames();
+      triggerSignalFlash();
     }
 
     function selectAmount(val) {
@@ -920,6 +1085,7 @@
 
       renderSignalCard();
       renderAmounts();
+      triggerSignalFlash();
       trackEvent("switch_step", { step: currentMode });
     }
 
@@ -929,6 +1095,7 @@
         attempts += 1;
       }
       renderSignalCard();
+      triggerSignalFlash();
       trackEvent("preview_signal_card", { step: currentMode, game: currentGame.id, amount: currentAmount, stepCount: attempts });
       if (attempts >= max) {
         document.getElementById("cta-box").classList.add("show");
