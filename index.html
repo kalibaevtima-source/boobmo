@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #060b16;
-      --card: rgba(15, 25, 46, 0.82);
-      --card-2: rgba(23, 37, 66, 0.78);
+      --card: rgba(15, 25, 46, 0.84);
+      --card-2: rgba(23, 37, 66, 0.8);
       --text: #f8fafc;
       --muted: #9fb0c9;
       --accent: #22c55e;
@@ -283,10 +283,56 @@
       color: var(--gold);
     }
 
+    .profile-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 11, 22, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .profile-tag {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .profile-split {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
     .amount-note {
       font-size: 11px;
       color: var(--muted);
       line-height: 1.4;
+    }
+
+    .queue-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .queue-slots {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .queue-timer {
+      color: var(--text);
+      font-weight: 700;
     }
 
     .signal-card {
@@ -399,12 +445,18 @@
       border-radius: 10px;
     }
 
-    .support-banner {
+    .support-card {
       background: var(--card);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(245, 158, 11, 0.48);
       border-radius: 14px;
       padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .support-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -432,6 +484,35 @@
       font-size: 12px;
       padding: 10px 12px;
       border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .template-box {
+      background: rgba(6, 11, 22, 0.72);
+      border: 1px dashed rgba(245, 158, 11, 0.42);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .template-preview {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .copy-msg-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
       white-space: nowrap;
     }
 
@@ -478,7 +559,16 @@
           <span class="amount-selected" id="amount-selected"></span>
         </div>
         <div class="amounts-grid" id="amounts-grid"></div>
+        <div class="profile-strip">
+          <span class="profile-tag" id="profile-tag"></span>
+          <span class="profile-split" id="profile-split"></span>
+        </div>
         <div class="amount-note" id="amount-note"></div>
+      </div>
+
+      <div class="queue-bar">
+        <span class="queue-slots" id="queue-slots"></span>
+        <span class="queue-timer" id="queue-timer"></span>
       </div>
 
       <div class="signal-card">
@@ -504,12 +594,18 @@
       </div>
     </section>
 
-    <div class="support-banner">
-      <div>
-        <div class="support-title">Destek Hattı • @mehmet_para</div>
-        <div class="support-desc">Yatırım sonrası sinyal aktivasyonu ve yardım için yazın</div>
+    <div class="support-card">
+      <div class="support-top">
+        <div>
+          <div class="support-title">Destek Hattı • @mehmet_para</div>
+          <div class="support-desc">Yatırım sonrası sinyal aktivasyonu ve yardım için yazın</div>
+        </div>
+        <a class="support-btn" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()">@mehmet_para</a>
       </div>
-      <a class="support-btn" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()">@mehmet_para</a>
+      <div class="template-box">
+        <div class="template-preview" id="support-template-preview"></div>
+        <button class="copy-msg-btn" id="copy-msg-btn" onclick="copyAndOpenSupport()">Kopyala & Yaz</button>
+      </div>
     </div>
 
     <p class="footer-note" id="footer-note"></p>
@@ -518,6 +614,7 @@
   <script>
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
     const SUPPORT_URL = "https://t.me/mehmet_para";
+    const STORAGE_KEY = "ali_hassan_tr_state_v1";
 
     const ART_SVGS = {
       aviator: `
@@ -617,6 +714,7 @@
         ftd: {
           subtitle: "İlk yatırım (min. 500 ₺) sonrası sinyal erişim akışı",
           level: "Seviye 1 / 4",
+          slotsText: "Aktif FTD Paketi: 4 / 12 slot",
           maxAttempts: 2,
           amountLabel: "İlk yatırım tutarı (Min. 500 ₺)",
           amountNote: "Sayfadaki kartlar ön izlemedir; sinyaller en az 500 ₺ yatırım sonrası açılır.",
@@ -631,6 +729,7 @@
         rdp: {
           subtitle: "Devam yatırımı (min. 500 ₺) sonrası yeni sinyal akışı",
           level: "Seviye 2 / 4",
+          slotsText: "Aktif RDP Paketi: 3 / 10 slot",
           maxAttempts: 2,
           amountLabel: "Devam yatırım tutarı (Min. 500 ₺)",
           amountNote: "Yeni sinyal kartları 500 ₺ üzeri devam yatırımı sonrası aktifleşir.",
@@ -650,6 +749,33 @@
     let currentAmount = CONFIG.defaultAmount;
     let attempts = 0;
     let feedOffset = 0;
+    let remainingSeconds = 285;
+
+    function saveState() {
+      try {
+        sessionStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ mode: currentMode, gameId: currentGame.id, amount: currentAmount })
+        );
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function updateTimer() {
+      remainingSeconds = remainingSeconds > 1 ? remainingSeconds - 1 : 299;
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const secs = String(remainingSeconds % 60).padStart(2, "0");
+      document.getElementById("queue-timer").textContent = `Yeni paket: ${mins}:${secs}`;
+    }
 
     function renderFeed() {
       document.getElementById("feed-title").textContent = CONFIG.feedTitle;
@@ -689,6 +815,23 @@
       return query ? baseUrl + (baseUrl.includes("?") ? "&" : "?") + query : baseUrl;
     }
 
+    function buildSupportMessage() {
+      const stepLabel = currentMode === "rdp" ? "RDP (Devam Adımı)" : "FTD (İlk Adım)";
+      return `Merhaba Mehmet, ${stepLabel} için ${currentGame.name} ve ${currentAmount} ₺ seçtim. Yatırım sonrası sinyal erişimi için bilgi almak istiyorum.`;
+    }
+
+    function refreshProfileAndTemplate() {
+      const steps = currentAmount >= 2000 ? 5 : 4;
+      const perStep = Math.round(currentAmount / steps);
+      const profileName = currentMode === "rdp"
+        ? (currentAmount >= 2000 ? "RDP Üst Seviye Plan" : "RDP Standart Devam Planı")
+        : (currentAmount >= 2000 ? "FTD Geniş Başlangıç Planı" : "FTD Dengeli Başlangıç Planı");
+
+      document.getElementById("profile-tag").textContent = profileName;
+      document.getElementById("profile-split").textContent = `${steps} adım × ${perStep} ₺`;
+      document.getElementById("support-template-preview").textContent = `Hazır mesaj: "${buildSupportMessage()}"`;
+    }
+
     function refreshLinks() {
       const target = buildTargetUrl(CONFIG.modes[currentMode].ctaUrl);
       const ctaLink = document.getElementById("cta-link");
@@ -717,6 +860,7 @@
         </button>
       `).join("");
       renderSignalCard();
+      refreshProfileAndTemplate();
       refreshLinks();
     }
 
@@ -732,18 +876,21 @@
       `).join("");
       document.getElementById("amount-selected").textContent = `${currentAmount} ${CONFIG.currency}`;
       renderSignalCard();
+      refreshProfileAndTemplate();
       refreshLinks();
     }
 
     function selectGame(id) {
       currentGame = CONFIG.games.find(g => g.id === id) || CONFIG.games[0];
       attempts = 0;
+      saveState();
       trackEvent("select_game", { step: currentMode, game: currentGame.id });
       renderGames();
     }
 
     function selectAmount(val) {
       currentAmount = Math.max(500, Number(val) || 500);
+      saveState();
       trackEvent("select_amount", { step: currentMode, amount: currentAmount, currency: "TRY" });
       renderAmounts();
     }
@@ -751,11 +898,13 @@
     function setMode(mode) {
       currentMode = CONFIG.modes[mode] ? mode : "ftd";
       attempts = 0;
+      saveState();
       const m = CONFIG.modes[currentMode];
 
       document.getElementById("brand-title").textContent = CONFIG.brand;
       document.getElementById("balance-badge").textContent = CONFIG.balance;
       document.getElementById("level-badge").textContent = m.level;
+      document.getElementById("queue-slots").textContent = m.slotsText;
       document.getElementById("mode-subtitle").textContent = m.subtitle;
       document.getElementById("amount-label").textContent = m.amountLabel;
       document.getElementById("amount-note").textContent = m.amountNote;
@@ -800,11 +949,37 @@
       trackEvent("click_support", { step: currentMode, game: currentGame.id, support: "@mehmet_para" });
     }
 
+    function copyAndOpenSupport() {
+      const msg = buildSupportMessage();
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      const btn = document.getElementById("copy-msg-btn");
+      btn.textContent = "Kopyalandı!";
+      setTimeout(() => { btn.textContent = "Kopyala & Yaz"; }, 2200);
+      trackEvent("copy_and_open_support", { step: currentMode, game: currentGame.id, amount: currentAmount });
+      window.open(SUPPORT_URL, "_blank", "noopener,noreferrer");
+    }
+
+    const saved = loadState();
+    if (saved) {
+      if (saved.gameId) {
+        currentGame = CONFIG.games.find(g => g.id === saved.gameId) || CONFIG.games[0];
+      }
+      if (saved.amount && Number(saved.amount) >= 500) {
+        currentAmount = Number(saved.amount);
+      }
+    }
+
     renderFeed();
     setInterval(renderFeed, 4000);
+    updateTimer();
+    setInterval(updateTimer, 1000);
     renderGames();
-    const initialParam = new URLSearchParams(window.location.search).get("mode");
-    setMode(initialParam === "rdp" ? "rdp" : "ftd");
+
+    const urlMode = new URLSearchParams(window.location.search).get("mode");
+    const initialMode = urlMode === "rdp" || urlMode === "ftd"
+      ? urlMode
+      : (saved && (saved.mode === "rdp" || saved.mode === "ftd") ? saved.mode : "ftd");
+    setMode(initialMode);
   </script>
 </body>
 </html>
