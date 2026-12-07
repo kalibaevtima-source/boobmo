@@ -2,1449 +2,1577 @@
 <html lang="tr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEHMET — Türkiye Erişim ve Analiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MEHMET • VIP Analiz Terminali</title>
   <style>
     :root {
-      --bg: #060b16;
-      --card: rgba(15, 25, 46, 0.86);
-      --card-2: rgba(23, 37, 66, 0.82);
-      --text: #f8fafc;
-      --muted: #9fb0c9;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --gold: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg-base: #070709;
+      --bg-elevated: #101014;
+      --bg-card: #16161d;
+      --bg-subtle: #1e1e27;
+      --gold-primary: #eab308;
+      --gold-light: #fde047;
+      --gold-glow: rgba(234, 179, 8, 0.18);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --danger: #f43f5e;
+      --text-main: #fafafa;
+      --text-dim: #a1a1aa;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(234, 179, 8, 0.38);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes screenEnterNext {
-      from { opacity: 0; transform: translateX(26px); }
-      to { opacity: 1; transform: translateX(0); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes screenEnterPrev {
-      from { opacity: 0; transform: translateX(-26px); }
-      to { opacity: 1; transform: translateX(0); }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
     }
 
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
-      50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
 
-    @keyframes signalPop {
-      0% { opacity: 0.4; transform: scale(0.98); }
-      100% { opacity: 1; transform: scale(1); }
+    @keyframes tickerMove {
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      color: var(--text);
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(234, 179, 8, 0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 90%, rgba(16, 185, 129, 0.08), transparent);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 16px;
-      overflow-x: hidden;
+      padding: 14px 14px 96px;
     }
 
-    .app {
+    .shell {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .topbar {
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+    /* Верхняя шапка терминала */
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: rgba(22, 22, 29, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
     }
 
-    .brand {
-      font-weight: 800;
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-primary), #b45309);
+      color: #09090b;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+    }
+
+    .brand-name {
       font-size: 14px;
-      letter-spacing: 0.4px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
     }
 
-    .badges {
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .status-pill {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
-    }
-
-    .badge {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 5px 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 11px;
       border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .badge.gold { color: var(--gold); }
-
-    .stage-banner {
-      display: none;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 12px;
-      padding: 9px 12px;
       font-size: 12px;
       font-weight: 700;
-      color: #86efac;
-      justify-content: space-between;
-      align-items: center;
+      font-variant-numeric: tabular-nums;
     }
 
-    .stage-banner.show { display: flex; }
+    .dot-wrap {
+      position: relative;
+      width: 8px;
+      height: 8px;
+    }
 
-    .step-indicator {
+    .dot-core {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: block;
+    }
+
+    .dot-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: pulseRing 1.8s infinite;
+    }
+
+    /* Плашка активного этапа при Deep Link */
+    .deep-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.14), rgba(22, 22, 29, 0.9));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .deep-banner.show { display: flex; }
+    .deep-tag {
+      background: var(--gold-primary);
+      color: #09090b;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Экраны */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view.active {
+      display: flex;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Живая лента одной строкой + разворот */
+    .ticker-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ticker-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      animation: tickerMove 0.3s ease;
+    }
+
+    .ticker-user {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ticker-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .ticker-amount {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--emerald);
+      background: var(--emerald-glow);
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Сегментный переключатель FTD / RDP */
+    .segment-control {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 5px;
+      border-radius: var(--radius-md);
       gap: 6px;
     }
 
-    .step-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 8px;
-      text-align: center;
-      font-size: 11px;
+    .segment-control.hidden { display: none; }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
       font-weight: 700;
-      color: var(--muted);
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .step-pill.active {
-      border-color: var(--accent);
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--text);
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--gold-primary), #d97706);
+      color: #09090b;
+      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.28);
     }
 
-    .screen {
-      display: none;
+    /* Основной блок карточки */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .screen.active { display: flex; }
-    .screen.anim-next { animation: screenEnterNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .screen.anim-prev { animation: screenEnterPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-    .timer-banner {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(34, 197, 94, 0.12));
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .timer-label { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-    .timer-slots { font-size: 11px; color: var(--gold); font-weight: 700; }
-
-    .timer-clock {
-      background: rgba(6, 11, 22, 0.85);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      color: var(--gold);
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .feed-box {
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .feed-head {
+    .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 600;
+      align-items: flex-start;
+      gap: 10px;
     }
 
-    .live-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .live-dot::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulseDot 1.8s infinite ease-in-out;
-    }
-
-    .feed-list { display: flex; flex-direction: column; gap: 6px; }
-
-    .feed-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    .feed-user { font-weight: 700; color: var(--text); }
-    .feed-meta { color: var(--muted); font-size: 11px; }
-    .feed-win { font-weight: 800; color: var(--gold); white-space: nowrap; }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px;
-      border-radius: 12px;
-    }
-
-    .mode-switch.hidden { display: none; }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 10px 8px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--accent);
-      color: #052e16;
-    }
-
-    .panel {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
-    }
-
-    .section-title {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .game-btn {
-      text-align: left;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .game-btn.active {
-      border-color: var(--accent);
-      background: rgba(34, 197, 94, 0.14);
-    }
-
-    .game-name { display: block; font-weight: 700; font-size: 14px; margin-bottom: 2px; }
-    .game-sub { display: block; font-size: 11px; color: var(--muted); }
-
-    .amount-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .amount-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .amount-selected { color: var(--gold); font-weight: 800; }
-
-    .amounts-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .amount-chip {
-      border: 1px solid var(--border);
-      background: rgba(6, 11, 22, 0.7);
-      color: var(--text);
-      padding: 8px 4px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .amount-chip.active {
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.18);
-      color: var(--gold);
-    }
-
-    .profile-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: rgba(6, 11, 22, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 11px;
-      margin-bottom: 6px;
-    }
-
-    .profile-tag { color: var(--accent); font-weight: 700; }
-    .profile-split { color: var(--gold); font-weight: 700; }
-    .amount-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
-
-    /* Блок пароля для RDP */
-    .lock-box {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .lock-title {
-      font-size: 14px;
+    .card-title {
+      font-size: 16px;
       font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 6px;
+      color: var(--text-main);
+      margin-bottom: 3px;
     }
 
-    .lock-desc {
+    .card-subtitle {
       font-size: 12px;
-      color: var(--text);
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
-    .lock-form {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .lock-input {
-      background: rgba(6, 11, 22, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .lock-input:focus { border-color: var(--gold); }
-
-    .lock-submit {
-      border: none;
-      border-radius: 10px;
-      background: var(--gold);
-      color: #111827;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 10px 14px;
-      cursor: pointer;
-    }
-
-    .lock-error {
-      display: none;
-      font-size: 12px;
-      color: var(--danger);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .lock-error.show { display: block; }
-
-    .lock-help {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--gold);
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
-    /* Прогресс 10 сигналов для RDP */
-    .progress-wrap {
-      display: none;
-      background: rgba(6, 11, 22, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .progress-wrap.show { display: block; }
-
-    .progress-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .progress-phase { color: var(--accent); }
-    .progress-count { color: var(--gold); }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #0f172a;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 10%;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .signal-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .signal-card.pop { animation: signalPop 0.28s ease-out; }
-
-    .signal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .signal-visual-wrap {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 12px;
-      align-items: center;
-      background: rgba(6, 11, 22, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .signal-art {
-      width: 112px;
-      height: 84px;
-      border-radius: 10px;
-      background: #0b1324;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .signal-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-    .signal-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
-
-    .milestone-box {
-      display: none;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.42);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
-      font-size: 12px;
+      color: var(--text-dim);
       line-height: 1.4;
     }
 
-    .milestone-box.show { display: block; }
-    .milestone-title { font-weight: 800; color: #86efac; margin-bottom: 3px; }
+    .slot-badge {
+      background: var(--gold-glow);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
 
-    .btn-row {
+    /* Сетка выбора игр */
+    .games-matrix {
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 8px;
-      margin-top: 10px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .btn-back {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 13px 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-back:hover { border-color: var(--gold); }
-
-    .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #052e16;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
+    .game-tile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
       padding: 12px;
+      text-align: left;
+      color: var(--text-main);
       cursor: pointer;
-      margin-bottom: 10px;
       transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .cta-box {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.48);
-      border-radius: 14px;
-      padding: 14px;
+    .game-tile:hover {
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
-    .cta-title { font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
-    .cta-text { font-size: 13px; color: var(--text); line-height: 1.45; margin-bottom: 12px; }
+    .game-tile.active {
+      border-color: var(--gold-primary);
+      background: linear-gradient(160deg, rgba(234, 179, 8, 0.14), var(--bg-elevated));
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.12);
+    }
 
-    .cta-link {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #052e16;
-      font-weight: 800;
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tile-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .tile-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      background: var(--bg-subtle);
+      padding: 3px 6px;
+      border-radius: 5px;
+    }
+
+    .game-tile.active .tile-tag {
+      background: var(--gold-primary);
+      color: #09090b;
+    }
+
+    .tile-name {
       font-size: 14px;
-      padding: 13px;
-      border-radius: 10px;
+      font-weight: 800;
     }
 
-    .support-card {
-      background: var(--card);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(245, 158, 11, 0.48);
-      border-radius: 14px;
-      padding: 12px 14px;
+    .tile-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Блок депозита в лирах */
+    .deposit-section {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .support-top {
+    .dep-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dep-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .dep-value {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .dep-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .dep-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 9px 4px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dep-btn.active {
+      border-color: var(--gold-primary);
+      background: var(--gold-glow);
+      color: var(--gold-light);
+    }
+
+    .plan-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+    }
+
+    .plan-name { color: var(--emerald); font-weight: 700; }
+    .plan-math { color: var(--text-dim); font-weight: 600; }
+
+    /* Замок пароля RDP */
+    .rdp-gate {
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.12), var(--bg-card));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gate-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
     }
 
-    .support-title { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
-    .support-desc { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .gate-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
 
-    .support-btn {
-      text-decoration: none;
-      background: var(--gold);
-      color: #111827;
+    .gate-title {
+      font-size: 15px;
       font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .gate-sub {
       font-size: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .gate-input-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .gate-input {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      outline: none;
+    }
+
+    .gate-input:focus { border-color: var(--gold-primary); }
+
+    .gate-btn {
+      background: linear-gradient(135deg, var(--gold-primary), #d97706);
+      color: #09090b;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0 18px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .gate-err {
+      display: none;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .gate-err.show { display: block; }
+
+    .gate-tg-link {
+      font-size: 12px;
+      color: var(--gold-primary);
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Крупный визуальный терминал сигнала (Экран 2) */
+    .terminal-screen {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .term-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .term-canvas {
+      width: 100%;
+      height: 150px;
+      background: radial-gradient(circle at center, #14141c 0%, #09090d 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .term-readout {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .term-signal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .term-signal-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    /* Прогресс-бар 10 сигналов RDP */
+    .rdp-meter {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .rdp-meter.show { display: flex; }
+
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .meter-bar {
+      height: 7px;
+      background: var(--bg-base);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold-primary));
+      transition: width 0.35s ease;
+    }
+
+    .alert-milestone {
+      display: none;
+      background: var(--emerald-glow);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .alert-milestone.show { display: block; }
+    .alert-milestone strong { color: #6ee7b7; display: block; margin-bottom: 2px; }
+
+    /* Кнопки действий */
+    .btn-gold {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-primary), #d97706);
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 15px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.25);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:active { transform: scale(0.98); }
+
+    .btn-outline {
+      width: 100%;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      background: var(--gold-glow);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      color: var(--text-dim);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 16px;
+      cursor: pointer;
+    }
+
+    .nav-split {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    /* Чек-лист на экране 3 */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      color: #09090b;
+      font-weight: 900;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Карточка поддержки @mehmet_para */
+    .support-widget {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sup-handle {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-primary);
+    }
+
+    .sup-note {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .sup-direct {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 9px;
       white-space: nowrap;
     }
 
-    .template-box {
-      background: rgba(6, 11, 22, 0.72);
-      border: 1px dashed rgba(245, 158, 11, 0.42);
+    .msg-snippet {
+      background: var(--bg-base);
+      border: 1px dashed var(--border-subtle);
       border-radius: 10px;
-      padding: 9px 10px;
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.35;
     }
 
-    .template-preview { font-size: 11px; color: var(--muted); line-height: 1.35; }
-
-    .copy-msg-btn {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
+    .copy-pill {
+      background: var(--gold-primary);
+      color: #09090b;
+      border: none;
+      border-radius: 7px;
       padding: 7px 10px;
-      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .footer-note {
+    /* Плавающая нижняя навигация */
+    .bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(16, 16, 20, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      z-index: 50;
+    }
+
+    .dock-item {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      padding: 9px 6px;
+      border-radius: 12px;
       font-size: 11px;
-      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .dock-item.active {
+      background: var(--bg-subtle);
+      color: var(--gold-light);
+      box-shadow: inset 0 0 0 1px var(--border-gold);
+    }
+
+    .dock-step {
+      font-size: 10px;
+      opacity: 0.75;
+    }
+
+    .legal-foot {
       text-align: center;
-      line-height: 1.45;
-      padding: 0 6px;
+      font-size: 11px;
+      color: var(--text-dim);
+      padding: 0 8px;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand" id="brand-title"></div>
-      <div class="badges">
-        <span class="badge gold" id="balance-badge"></span>
-        <span class="badge" id="level-badge"></span>
+  <div class="shell">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="brand-logo">M</div>
+        <div>
+          <div class="brand-name">MEHMET • TÜRKİYE</div>
+          <div class="brand-sub" id="header-stage-sub">VIP Analiz & Erişim</div>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="dot-wrap"><span class="dot-ring"></span><span class="dot-core"></span></span>
+        <span id="live-clock">04:59</span>
       </div>
     </header>
 
-    <div class="stage-banner" id="stage-banner">
-      <span id="stage-banner-title"></span>
-      <span id="stage-banner-tag"></span>
+    <!-- Баннер зафиксированного этапа по ссылке -->
+    <div class="deep-banner" id="deep-banner">
+      <span id="deep-banner-text"></span>
+      <span class="deep-tag" id="deep-banner-tag"></span>
     </div>
 
-    <div class="step-indicator">
-      <div class="step-pill active" id="pill-1" onclick="goToScreen(1, 'prev')">1. Seçim</div>
-      <div class="step-pill" id="pill-2" onclick="goToScreen(2, currentScreen > 2 ? 'prev' : 'next')">2. Sinyaller</div>
-      <div class="step-pill" id="pill-3" onclick="goToScreen(3, 'next')">3. Erişim</div>
-    </div>
-
-    <!-- ЭКРАН 1 -->
-    <div class="screen active" id="screen-1">
-      <div class="timer-banner">
-        <div>
-          <div class="timer-label">Sinyal paketi yenileme süresi</div>
-          <div class="timer-slots" id="queue-slots"></div>
-        </div>
-        <div class="timer-clock" id="queue-timer">04:59</div>
+    <!-- ЭКРАН 1: Настройка сессии -->
+    <main class="view active" id="view-1">
+      <div class="ticker-card" id="ticker-card">
+        <div class="ticker-info" id="ticker-info"></div>
+        <div class="ticker-amount" id="ticker-amount"></div>
       </div>
 
-      <section class="feed-box">
-        <div class="feed-head">
-          <span id="feed-title"></span>
-          <span class="live-dot">CANLI</span>
-        </div>
-        <div class="feed-list" id="feed-list"></div>
-      </section>
-
-      <div class="mode-switch" id="mode-switch">
-        <button class="mode-btn active" id="btn-ftd" onclick="setMode('ftd')">İlk Adım (FTD)</button>
-        <button class="mode-btn" id="btn-rdp" onclick="setMode('rdp')">Devam Serisi (RDP 🔒)</button>
+      <div class="segment-control" id="segment-control">
+        <button class="seg-btn active" id="seg-ftd" onclick="switchStage('ftd')">İlk Adım (FTD)</button>
+        <button class="seg-btn" id="seg-rdp" onclick="switchStage('rdp')">Devam Serisi (RDP 🔒)</button>
       </div>
 
-      <!-- Замок пароля сразу при переключении на RDP -->
-      <div class="lock-box" id="rdp-lock-box" style="display:none;">
-        <div class="lock-title">🔒 RDP 10 Sinyal Serisi Kilitli</div>
-        <div class="lock-desc">
-          Devam serisine (10 sinyal) geçmek için <strong>@mehmet_para</strong> tarafından verilen erişim şifresini girin:
-        </div>
-        <div class="lock-form">
-          <input type="password" inputmode="numeric" class="lock-input" id="rdp-pass-input" placeholder="Şifreyi girin..." onkeydown="if(event.key==='Enter') unlockRdp()" />
-          <button class="lock-submit" onclick="unlockRdp()">Kilidi Aç</button>
-        </div>
-        <div class="lock-error" id="rdp-lock-error">Hatalı şifre! Güncel şifreyi @mehmet_para üzerinden alın.</div>
-        <a class="lock-help" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()">Şifrem yok — @mehmet_para'dan iste →</a>
-      </div>
-
-      <section class="panel" id="screen1-config-panel">
-        <div class="section-title" id="mode-subtitle"></div>
-        <div class="games-grid" id="games-grid"></div>
-
-        <div class="amount-box">
-          <div class="amount-head">
-            <span id="amount-label"></span>
-            <span class="amount-selected" id="amount-selected"></span>
-          </div>
-          <div class="amounts-grid" id="amounts-grid"></div>
-          <div class="profile-strip">
-            <span class="profile-tag" id="profile-tag"></span>
-            <span class="profile-split" id="profile-split"></span>
-          </div>
-          <div class="amount-note" id="amount-note"></div>
-        </div>
-
-        <button class="btn-primary" id="screen1-next-btn" onclick="goToScreen(2, 'next')">Sinyal Ekranına Geç →</button>
-      </section>
-    </div>
-
-    <!-- ЭКРАН 2 -->
-    <div class="screen" id="screen-2">
-      <section class="panel">
-        <div class="section-title" id="screen2-title"></div>
-
-        <div id="signals-unlocked-area">
-          <div class="progress-wrap" id="rdp-progress-wrap">
-            <div class="progress-head">
-              <span class="progress-phase" id="rdp-phase-label">Aşama 1: Başlangıç Serisi</span>
-              <span class="progress-count" id="rdp-count-label">Sinyal 1 / 10</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="rdp-progress-fill"></div>
-            </div>
-          </div>
-
-          <div class="signal-card" id="signal-card">
-            <div class="signal-top">
-              <span id="signal-game-label"></span>
-              <span id="signal-step-label"></span>
-            </div>
-            <div class="signal-visual-wrap">
-              <div class="signal-art" id="signal-art"></div>
-              <div>
-                <div class="signal-title" id="signal-title"></div>
-                <div class="signal-desc" id="signal-desc"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="milestone-box" id="milestone-box">
-            <div class="milestone-title" id="milestone-title"></div>
-            <div id="milestone-text"></div>
-          </div>
-
-          <button class="btn-secondary" id="generate-btn" onclick="nextSignalPreview()"></button>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-back" onclick="goToScreen(1, 'prev')">← Geri</button>
-          <button class="btn-primary" id="screen2-next-btn" onclick="goToScreen(3, 'next')">Erişim Adımına Geç →</button>
-        </div>
-      </section>
-    </div>
-
-    <!-- ЭКРАН 3 -->
-    <div class="screen" id="screen-3">
-      <section class="panel">
-        <div class="cta-box">
-          <div class="cta-title" id="cta-title"></div>
-          <div class="cta-text" id="cta-text"></div>
-          <a class="cta-link" id="cta-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleCtaClick(event)"></a>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-back" onclick="goToScreen(2, 'prev')">← Geri</button>
-          <button class="btn-back" onclick="goToScreen(1, 'prev')">Başa Dön</button>
-        </div>
-      </section>
-
-      <div class="support-card">
-        <div class="support-top">
+      <!-- Замок пароля для RDP -->
+      <div class="rdp-gate" id="rdp-gate" style="display:none;">
+        <div class="gate-head">
+          <div class="gate-icon">🔒</div>
           <div>
-            <div class="support-title">Destek Hattı • @mehmet_para</div>
-            <div class="support-desc">Yatırım onayı, RDP şifresi ve yeni seri aktivasyonu için yazın</div>
+            <div class="gate-title">RDP 10 Sinyal Serisi Kilitli</div>
+            <div class="gate-sub">İlk yatırım (FTD) sonrası <strong>@mehmet_para</strong> tarafından verilen şifreyi girin.</div>
           </div>
-          <a class="support-btn" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()">@mehmet_para</a>
         </div>
-        <div class="template-box">
-          <div class="template-preview" id="support-template-preview"></div>
-          <button class="copy-msg-btn" id="copy-msg-btn" onclick="copyAndOpenSupport()">Kopyala & Yaz</button>
+        <div class="gate-input-group">
+          <input type="password" inputmode="numeric" class="gate-input" id="gate-input" placeholder="••••" onkeydown="if(event.key==='Enter') verifyRdpPass()" />
+          <button class="gate-btn" onclick="verifyRdpPass()">Giriş Yap</button>
+        </div>
+        <div class="gate-err" id="gate-err">Şifre hatalı. Güncel kodu @mehmet_para üzerinden alın.</div>
+        <a class="gate-tg-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="logEvent('click_support_lock')">Şifrem yok — @mehmet_para'dan iste →</a>
+      </div>
+
+      <section class="card" id="config-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="config-title">Oyun ve Bütçe Seçimi</div>
+            <div class="card-subtitle" id="config-subtitle"></div>
+          </div>
+          <span class="slot-badge" id="slot-badge"></span>
+        </div>
+
+        <div class="games-matrix" id="games-matrix"></div>
+
+        <div class="deposit-section">
+          <div class="dep-row">
+            <span class="dep-label" id="dep-label">Yatırım tutarı (Min. 500 ₺)</span>
+            <span class="dep-value" id="dep-value">500 ₺</span>
+          </div>
+          <div class="dep-pills" id="dep-pills"></div>
+          <div class="plan-summary">
+            <span class="plan-name" id="plan-name"></span>
+            <span class="plan-math" id="plan-math"></span>
+          </div>
+        </div>
+
+        <button class="btn-gold" onclick="navigateView(2)">Sinyal Terminaline Geç →</button>
+      </section>
+    </main>
+
+    <!-- ЭКРАН 2: Визуальный терминал сигналов -->
+    <main class="view" id="view-2">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="term-header-title">Canlı Sinyal Şeması</div>
+            <div class="card-subtitle" id="term-header-sub"></div>
+          </div>
+          <span class="slot-badge" id="term-counter-badge"></span>
+        </div>
+
+        <!-- Шкала 10 сигналов для RDP -->
+        <div class="rdp-meter" id="rdp-meter">
+          <div class="meter-labels">
+            <span style="color: var(--emerald);" id="meter-phase">Aşama 1 / 3</span>
+            <span style="color: var(--gold-light);" id="meter-step">Sinyal 1 / 10</span>
+          </div>
+          <div class="meter-bar">
+            <div class="meter-fill" id="meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="terminal-screen">
+          <div class="term-meta">
+            <span id="term-game-info"></span>
+            <span style="color: var(--emerald);">● TR HATTI AKTİF</span>
+          </div>
+          <div class="term-canvas" id="term-canvas"></div>
+          <div class="term-readout">
+            <div class="term-signal-title" id="term-signal-title"></div>
+            <div class="term-signal-desc" id="term-signal-desc"></div>
+          </div>
+        </div>
+
+        <div class="alert-milestone" id="alert-milestone">
+          <strong id="milestone-head"></strong>
+          <span id="milestone-body"></span>
+        </div>
+
+        <button class="btn-outline" id="next-signal-btn" onclick="advanceSignal()"></button>
+
+        <div class="nav-split">
+          <button class="btn-ghost" onclick="navigateView(1)">← Geri</button>
+          <button class="btn-gold" onclick="navigateView(3)">Erişim Adımına Geç →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ЭКРАН 3: Пополнение и поддержка -->
+    <main class="view" id="view-3">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="cta-head"></div>
+            <div class="card-subtitle" id="cta-desc"></div>
+          </div>
+          <span class="slot-badge" id="cta-amount-badge"></span>
+        </div>
+
+        <div class="steps-list" id="steps-list"></div>
+
+        <a class="btn-gold" id="final-ref-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleRefClick(event)"></a>
+
+        <div class="nav-split">
+          <button class="btn-ghost" onclick="navigateView(2)">← Sinyaller</button>
+          <button class="btn-ghost" onclick="navigateView(1)">Başa Dön</button>
+        </div>
+      </section>
+
+      <div class="support-widget">
+        <div class="sup-header">
+          <div>
+            <div class="sup-handle">Destek Hattı • @mehmet_para</div>
+            <div class="sup-note">Yatırım onayı, RDP şifresi ve seri aktivasyonu</div>
+          </div>
+          <a class="sup-direct" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="logEvent('click_support_direct')">Sohbete Git</a>
+        </div>
+        <div class="msg-snippet">
+          <span id="msg-preview"></span>
+          <button class="copy-pill" id="copy-pill" onclick="copySupportText()">Kopyala & Yaz</button>
         </div>
       </div>
-    </div>
+    </main>
 
-    <p class="footer-note" id="footer-note"></p>
+    <p class="legal-foot">18+ • Sorumlu kullanım. Sinyaller en az 500 ₺ yatırım adımı sonrasında sağlanır.</p>
   </div>
 
-  <script>
-    // ПАРОЛЬ ДЛЯ РЕЖИМА RDP
-    const RDP_PASSWORD = "2121";
+  <!-- Плавающая нижняя навигация -->
+  <nav class="bottom-dock">
+    <button class="dock-item active" id="dock-1" onclick="navigateView(1)">
+      <span class="dock-step">ADIM 1</span>
+      <span>Seçim</span>
+    </button>
+    <button class="dock-item" id="dock-2" onclick="navigateView(2)">
+      <span class="dock-step">ADIM 2</span>
+      <span>Sinyaller</span>
+    </button>
+    <button class="dock-item" id="dock-3" onclick="navigateView(3)">
+      <span class="dock-step">ADIM 3</span>
+      <span>Erişim</span>
+    </button>
+  </nav>
 
+  <script>
+    const RDP_PASSWORD = "2121";
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
     const SUPPORT_URL = "https://t.me/mehmet_para";
-    const STORAGE_KEY = "mehmet_tr_state_v3";
+    const STATE_KEY = "mehmet_terminal_state_v1";
     const UNLOCK_KEY = "mehmet_rdp_unlocked_2121";
 
-    const ART_SVGS = {
-      aviator: `
-        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 56C30 50 52 34 82 14" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="82" cy="14" r="5" fill="#f59e0b"/>
-          <text x="12" y="24" fill="#f8fafc" font-size="13" font-weight="800">1.65x</text>
-        </svg>
-      `,
-      mines: `
-        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="10" width="18" height="14" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
-          <rect x="38" y="10" width="18" height="14" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
-          <rect x="62" y="10" width="18" height="14" rx="4" fill="#1e293b" stroke="#334155"/>
-          <rect x="14" y="29" width="18" height="14" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
-          <rect x="38" y="29" width="18" height="14" rx="4" fill="#1e293b" stroke="#334155"/>
-          <rect x="62" y="29" width="18" height="14" rx="4" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b"/>
-          <text x="19" y="21" fill="#86efac" font-size="10" font-weight="800">OK</text>
-          <text x="43" y="21" fill="#86efac" font-size="10" font-weight="800">OK</text>
-          <text x="19" y="40" fill="#86efac" font-size="10" font-weight="800">OK</text>
-        </svg>
-      `,
-      apple: `
-        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="12" y="14" width="20" height="16" rx="5" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
-          <rect x="38" y="14" width="20" height="16" rx="5" fill="#1e293b" stroke="#334155"/>
-          <rect x="64" y="14" width="20" height="16" rx="5" fill="#1e293b" stroke="#334155"/>
-          <circle cx="22" cy="22" r="5" fill="#22c55e"/>
-          <text x="14" y="50" fill="#f59e0b" font-size="11" font-weight="800">1. SIRA • SOL</text>
-        </svg>
-      `,
-      penalty: `
-        <svg width="96" height="68" viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="12" width="68" height="32" rx="4" stroke="#94a3b8" stroke-width="2"/>
-          <circle cx="26" cy="22" r="6" fill="#22c55e"/>
-          <path d="M48 56L28 26" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3 3"/>
-          <text x="20" y="62" fill="#f8fafc" font-size="10" font-weight="700">SOL KÖŞE</text>
-        </svg>
-      `
-    };
+    const WINNERS_FEED = [
+      { user: "Emre K. • İstanbul", meta: "Aviator • FTD • 1 dk önce", win: "+1.450 ₺" },
+      { user: "Zeynep A. • Ankara", meta: "Mines 5x5 • RDP • 2 dk önce", win: "+2.800 ₺" },
+      { user: "Burak Y. • İzmir", meta: "Apple Fortune • FTD • 3 dk önce", win: "+920 ₺" },
+      { user: "Merve T. • Bursa", meta: "Penalty • RDP • 4 dk önce", win: "+4.150 ₺" },
+      { user: "Caner D. • Antalya", meta: "Aviator • FTD • 5 dk önce", win: "+670 ₺" },
+      { user: "Elif S. • Adana", meta: "Mines 5x5 • RDP • 6 dk önce", win: "+3.300 ₺" }
+    ];
 
-    const CONFIG = {
-      brand: "MEHMET • TÜRKİYE",
-      balance: "500 ₺",
-      currency: "₺",
-      feedTitle: "Son İşlem ve Kazanç Akışı (500 ₺+)",
-      amounts: [500, 1000, 2000, 5000],
-      defaultAmount: 500,
-      redirectOnCta: false,
-      winners: [
-        { name: "Emre K.", city: "İstanbul", game: "Aviator", amount: "1.450 ₺", tag: "FTD", ago: "1 dk önce" },
-        { name: "Zeynep A.", city: "Ankara", game: "Mines 5x5", amount: "2.800 ₺", tag: "RDP", ago: "2 dk önce" },
-        { name: "Burak Y.", city: "İzmir", game: "Apple Fortune", amount: "920 ₺", tag: "FTD", ago: "3 dk önce" },
-        { name: "Merve T.", city: "Bursa", game: "Penalty", amount: "4.150 ₺", tag: "RDP", ago: "4 dk önce" },
-        { name: "Caner D.", city: "Antalya", game: "Aviator", amount: "670 ₺", tag: "FTD", ago: "5 dk önce" },
-        { name: "Elif S.", city: "Adana", game: "Mines 5x5", amount: "3.300 ₺", tag: "RDP", ago: "6 dk önce" }
-      ],
-      games: [
-        {
-          id: "aviator",
-          name: "Aviator",
-          sub: "Çarpan sinyali",
-          ftdPreviews: [
-            { title: "Örnek Çıkış: 1.65x", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tam erişim ve RDP şifresi açılır." },
-            { title: "Örnek Çıkış: 1.80x", desc: "FTD adımı tamamlandığında 10 sinyallik RDP serisine geçiş hakkı verilir." }
-          ],
-          rdpSignals: [
-            { title: "RDP Sinyal #1: 1.55x Çıkış", desc: "Seri başlangıcı: düşük riskli ilk tur sabit çarpan hedefi." },
-            { title: "RDP Sinyal #2: 1.72x Çıkış", desc: "2. tur ritim devamı: belirlenen çarpan noktasında kademeli çıkış." },
-            { title: "RDP Sinyal #3: 1.90x Çıkış", desc: "İlk 3 sinyal tamamlanıyor: bakiye koruma kuralını aktif tutun." },
-            { title: "RDP Sinyal #4: 1.60x Çıkış", desc: "Orta seri başlangıcı: tempo kontrolü için dengeli giriş." },
-            { title: "RDP Sinyal #5: 2.10x Çıkış", desc: "5. adım yükseliş penceresi: hedef çarpan sonrası bekleme önerilir." },
-            { title: "RDP Sinyal #6: 1.75x Çıkış", desc: "6. adım sabitleme: seri içi kazanç koruma adımı." },
-            { title: "RDP Sinyal #7: 2.25x Çıkış", desc: "7. adım ivme sinyali: son 3 sinyallik final bloğuna hazırlık." },
-            { title: "RDP Sinyal #8: 1.85x Çıkış", desc: "Final bloğu #8: yüksek disiplinle kademeli ilerleme." },
-            { title: "RDP Sinyal #9: 2.40x Çıkış", desc: "Final bloğu #9: serinin en güçlü çarpan aralıklarından biri." },
-            { title: "RDP Sinyal #10: 2.05x Final", desc: "10/10 seri tamamlandı! Yeni 10 sinyal paketi için tekrar RDP adımı açabilirsiniz." }
-          ]
-        },
-        {
-          id: "mines",
-          name: "Mines 5x5",
-          sub: "Kare şeması",
-          ftdPreviews: [
-            { title: "Örnek Şema: 3 Güvenli Kare", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 sinyallik RDP şifresi açılır." },
-            { title: "Örnek Şema: Kademeli Adım", desc: "FTD sonrası devam serisinde 10 ayrı kare haritası aktifleşir." }
-          ],
-          rdpSignals: [
-            { title: "RDP Harita #1: Sol Üst 3 Kare", desc: "1. sıra 1-2 ve 2. sıra 1 numaralı kareler güvenli başlangıç." },
-            { title: "RDP Harita #2: Merkez Çapraz", desc: "Orta blokta 3 adımlı kısa seri ve anında toplama planı." },
-            { title: "RDP Harita #3: Sağ Kenar Hattı", desc: "3. ve 4. sütunda 3 güvenli kare seçimi." },
-            { title: "RDP Harita #4: Alt Sıra Açılımı", desc: "4. sıra sol-orta-sağ dengeli 3 kare kombinasyonu." },
-            { title: "RDP Harita #5: L-Formasyonu", desc: "5. sinyal özel şema: 4 güvenli kareye kadar kademeli kontrol." },
-            { title: "RDP Harita #6: Üst Köşe Dönüşü", desc: "6. turda kısa 2-3 karelik hızlı sabitleme haritası." },
-            { title: "RDP Harita #7: Çift Çapraz Plan", desc: "7. sinyal: orta eksen üzerinde 4 güvenli nokta." },
-            { title: "RDP Harita #8: İç Kare Bloğu", desc: "Final bloğu #8: merkez 4 karede kontrollü ilerleme." },
-            { title: "RDP Harita #9: Geniş Hat (4 Kare)", desc: "Final bloğu #9: yüksek çarpan için 4 adımlı harita." },
-            { title: "RDP Harita #10: Final 5x5 Şeması", desc: "10/10 seri tamamlandı! Yeni 10 harita için sonraki RDP turuna geçin." }
-          ]
-        },
-        {
-          id: "apple",
-          name: "Apple Fortune",
-          sub: "Satır şeması",
-          ftdPreviews: [
-            { title: "Örnek Adım: 1. Sıra Sol", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 adımlık RDP serisi açılır." },
-            { title: "Örnek Adım: 2. Sıra Sağ", desc: "FTD tamamlandığında 10 sinyallik sıra planına erişim verilir." }
-          ],
-          rdpSignals: [
-            { title: "RDP Sıra #1: Sol → Orta", desc: "İlk 2 kademede hızlı sabitleme rotası." },
-            { title: "RDP Sıra #2: Sağ → Sol", desc: "2. tur dönüşümlü satır geçişi." },
-            { title: "RDP Sıra #3: Orta → Sağ → Sol", desc: "3 kademeli yükseliş rotası." },
-            { title: "RDP Sıra #4: Sol → Sol → Orta", desc: "4. sinyal dengeli kademe planı." },
-            { title: "RDP Sıra #5: Sağ → Orta → Sağ", desc: "5. sinyal seri ortası çarpan hedefi." },
-            { title: "RDP Sıra #6: Orta → Sol", desc: "6. tur kısa ve güvenli sabitleme." },
-            { title: "RDP Sıra #7: Sol → Sağ → Sağ", desc: "7. sinyal yüksek kademe hazırlığı." },
-            { title: "RDP Sıra #8: Sağ → Sol → Orta", desc: "Final bloğu #8: 3 kademeli net rota." },
-            { title: "RDP Sıra #9: Orta → Sağ → Sol → Sol", desc: "Final bloğu #9: 4 kademeli üst seviye seri." },
-            { title: "RDP Sıra #10: Final Rotası", desc: "10/10 seri tamamlandı! Yeni 10 sinyal paketi için RDP devam adımına geçin." }
-          ]
-        },
-        {
-          id: "penalty",
-          name: "Penalty",
-          sub: "Köşe şeması",
-          ftdPreviews: [
-            { title: "Örnek Yön: Sol Köşe", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 sinyallik RDP serisi açılır." },
-            { title: "Örnek Yön: Sağ Köşe", desc: "FTD sonrası devam serisinde 10 vuruş şeması aktifleşir." }
-          ],
-          rdpSignals: [
-            { title: "RDP Vuruş #1: Sol Üst Köşe", desc: "İlk seri açılışı: sol üst hedef." },
-            { title: "RDP Vuruş #2: Sağ Alt Köşe", desc: "2. adım çapraz köşe değişimi." },
-            { title: "RDP Vuruş #3: Orta Üst", desc: "3. adım merkez üst nokta." },
-            { title: "RDP Vuruş #4: Sol Alt Köşe", desc: "4. sinyal düşük riskli köşe vuruşu." },
-            { title: "RDP Vuruş #5: Sağ Üst Köşe", desc: "5. sinyal seri ortası yükseliş vuruşu." },
-            { title: "RDP Vuruş #6: Sol Üst → Sağ Alt", desc: "6. tur ikili kombinasyon planı." },
-            { title: "RDP Vuruş #7: Sağ Üst → Orta", desc: "7. sinyal final bloğu öncesi ivme." },
-            { title: "RDP Vuruş #8: Sol Alt → Sağ Üst", desc: "Final bloğu #8: çift köşe serisi." },
-            { title: "RDP Vuruş #9: Orta Üst → Sol Üst", desc: "Final bloğu #9: yüksek oran hedefi." },
-            { title: "RDP Vuruş #10: Final Vuruşu", desc: "10/10 seri tamamlandı! Yeni 10 sinyal döngüsü için RDP adımını tekrarlayın." }
-          ]
-        }
-      ],
-      modes: {
-        ftd: {
-          bannerTitle: "Yeni Üye Başlangıç Akışı Aktif",
-          bannerTag: "FTD • 1. Aşama",
-          subtitle: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para üzerinden RDP şifresi açılır",
-          level: "Seviye 1 / 4",
-          slotsText: "Aktif FTD Paketi: 4 / 12 slot",
-          amountLabel: "İlk yatırım tutarı (Min. 500 ₺)",
-          amountNote: "FTD tamamlandıktan sonra @mehmet_para size 10 sinyallik RDP şifresini verir.",
-          screen2Title: "FTD Ön İzleme Kartı (10 Sinyal RDP Şifre ile Açılır)",
-          generateText: "Örnek Kartı Değiştir",
-          ctaTitle: "1. Adım: İlk Yatırımı Tamamlayın (FTD)",
-          ctaText: "Bağlantıdan ilk yatırımı (min. 500 ₺) yapın, ardından @mehmet_para desteğine yazarak 10 sinyallik RDP erişim şifresini alın.",
-          ctaButton: "İlk Adıma Geç (FTD)",
-          ctaUrl: REF_URL,
-          footer: "18+ • Sorumlu kullanım. FTD sonrası RDP 10 sinyal şifresi @mehmet_para üzerinden verilir."
-        },
-        rdp: {
-          bannerTitle: "Devam Serisi Aktif • 10 Sinyal Paketi",
-          bannerTag: "RDP • 10 Sinyal",
-          subtitle: "Devam yatırımı (min. 500 ₺) ve şifre onayı ile 10 sinyallik özel seri",
-          level: "Seviye 2 / 4 • VIP",
-          slotsText: "Aktif RDP Serisi: 10 Sinyal Paketi",
-          amountLabel: "Devam yatırım tutarı (Min. 500 ₺)",
-          amountNote: "Her RDP döngüsünde 10 yeni sinyal açılır; seri bitince yeni RDP ile devam edebilirsiniz.",
-          screen2Title: "RDP Özel Seri • 10 Sinyal Akışı",
-          generateText: "Sonraki RDP Sinyalini Aç →",
-          ctaTitle: "Yeni 10 Sinyal Döngüsü İçin Devam Et (RDP)",
-          ctaText: "Mevcut 10 sinyallik seriyi tamamladınız veya yeni döngüye geçiyorsunuz. Bağlantıdan devam yatırımı (min. 500 ₺) yapıp @mehmet_para ile yeni şifrenizi onaylayın.",
-          ctaButton: "Yeni RDP Yatırımına Geç →",
-          ctaUrl: REF_URL,
-          footer: "18+ • Sorumlu kullanım. Her RDP döngüsünde 10 sinyal kademeli olarak sunulur."
-        }
+    const GAMES = [
+      {
+        id: "aviator",
+        name: "Aviator",
+        icon: "✈️",
+        tag: "Çarpan",
+        desc: "Kademeli çıkış hedefi",
+        ftd: [
+          { mult: "1.65x", title: "Ön İzleme Çıkış: 1.65x", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tam erişim ve 10 sinyallik RDP şifresi açılır." },
+          { mult: "1.82x", title: "Ön İzleme Çıkış: 1.82x", desc: "FTD tamamlandığında 10 sinyallik özel RDP serisine geçiş hakkı verilir." }
+        ],
+        rdp: [
+          { mult: "1.55x", title: "RDP Sinyal #1 • 1.55x Çıkış", desc: "Seri açılışı: düşük riskli ilk tur sabit çarpan hedefi." },
+          { mult: "1.72x", title: "RDP Sinyal #2 • 1.72x Çıkış", desc: "2. tur ritim devamı: belirlenen noktada kademeli çıkış." },
+          { mult: "1.90x", title: "RDP Sinyal #3 • 1.90x Çıkış", desc: "İlk 3 sinyal tamamlanıyor: bakiye koruma kuralını aktif tutun." },
+          { mult: "1.62x", title: "RDP Sinyal #4 • 1.62x Çıkış", desc: "Orta seri başlangıcı: tempo kontrolü için dengeli giriş." },
+          { mult: "2.10x", title: "RDP Sinyal #5 • 2.10x Çıkış", desc: "5. adım yükseliş penceresi: hedef sonrası kısa bekleme önerilir." },
+          { mult: "1.76x", title: "RDP Sinyal #6 • 1.76x Çıkış", desc: "6. adım sabitleme: seri içi kazanç koruma adımı." },
+          { mult: "2.25x", title: "RDP Sinyal #7 • 2.25x Çıkış", desc: "7. adım ivme sinyali: son 3 sinyallik final bloğuna hazırlık." },
+          { mult: "1.88x", title: "RDP Sinyal #8 • 1.88x Çıkış", desc: "Final bloğu #8: disiplinli kademeli ilerleme." },
+          { mult: "2.40x", title: "RDP Sinyal #9 • 2.40x Çıkış", desc: "Final bloğu #9: serinin en güçlü çarpan aralıklarından biri." },
+          { mult: "2.05x", title: "RDP Sinyal #10 • 2.05x Final", desc: "10/10 seri tamamlandı! Yeni 10 sinyal döngüsü için tekrar RDP adımı açabilirsiniz." }
+        ]
+      },
+      {
+        id: "mines",
+        name: "Mines 5x5",
+        icon: "💎",
+        tag: "5x5 Grid",
+        desc: "Güvenli kare haritası",
+        ftd: [
+          { cells: [0, 1, 5], title: "Ön İzleme: 3 Güvenli Kare", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 ayrı 5x5 haritası açılır." },
+          { cells: [2, 7, 12], title: "Ön İzleme: Merkez Hattı", desc: "FTD sonrası devam serisinde 10 sinyallik RDP erişimi aktifleşir." }
+        ],
+        rdp: [
+          { cells: [0, 1, 5], title: "RDP Harita #1 • Sol Üst Blok", desc: "İşaretli 3 güvenli kareyi açıp kazancı sabitleyin." },
+          { cells: [6, 12, 18], title: "RDP Harita #2 • Ana Çapraz", desc: "Orta eksende 3 adımlı kısa seri haritası." },
+          { cells: [3, 4, 9], title: "RDP Harita #3 • Sağ Üst Köşe", desc: "Sağ üst bölgede 3 güvenli nokta seçimi." },
+          { cells: [15, 16, 21], title: "RDP Harita #4 • Sol Alt Hat", desc: "Alt satırlarda dengeli 3 kare kombinasyonu." },
+          { cells: [1, 6, 11, 12], title: "RDP Harita #5 • L-Formasyonu", desc: "5. sinyal özel şema: 4 güvenli kareye kadar kontrol." },
+          { cells: [4, 8, 12], title: "RDP Harita #6 • Ters Çapraz", desc: "6. turda 3 karelik hızlı sabitleme planı." },
+          { cells: [2, 7, 12, 17], title: "RDP Harita #7 • Dikey Eksen", desc: "7. sinyal: orta sütun boyunca 4 güvenli kare." },
+          { cells: [6, 8, 16, 18], title: "RDP Harita #8 • Dört Köşe İç", desc: "Final bloğu #8: simetrik 4 kare haritası." },
+          { cells: [10, 11, 12, 13], title: "RDP Harita #9 • Yatay Hat", desc: "Final bloğu #9: orta yatay eksende 4 adım." },
+          { cells: [0, 4, 12, 20, 24], title: "RDP Harita #10 • Final X-Şeması", desc: "10/10 seri tamamlandı! Yeni 10 harita için sonraki RDP turuna geçin." }
+        ]
+      },
+      {
+        id: "apple",
+        name: "Apple Fortune",
+        icon: "🍎",
+        tag: "Sıra Planı",
+        desc: "Adım adım rota",
+        ftd: [
+          { row: 1, col: "SOL", title: "Ön İzleme: 1. Sıra Sol", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 sinyallik rota planı açılır." },
+          { row: 2, col: "SAĞ", title: "Ön İzleme: 2. Sıra Sağ", desc: "FTD tamamlandığında 10 sinyallik RDP serisi aktifleşir." }
+        ],
+        rdp: [
+          { row: 1, col: "SOL → ORTA", title: "RDP Rota #1 • Sol → Orta", desc: "İlk 2 kademede hızlı sabitleme rotası." },
+          { row: 2, col: "SAĞ → SOL", title: "RDP Rota #2 • Sağ → Sol", desc: "2. tur dönüşümlü satır geçişi." },
+          { row: 3, col: "ORTA → SAĞ → SOL", title: "RDP Rota #3 • 3 Kademe", desc: "3 adımlı dengeli yükseliş rotası." },
+          { row: 2, col: "SOL → SOL → ORTA", title: "RDP Rota #4 • Sol Ağırlıklı", desc: "4. sinyal kademe kontrol planı." },
+          { row: 3, col: "SAĞ → ORTA → SAĞ", title: "RDP Rota #5 • Orta Seri", desc: "5. sinyal seri ortası çarpan hedefi." },
+          { row: 2, col: "ORTA → SOL", title: "RDP Rota #6 • Kısa Sabitleme", desc: "6. tur 2 adımlı güvenli geçiş." },
+          { row: 3, col: "SOL → SAĞ → SAĞ", title: "RDP Rota #7 • İvme Rotası", desc: "7. sinyal final bloğu öncesi hazırlık." },
+          { row: 3, col: "SAĞ → SOL → ORTA", title: "RDP Rota #8 • Final Blok 1", desc: "Final bloğu #8: net 3 adımlı şema." },
+          { row: 4, col: "ORTA → SAĞ → SOL → SOL", title: "RDP Rota #9 • 4 Kademe", desc: "Final bloğu #9: 4 adımlı üst seviye rota." },
+          { row: 4, col: "SOL → ORTA → SAĞ → ORTA", title: "RDP Rota #10 • Final Rotası", desc: "10/10 seri tamamlandı! Yeni 10 sinyal için RDP devam adımına geçin." }
+        ]
+      },
+      {
+        id: "penalty",
+        name: "Penalty",
+        icon: "⚽",
+        tag: "Köşe Atışı",
+        desc: "Hedef bölge seçimi",
+        ftd: [
+          { spot: "SOL ÜST", cx: 28, cy: 26, title: "Ön İzleme: Sol Üst Köşe", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 vuruşluk RDP serisi açılır." },
+          { spot: "SAĞ ÜST", cx: 92, cy: 26, title: "Ön İzleme: Sağ Üst Köşe", desc: "FTD sonrası devam serisinde 10 sinyal şeması aktifleşir." }
+        ],
+        rdp: [
+          { spot: "SOL ÜST", cx: 28, cy: 26, title: "RDP Vuruş #1 • Sol Üst", desc: "Seri başlangıcı: sol üst köşe hedefi." },
+          { spot: "SAĞ ALT", cx: 92, cy: 52, title: "RDP Vuruş #2 • Sağ Alt", desc: "2. adım çapraz köşe değişimi." },
+          { spot: "ORTA ÜST", cx: 60, cy: 24, title: "RDP Vuruş #3 • Orta Üst", desc: "3. adım merkez üst nokta." },
+          { spot: "SOL ALT", cx: 28, cy: 52, title: "RDP Vuruş #4 • Sol Alt", desc: "4. sinyal düşük riskli köşe vuruşu." },
+          { spot: "SAĞ ÜST", cx: 92, cy: 26, title: "RDP Vuruş #5 • Sağ Üst", desc: "5. sinyal seri ortası yükseliş vuruşu." },
+          { spot: "SOL ÜST → SAĞ ALT", cx: 92, cy: 52, title: "RDP Vuruş #6 • Çift Köşe", desc: "6. tur ikili kombinasyon hedefi." },
+          { spot: "SAĞ ÜST → ORTA", cx: 60, cy: 24, title: "RDP Vuruş #7 • Merkez Geçiş", desc: "7. sinyal final bloğu öncesi ivme." },
+          { spot: "SOL ALT → SAĞ ÜST", cx: 92, cy: 26, title: "RDP Vuruş #8 • Final Blok 1", desc: "Final bloğu #8: çapraz üst köşe." },
+          { spot: "ORTA ÜST → SOL ÜST", cx: 28, cy: 26, title: "RDP Vuruş #9 • Final Blok 2", desc: "Final bloğu #9: yüksek oran hedefi." },
+          { spot: "SAĞ ÜST FİNAL", cx: 92, cy: 26, title: "RDP Vuruş #10 • Final Atışı", desc: "10/10 seri tamamlandı! Yeni 10 sinyal döngüsü için RDP adımını tekrarlayın." }
+        ]
       }
+    ];
+
+    const AMOUNTS = [500, 1000, 2000, 5000];
+    const urlParams = new URLSearchParams(window.location.search);
+    const lockedStage = (urlParams.get("stage") || urlParams.get("mode") || "").toLowerCase();
+    const isLockedByUrl = lockedStage === "ftd" || lockedStage === "rdp";
+
+    let state = {
+      stage: "ftd",
+      gameId: "aviator",
+      amount: 500,
+      view: 1,
+      ftdIdx: 0,
+      rdpIdx: 0,
+      unlocked: false
     };
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const lockedStageParam = (urlParams.get("stage") || urlParams.get("mode") || "").toLowerCase();
-    const isStageLocked = lockedStageParam === "ftd" || lockedStageParam === "rdp";
+    let feedIndex = 0;
+    let clockSec = 299;
 
-    let currentMode = "ftd";
-    let currentGame = CONFIG.games[0];
-    let currentAmount = CONFIG.defaultAmount;
-    let currentScreen = 1;
-    let ftdPreviewIndex = 0;
-    let rdpSignalIndex = 0;
-    let rdpUnlocked = false;
-    let feedOffset = 0;
-    let remainingSeconds = 299;
-
-    function checkStoredUnlock() {
+    function initUnlock() {
       try {
         if (localStorage.getItem(UNLOCK_KEY) === "1") return true;
       } catch (_) {}
-      const urlKey = urlParams.get("key") || urlParams.get("pass") || "";
-      if (urlKey && urlKey === RDP_PASSWORD) {
+      const key = urlParams.get("key") || urlParams.get("pass") || "";
+      if (key === RDP_PASSWORD) {
         try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (_) {}
         return true;
       }
       return false;
     }
 
-    function isRdpBlocked() {
-      return currentMode === "rdp" && !rdpUnlocked;
-    }
-
-    function unlockRdp() {
-      const input = document.getElementById("rdp-pass-input");
-      const err = document.getElementById("rdp-lock-error");
-      const val = (input.value || "").trim();
-
-      if (val === RDP_PASSWORD) {
-        rdpUnlocked = true;
-        err.classList.remove("show");
-        try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (_) {}
-        trackEvent("unlock_rdp_success", { game: currentGame.id, amount: currentAmount });
-        updateRdpLockUI();
-        renderSignalCard();
-      } else {
-        err.classList.add("show");
-        input.focus();
-        trackEvent("unlock_rdp_failed");
-      }
-    }
-
-    function updateRdpLockUI() {
-      const lockBox = document.getElementById("rdp-lock-box");
-      const configPanel = document.getElementById("screen1-config-panel");
-      const progressWrap = document.getElementById("rdp-progress-wrap");
-      const rdpBtn = document.getElementById("btn-rdp");
-
-      rdpBtn.textContent = rdpUnlocked ? "Devam Serisi (RDP ✓)" : "Devam Serisi (RDP 🔒)";
-
-      if (isRdpBlocked()) {
-        lockBox.style.display = "block";
-        configPanel.style.display = "none";
-      } else {
-        lockBox.style.display = "none";
-        configPanel.style.display = "block";
-        progressWrap.classList.toggle("show", currentMode === "rdp");
-      }
-    }
-
-    function goToScreen(num, direction = "next") {
-      if (num < 1 || num > 3) return;
-      if (num > 1 && isRdpBlocked()) {
-        const input = document.getElementById("rdp-pass-input");
-        if (input) input.focus();
-        return;
-      }
-
-      currentScreen = num;
-
-      for (let i = 1; i <= 3; i++) {
-        const el = document.getElementById(`screen-${i}`);
-        const pill = document.getElementById(`pill-${i}`);
-        pill.classList.toggle("active", i === num);
-
-        el.classList.remove("active", "anim-next", "anim-prev");
-        if (i === num) {
-          el.classList.add("active");
-          void el.offsetWidth;
-          el.classList.add(direction === "prev" ? "anim-prev" : "anim-next");
-        }
-      }
-      if (num === 2) {
-        renderSignalCard();
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
     function saveState() {
       try {
-        sessionStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({ mode: currentMode, gameId: currentGame.id, amount: currentAmount })
-        );
+        sessionStorage.setItem(STATE_KEY, JSON.stringify({
+          stage: state.stage,
+          gameId: state.gameId,
+          amount: state.amount
+        }));
       } catch (_) {}
     }
 
     function loadState() {
       try {
-        const raw = sessionStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        return JSON.parse(raw);
+        const raw = sessionStorage.getItem(STATE_KEY);
+        return raw ? JSON.parse(raw) : null;
       } catch (_) {
         return null;
       }
     }
 
-    function updateTimer() {
-      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
-      const secs = String(remainingSeconds % 60).padStart(2, "0");
-      document.getElementById("queue-timer").textContent = `${mins}:${secs}`;
-      remainingSeconds = remainingSeconds > 0 ? remainingSeconds - 1 : 299;
-    }
-
-    function renderFeed() {
-      document.getElementById("feed-title").textContent = CONFIG.feedTitle;
-      const list = document.getElementById("feed-list");
-      const items = [];
-      for (let i = 0; i < 3; i++) {
-        const entry = CONFIG.winners[(feedOffset + i) % CONFIG.winners.length];
-        items.push(`
-          <div class="feed-item">
-            <div>
-              <div class="feed-user">${entry.name} • ${entry.city}</div>
-              <div class="feed-meta">${entry.game} • ${entry.tag} • ${entry.ago}</div>
-            </div>
-            <div class="feed-win">+${entry.amount}</div>
-          </div>
-        `);
-      }
-      list.innerHTML = items.join("");
-      feedOffset = (feedOffset + 1) % CONFIG.winners.length;
-    }
-
-    function trackEvent(eventName, payload = {}) {
+    function logEvent(name, data = {}) {
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: eventName, ...payload });
+      window.dataLayer.push({ event: name, ...data });
       if (typeof window.fbq === "function") {
-        window.fbq("trackCustom", eventName, payload);
+        window.fbq("trackCustom", name, data);
       }
     }
 
-    function buildTargetUrl(baseUrl) {
-      const params = new URLSearchParams(window.location.search);
-      params.delete("mode");
-      params.delete("stage");
-      params.delete("key");
-      params.delete("pass");
-      params.set("step", currentMode);
-      params.set("game", currentGame.id);
-      params.set("amount", String(currentAmount));
-      const query = params.toString();
-      return query ? baseUrl + (baseUrl.includes("?") ? "&" : "?") + query : baseUrl;
+    function getActiveGame() {
+      return GAMES.find(g => g.id === state.gameId) || GAMES[0];
     }
 
-    function buildSupportMessage() {
-      if (currentMode === "rdp") {
-        return `Selam, RDP devam adımı için ${currentGame.name} (${currentAmount} ₺) seçtim. 10 sinyallik yeni seri / şifre için bilgi almak istiyorum.`;
+    function isRdpLocked() {
+      return state.stage === "rdp" && !state.unlocked;
+    }
+
+    function verifyRdpPass() {
+      const inp = document.getElementById("gate-input");
+      const err = document.getElementById("gate-err");
+      if ((inp.value || "").trim() === RDP_PASSWORD) {
+        state.unlocked = true;
+        err.classList.remove("show");
+        try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (_) {}
+        logEvent("rdp_unlocked", { game: state.gameId, amount: state.amount });
+        renderAll();
+      } else {
+        err.classList.add("show");
+        inp.focus();
       }
-      return `Selam, FTD ilk yatırım (${currentAmount} ₺) için ${currentGame.name} seçtim. Yatırım sonrası 10 sinyallik RDP şifresi için yazıyorum.`;
     }
 
-    function refreshProfileAndTemplate() {
-      const steps = currentAmount >= 2000 ? 5 : 4;
-      const perStep = Math.round(currentAmount / steps);
-      const profileName = currentMode === "rdp"
-        ? (currentAmount >= 2000 ? "RDP 10 Sinyal • Üst Seviye" : "RDP 10 Sinyal • Standart Seri")
-        : (currentAmount >= 2000 ? "FTD Geniş Başlangıç Planı" : "FTD Dengeli Başlangıç Planı");
-
-      document.getElementById("profile-tag").textContent = profileName;
-      document.getElementById("profile-split").textContent = `${steps} adım × ${perStep} ₺`;
-      document.getElementById("support-template-preview").textContent = `Hazır mesaj: "${buildSupportMessage()}"`;
-    }
-
-    function refreshLinks() {
-      const target = buildTargetUrl(CONFIG.modes[currentMode].ctaUrl);
-      const ctaLink = document.getElementById("cta-link");
-      ctaLink.href = target;
-      ctaLink.target = CONFIG.redirectOnCta ? "_self" : "_blank";
-    }
-
-    function triggerCardPop() {
-      const card = document.getElementById("signal-card");
-      card.classList.remove("pop");
-      void card.offsetWidth;
-      card.classList.add("pop");
-    }
-
-    function renderSignalCard() {
-      const milestoneBox = document.getElementById("milestone-box");
-      const milestoneTitle = document.getElementById("milestone-title");
-      const milestoneText = document.getElementById("milestone-text");
-      const genBtn = document.getElementById("generate-btn");
-
-      document.getElementById("signal-art").innerHTML = ART_SVGS[currentGame.id] || ART_SVGS.aviator;
-      document.getElementById("signal-game-label").textContent = `${currentGame.name} • ${currentAmount} ${CONFIG.currency}`;
-
-      if (currentMode === "ftd") {
-        const item = currentGame.ftdPreviews[ftdPreviewIndex % currentGame.ftdPreviews.length];
-        document.getElementById("signal-step-label").textContent = `Ön İzleme: ${ftdPreviewIndex + 1} / 2`;
-        document.getElementById("signal-title").textContent = item.title;
-        document.getElementById("signal-desc").textContent = item.desc;
-        genBtn.textContent = CONFIG.modes.ftd.generateText;
-        milestoneBox.classList.remove("show");
+    function navigateView(targetView) {
+      if (targetView < 1 || targetView > 3) return;
+      if (targetView > 1 && isRdpLocked()) {
+        const inp = document.getElementById("gate-input");
+        if (inp) inp.focus();
         return;
       }
-
-      const currentNum = rdpSignalIndex + 1;
-      const item = currentGame.rdpSignals[rdpSignalIndex];
-
-      document.getElementById("signal-step-label").textContent = `RDP Sinyal: ${currentNum} / 10`;
-      document.getElementById("signal-title").textContent = item.title;
-      document.getElementById("signal-desc").textContent = item.desc;
-
-      document.getElementById("rdp-count-label").textContent = `Sinyal ${currentNum} / 10`;
-      document.getElementById("rdp-progress-fill").style.width = `${currentNum * 10}%`;
-
-      if (currentNum <= 3) {
-        document.getElementById("rdp-phase-label").textContent = "Aşama 1 / 3: Başlangıç Serisi";
-      } else if (currentNum <= 7) {
-        document.getElementById("rdp-phase-label").textContent = "Aşama 2 / 3: Orta Seri";
-      } else {
-        document.getElementById("rdp-phase-label").textContent = "Aşama 3 / 3: Final Serisi";
+      state.view = targetView;
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`view-${i}`).classList.toggle("active", i === targetView);
+        document.getElementById(`dock-${i}`).classList.toggle("active", i === targetView);
       }
-
-      if (currentNum === 5) {
-        milestoneBox.classList.add("show");
-        milestoneTitle.textContent = "🔥 5 / 10 Sinyal Tamamlandı!";
-        milestoneText.textContent = "Serinin yarısına geldiniz. Kalan 5 sinyal için devam edebilir veya bakiyenizi güçlendirip bir sonraki RDP paketine hazırlanabilirsiniz.";
-      } else if (currentNum === 10) {
-        milestoneBox.classList.add("show");
-        milestoneTitle.textContent = "🏆 10 / 10 RDP Serisi Tamamlandı!";
-        milestoneText.textContent = "Bu döngüdeki tüm 10 sinyali kullandınız. Yeni 10 sinyallik paket için 'Erişim Adımına Geç' butonundan yeni RDP yatırımı yapıp @mehmet_para'dan yeni seriyi açtırabilirsiniz.";
-      } else {
-        milestoneBox.classList.remove("show");
-      }
-
-      genBtn.textContent = currentNum < 10
-        ? `Sonraki Sinyali Aç (${currentNum + 1} / 10) →`
-        : "10/10 Tamamlandı • Yeni RDP Döngüsüne Geç →";
+      if (targetView === 2) renderTerminal();
+      if (targetView === 3) renderAccessView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderGames() {
-      const grid = document.getElementById("games-grid");
-      grid.innerHTML = CONFIG.games.map(g => `
-        <button class="game-btn ${g.id === currentGame.id ? "active" : ""}" onclick="selectGame('${g.id}')">
-          <span class="game-name">${g.name}</span>
-          <span class="game-sub">${g.sub}</span>
-        </button>
-      `).join("");
-      renderSignalCard();
-      refreshProfileAndTemplate();
-      refreshLinks();
-    }
-
-    function renderAmounts() {
-      const validAmounts = CONFIG.amounts.filter(v => v >= 500);
-      if (currentAmount < 500) currentAmount = validAmounts[0] || 500;
-
-      const grid = document.getElementById("amounts-grid");
-      grid.innerHTML = validAmounts.map(val => `
-        <button class="amount-chip ${val === currentAmount ? "active" : ""}" onclick="selectAmount(${val})">
-          ${val} ${CONFIG.currency}
-        </button>
-      `).join("");
-      document.getElementById("amount-selected").textContent = `${currentAmount} ${CONFIG.currency}`;
-      renderSignalCard();
-      refreshProfileAndTemplate();
-      refreshLinks();
+    function switchStage(newStage) {
+      state.stage = newStage === "rdp" ? "rdp" : "ftd";
+      state.ftdIdx = 0;
+      state.rdpIdx = 0;
+      saveState();
+      if (isRdpLocked() && state.view > 1) {
+        navigateView(1);
+      }
+      renderAll();
+      logEvent("switch_stage", { stage: state.stage });
     }
 
     function selectGame(id) {
-      currentGame = CONFIG.games.find(g => g.id === id) || CONFIG.games[0];
-      ftdPreviewIndex = 0;
-      rdpSignalIndex = 0;
+      state.gameId = id;
+      state.ftdIdx = 0;
+      state.rdpIdx = 0;
       saveState();
-      trackEvent("select_game", { step: currentMode, game: currentGame.id });
-      renderGames();
+      renderAll();
+      logEvent("select_game", { game: id, stage: state.stage });
     }
 
     function selectAmount(val) {
-      currentAmount = Math.max(500, Number(val) || 500);
+      state.amount = Math.max(500, Number(val) || 500);
       saveState();
-      trackEvent("select_amount", { step: currentMode, amount: currentAmount, currency: "TRY" });
-      renderAmounts();
+      renderAll();
+      logEvent("select_amount", { amount: state.amount, stage: state.stage });
     }
 
-    function setMode(mode) {
-      currentMode = CONFIG.modes[mode] ? mode : "ftd";
-      ftdPreviewIndex = 0;
-      rdpSignalIndex = 0;
-      saveState();
-      const m = CONFIG.modes[currentMode];
-
-      document.getElementById("brand-title").textContent = CONFIG.brand;
-      document.getElementById("balance-badge").textContent = CONFIG.balance;
-      document.getElementById("level-badge").textContent = m.level;
-      document.getElementById("queue-slots").textContent = m.slotsText;
-      document.getElementById("mode-subtitle").textContent = m.subtitle;
-      document.getElementById("amount-label").textContent = m.amountLabel;
-      document.getElementById("amount-note").textContent = m.amountNote;
-      document.getElementById("screen2-title").textContent = m.screen2Title;
-      document.getElementById("cta-title").textContent = m.ctaTitle;
-      document.getElementById("cta-text").textContent = m.ctaText;
-      document.getElementById("footer-note").textContent = m.footer;
-      document.getElementById("cta-link").textContent = m.ctaButton;
-
-      document.getElementById("btn-ftd").classList.toggle("active", currentMode === "ftd");
-      document.getElementById("btn-rdp").classList.toggle("active", currentMode === "rdp");
-
-      const switchEl = document.getElementById("mode-switch");
-      const bannerEl = document.getElementById("stage-banner");
-      if (isStageLocked) {
-        switchEl.classList.add("hidden");
-        bannerEl.classList.add("show");
-        document.getElementById("stage-banner-title").textContent = m.bannerTitle;
-        document.getElementById("stage-banner-tag").textContent = m.bannerTag;
-      } else {
-        switchEl.classList.remove("hidden");
-        bannerEl.classList.remove("show");
+    function buildDynamicSvg(game, signalObj) {
+      if (game.id === "aviator") {
+        const mult = signalObj.mult || "1.65x";
+        return `
+          <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="100" x2="240" y2="100" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <line x1="20" y1="20" x2="20" y2="100" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <path d="M20 98 C 85 92, 145 62, 218 24" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M20 98 C 85 92, 145 62, 218 24 L 218 100 L 20 100 Z" fill="url(#aviGrad)" opacity="0.28"/>
+            <circle cx="218" cy="24" r="6" fill="#10b981" stroke="#fde047" stroke-width="2"/>
+            <rect x="34" y="20" width="84" height="30" rx="8" fill="#16161d" stroke="#eab308"/>
+            <text x="76" y="40" text-anchor="middle" fill="#fde047" font-size="15" font-weight="900">${mult}</text>
+            <defs>
+              <linearGradient id="aviGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eab308"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        `;
       }
 
-      updateRdpLockUI();
-      if (isRdpBlocked() && currentScreen > 1) {
-        goToScreen(1, "prev");
+      if (game.id === "mines") {
+        const safeSet = new Set(signalObj.cells || [0, 1, 5]);
+        let rects = "";
+        for (let i = 0; i < 25; i++) {
+          const r = Math.floor(i / 5);
+          const c = i % 5;
+          const x = 62 + c * 28;
+          const y = 8 + r * 22;
+          const isSafe = safeSet.has(i);
+          rects += `
+            <rect x="${x}" y="${y}" width="23" height="18" rx="4"
+              fill="${isSafe ? "rgba(16, 185, 129, 0.28)" : "#16161d"}"
+              stroke="${isSafe ? "#10b981" : "rgba(255,255,255,0.12)"}" stroke-width="1.4"/>
+            ${isSafe ? `<circle cx="${x + 11.5}" cy="${y + 9}" r="3.5" fill="#fde047"/>` : ""}
+          `;
+        }
+        return `<svg width="260" height="124" viewBox="0 0 260 124" fill="none" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
       }
-      renderSignalCard();
-      renderAmounts();
-      trackEvent("switch_step", { step: currentMode, locked: isStageLocked });
+
+      if (game.id === "apple") {
+        const colLabel = signalObj.col || "SOL";
+        return `
+          <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="18" width="56" height="34" rx="8" fill="${colLabel.startsWith("SOL") ? "rgba(16,185,129,0.25)" : "#16161d"}" stroke="${colLabel.startsWith("SOL") ? "#10b981" : "rgba(255,255,255,0.14)"}"/>
+            <rect x="102" y="18" width="56" height="34" rx="8" fill="${colLabel.startsWith("ORTA") ? "rgba(16,185,129,0.25)" : "#16161d"}" stroke="${colLabel.startsWith("ORTA") ? "#10b981" : "rgba(255,255,255,0.14)"}"/>
+            <rect x="174" y="18" width="56" height="34" rx="8" fill="${colLabel.startsWith("SAĞ") ? "rgba(16,185,129,0.25)" : "#16161d"}" stroke="${colLabel.startsWith("SAĞ") ? "#10b981" : "rgba(255,255,255,0.14)"}"/>
+            <text x="58" y="39" text-anchor="middle" fill="#fafafa" font-size="11" font-weight="800">SOL</text>
+            <text x="130" y="39" text-anchor="middle" fill="#fafafa" font-size="11" font-weight="800">ORTA</text>
+            <text x="202" y="39" text-anchor="middle" fill="#fafafa" font-size="11" font-weight="800">SAĞ</text>
+            <rect x="30" y="68" width="200" height="32" rx="8" fill="rgba(234,179,8,0.14)" stroke="#eab308"/>
+            <text x="130" y="88" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">ROTA: ${colLabel}</text>
+          </svg>
+        `;
+      }
+
+      const cx = signalObj.cx || 28;
+      const cy = signalObj.cy || 26;
+      const spot = signalObj.spot || "SOL ÜST";
+      return `
+        <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(70, 8)">
+            <rect x="6" y="8" width="108" height="58" rx="6" stroke="#a1a1aa" stroke-width="2.5"/>
+            <line x1="60" y1="92" x2="${cx}" y2="${cy}" stroke="#eab308" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <circle cx="${cx}" cy="${cy}" r="8" fill="#10b981" stroke="#fde047" stroke-width="2"/>
+            <circle cx="60" cy="94" r="6" fill="#fafafa"/>
+          </g>
+          <text x="130" y="114" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">HEDEF: ${spot}</text>
+        </svg>
+      `;
     }
 
-    function nextSignalPreview() {
-      if (currentMode === "ftd") {
-        ftdPreviewIndex = (ftdPreviewIndex + 1) % currentGame.ftdPreviews.length;
-        renderSignalCard();
-        triggerCardPop();
-        trackEvent("preview_ftd_card", { game: currentGame.id, amount: currentAmount });
+    function renderTerminal() {
+      const game = getActiveGame();
+      document.getElementById("term-game-info").textContent = `${game.name.toUpperCase()} • ${state.amount} ₺`;
+
+      const meter = document.getElementById("rdp-meter");
+      const milestone = document.getElementById("alert-milestone");
+      const nextBtn = document.getElementById("next-signal-btn");
+
+      if (state.stage === "ftd") {
+        meter.classList.remove("show");
+        milestone.classList.remove("show");
+        const item = game.ftd[state.ftdIdx % game.ftd.length];
+        document.getElementById("term-header-sub").textContent = "İlk yatırım (min. 500 ₺) öncesi örnek sinyal ön izlemesi";
+        document.getElementById("term-counter-badge").textContent = `Ön İzleme ${state.ftdIdx + 1}/2`;
+        document.getElementById("term-canvas").innerHTML = buildDynamicSvg(game, item);
+        document.getElementById("term-signal-title").textContent = item.title;
+        document.getElementById("term-signal-desc").textContent = item.desc;
+        nextBtn.textContent = "Diğer Ön İzleme Kartını Gör ↻";
         return;
       }
 
-      if (rdpSignalIndex < 9) {
-        rdpSignalIndex += 1;
-        renderSignalCard();
-        triggerCardPop();
-        trackEvent("rdp_signal_step", { game: currentGame.id, amount: currentAmount, signalNum: rdpSignalIndex + 1 });
+      // RDP 10 сигналов
+      meter.classList.add("show");
+      const num = state.rdpIdx + 1;
+      const item = game.rdp[state.rdpIdx];
+
+      document.getElementById("term-header-sub").textContent = "RDP VIP • 10 sinyallik özel seri aktif";
+      document.getElementById("term-counter-badge").textContent = `RDP ${num} / 10`;
+      document.getElementById("meter-step").textContent = `Sinyal ${num} / 10`;
+      document.getElementById("meter-fill").style.width = `${num * 10}%`;
+
+      if (num <= 3) document.getElementById("meter-phase").textContent = "Aşama 1 / 3 • Başlangıç";
+      else if (num <= 7) document.getElementById("meter-phase").textContent = "Aşama 2 / 3 • Orta Seri";
+      else document.getElementById("meter-phase").textContent = "Aşama 3 / 3 • Final Bloğu";
+
+      document.getElementById("term-canvas").innerHTML = buildDynamicSvg(game, item);
+      document.getElementById("term-signal-title").textContent = item.title;
+      document.getElementById("term-signal-desc").textContent = item.desc;
+
+      if (num === 5) {
+        milestone.classList.add("show");
+        document.getElementById("milestone-head").textContent = "🔥 5 / 10 Sinyal Tamamlandı!";
+        document.getElementById("milestone-body").textContent = "Serinin yarısına geldiniz. Kalan 5 sinyali açabilir veya bakiyenizi güçlendirip sonraki RDP döngüsüne hazırlanabilirsiniz.";
+      } else if (num === 10) {
+        milestone.classList.add("show");
+        document.getElementById("milestone-head").textContent = "🏆 10 / 10 RDP Serisi Tamamlandı!";
+        document.getElementById("milestone-body").textContent = "Bu paketteki 10 sinyali tamamladınız. Yeni 10 sinyallik seri için 'Erişim Adımına Geç' üzerinden yeni RDP yatırımı yapıp @mehmet_para'dan onay alın.";
       } else {
-        goToScreen(3, "next");
+        milestone.classList.remove("show");
+      }
+
+      nextBtn.textContent = num < 10
+        ? `Sonraki RDP Sinyalini Aç (${num + 1} / 10) →`
+        : "10/10 Tamamlandı • Yeni RDP Döngüsüne Geç →";
+    }
+
+    function advanceSignal() {
+      if (state.stage === "ftd") {
+        state.ftdIdx = (state.ftdIdx + 1) % getActiveGame().ftd.length;
+        renderTerminal();
+        logEvent("preview_ftd", { game: state.gameId });
+        return;
+      }
+
+      if (state.rdpIdx < 9) {
+        state.rdpIdx += 1;
+        renderTerminal();
+        logEvent("advance_rdp_signal", { game: state.gameId, num: state.rdpIdx + 1 });
+      } else {
+        navigateView(3);
       }
     }
 
-    function handleCtaClick(event) {
-      refreshLinks();
-      const url = document.getElementById("cta-link").href;
-      trackEvent("click_cta", { step: currentMode, game: currentGame.id, amount: currentAmount, url });
-      if (CONFIG.redirectOnCta) {
-        event.preventDefault();
-        window.location.assign(url);
+    function buildRefUrl() {
+      const p = new URLSearchParams(window.location.search);
+      p.delete("stage");
+      p.delete("mode");
+      p.delete("key");
+      p.delete("pass");
+      p.set("step", state.stage);
+      p.set("game", state.gameId);
+      p.set("amount", String(state.amount));
+      const q = p.toString();
+      return q ? `${REF_URL}${REF_URL.includes("?") ? "&" : "?"}${q}` : REF_URL;
+    }
+
+    function buildSupportMsg() {
+      const game = getActiveGame();
+      if (state.stage === "rdp") {
+        return `Selam, RDP devam adımı için ${game.name} (${state.amount} ₺) seçtim. 10 sinyallik yeni seri için bilgi almak istiyorum.`;
       }
+      return `Selam, FTD ilk yatırım (${state.amount} ₺) için ${game.name} seçtim. Yatırım sonrası 10 sinyallik RDP şifresi için yazıyorum.`;
     }
 
-    function handleSupportClick() {
-      trackEvent("click_support", { step: currentMode, game: currentGame.id, support: "@mehmet_para" });
+    function renderAccessView() {
+      const game = getActiveGame();
+      const isRdp = state.stage === "rdp";
+      document.getElementById("cta-amount-badge").textContent = `${state.amount} ₺ • ${isRdp ? "RDP" : "FTD"}`;
+
+      document.getElementById("cta-head").textContent = isRdp
+        ? "Yeni 10 Sinyal Döngüsü (RDP)"
+        : "1. Adım: İlk Yatırım ve RDP Şifresi";
+
+      document.getElementById("cta-desc").textContent = isRdp
+        ? "Yeni 10 sinyallik paketi aktif tutmak için devam yatırımınızı tamamlayın."
+        : "İlk yatırım (min. 500 ₺) sonrası @mehmet_para size 10 sinyallik RDP şifresini verir.";
+
+      const stepsHtml = isRdp
+        ? `
+          <div class="step-row"><span class="step-num">1</span><span>Aşağıdaki bağlantıdan en az <strong>${state.amount} ₺</strong> devam yatırımını (RDP) tamamlayın.</span></div>
+          <div class="step-row"><span class="step-num">2</span><span><strong>@mehmet_para</strong> destek hattına hazır mesajı gönderip yeni 10 sinyallik döngüyü onaylatın.</span></div>
+        `
+        : `
+          <div class="step-row"><span class="step-num">1</span><span>Bağlantıya giderek en az <strong>${state.amount} ₺</strong> ilk yatırımınızı (FTD) gerçekleştirin.</span></div>
+          <div class="step-row"><span class="step-num">2</span><span>Yatırım sonrası <strong>@mehmet_para</strong> hesabına yazarak 10 sinyallik RDP erişim şifrenizi alın.</span></div>
+        `;
+      document.getElementById("steps-list").innerHTML = stepsHtml;
+
+      const link = document.getElementById("final-ref-link");
+      link.href = buildRefUrl();
+      link.textContent = isRdp ? `RDP Yatırımına Geç (${state.amount} ₺) →` : `İlk Adıma Geç (${state.amount} ₺) →`;
+
+      document.getElementById("msg-preview").textContent = `"${buildSupportMsg()}"`;
     }
 
-    function copyAndOpenSupport() {
-      const msg = buildSupportMessage();
+    function renderAll() {
+      const isRdp = state.stage === "rdp";
+
+      // Шапка и диплинк-баннер
+      document.getElementById("header-stage-sub").textContent = isRdp ? "RDP VIP • 10 Sinyal Serisi" : "FTD • Başlangıç Erişimi";
+      const deepBanner = document.getElementById("deep-banner");
+      const segCtrl = document.getElementById("segment-control");
+
+      if (isLockedByUrl) {
+        segCtrl.classList.add("hidden");
+        deepBanner.classList.add("show");
+        document.getElementById("deep-banner-text").textContent = isRdp ? "Özel Devam Serisi Aktif" : "Yeni Üye Başlangıç Akışı";
+        document.getElementById("deep-banner-tag").textContent = isRdp ? "RDP • 10 SİNYAL" : "FTD • MİN 500 ₺";
+      } else {
+        segCtrl.classList.remove("hidden");
+        deepBanner.classList.remove("show");
+      }
+
+      document.getElementById("seg-ftd").classList.toggle("active", !isRdp);
+      document.getElementById("seg-rdp").classList.toggle("active", isRdp);
+      document.getElementById("seg-rdp").textContent = state.unlocked ? "Devam Serisi (RDP ✓)" : "Devam Serisi (RDP 🔒)";
+
+      // Замок RDP
+      const gate = document.getElementById("rdp-gate");
+      const cfgCard = document.getElementById("config-card");
+      if (isRdpLocked()) {
+        gate.style.display = "flex";
+        cfgCard.style.display = "none";
+      } else {
+        gate.style.display = "none";
+        cfgCard.style.display = "flex";
+      }
+
+      // Настройки игры и суммы
+      document.getElementById("config-subtitle").textContent = isRdp
+        ? "10 sinyallik devam serisi için oyun ve bütçe seçin"
+        : "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile RDP şifresi açılır";
+      document.getElementById("slot-badge").textContent = isRdp ? "10 Sinyal Paketi" : "4 / 12 Slot";
+
+      document.getElementById("games-matrix").innerHTML = GAMES.map(g => `
+        <button class="game-tile ${g.id === state.gameId ? "active" : ""}" onclick="selectGame('${g.id}')">
+          <div class="tile-top">
+            <span class="tile-icon">${g.icon}</span>
+            <span class="tile-tag">${g.tag}</span>
+          </div>
+          <div class="tile-name">${g.name}</div>
+          <div class="tile-desc">${g.desc}</div>
+        </button>
+      `).join("");
+
+      document.getElementById("dep-value").textContent = `${state.amount} ₺`;
+      document.getElementById("dep-pills").innerHTML = AMOUNTS.map(val => `
+        <button class="dep-btn ${val === state.amount ? "active" : ""}" onclick="selectAmount(${val})">${val} ₺</button>
+      `).join("");
+
+      const steps = state.amount >= 2000 ? 5 : 4;
+      const perStep = Math.round(state.amount / steps);
+      document.getElementById("plan-name").textContent = isRdp ? "RDP 10 Sinyal Planı" : "FTD Dengeli Başlangıç";
+      document.getElementById("plan-math").textContent = `${steps} adım × ${perStep} ₺`;
+
+      renderTerminal();
+      renderAccessView();
+    }
+
+    function rotateFeed() {
+      const entry = WINNERS_FEED[feedIndex % WINNERS_FEED.length];
+      const info = document.getElementById("ticker-info");
+      info.innerHTML = `
+        <span class="ticker-user">${entry.user}</span>
+        <span class="ticker-meta">${entry.meta}</span>
+      `;
+      document.getElementById("ticker-amount").textContent = entry.win;
+      feedIndex += 1;
+    }
+
+    function tickClock() {
+      const m = String(Math.floor(clockSec / 60)).padStart(2, "0");
+      const s = String(clockSec % 60).padStart(2, "0");
+      document.getElementById("live-clock").textContent = `${m}:${s}`;
+      clockSec = clockSec > 0 ? clockSec - 1 : 299;
+    }
+
+    function handleRefClick(e) {
+      const url = buildRefUrl();
+      logEvent("click_ref_cta", { stage: state.stage, game: state.gameId, amount: state.amount, url });
+    }
+
+    function copySupportText() {
+      const msg = buildSupportMsg();
       navigator.clipboard?.writeText(msg).catch(() => {});
-      const btn = document.getElementById("copy-msg-btn");
+      const btn = document.getElementById("copy-pill");
       btn.textContent = "Kopyalandı!";
-      setTimeout(() => { btn.textContent = "Kopyala & Yaz"; }, 2200);
-      trackEvent("copy_and_open_support", { step: currentMode, game: currentGame.id, amount: currentAmount });
+      setTimeout(() => { btn.textContent = "Kopyala & Yaz"; }, 2000);
+      logEvent("copy_support_msg", { stage: state.stage, game: state.gameId, amount: state.amount });
       window.open(SUPPORT_URL, "_blank", "noopener,noreferrer");
     }
 
-    rdpUnlocked = checkStoredUnlock();
-
+    // Инициализация
+    state.unlocked = initUnlock();
     const saved = loadState();
     if (saved) {
-      if (saved.gameId) {
-        currentGame = CONFIG.games.find(g => g.id === saved.gameId) || CONFIG.games[0];
-      }
-      if (saved.amount && Number(saved.amount) >= 500) {
-        currentAmount = Number(saved.amount);
-      }
+      if (GAMES.some(g => g.id === saved.gameId)) state.gameId = saved.gameId;
+      if (Number(saved.amount) >= 500) state.amount = Number(saved.amount);
+      if (saved.stage === "rdp" || saved.stage === "ftd") state.stage = saved.stage;
     }
 
-    const paramGame = (urlParams.get("game") || "").toLowerCase();
-    if (paramGame) {
-      const foundGame = CONFIG.games.find(g => g.id === paramGame);
-      if (foundGame) currentGame = foundGame;
-    }
+    if (isLockedByUrl) state.stage = lockedStage;
 
-    const paramAmount = Number(urlParams.get("amount"));
-    if (paramAmount >= 500) {
-      currentAmount = paramAmount;
-    }
+    const pGame = (urlParams.get("game") || "").toLowerCase();
+    if (GAMES.some(g => g.id === pGame)) state.gameId = pGame;
 
-    renderFeed();
-    setInterval(renderFeed, 4000);
-    updateTimer();
-    setInterval(updateTimer, 1000);
-    renderGames();
+    const pAmount = Number(urlParams.get("amount"));
+    if (pAmount >= 500) state.amount = pAmount;
 
-    const initialMode = isStageLocked
-      ? lockedStageParam
-      : (saved && (saved.mode === "rdp" || saved.mode === "ftd") ? saved.mode : "ftd");
-    setMode(initialMode);
+    rotateFeed();
+    setInterval(rotateFeed, 3500);
+    tickClock();
+    setInterval(tickClock, 1000);
+    renderAll();
 
-    const initialStep = Number(urlParams.get("step"));
-    if (initialStep >= 1 && initialStep <= 3 && !isRdpBlocked()) {
-      goToScreen(initialStep, "next");
+    const pStep = Number(urlParams.get("step"));
+    if (pStep >= 1 && pStep <= 3 && !isRdpLocked()) {
+      navigateView(pStep);
     }
   </script>
 </body>
