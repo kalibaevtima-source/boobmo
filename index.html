@@ -275,7 +275,8 @@
       line-height: 1.4;
     }
 
-    .status-box {
+    .game-stage {
+      display: none;
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -283,39 +284,87 @@
       margin-bottom: 12px;
     }
 
-    .status-head {
+    .game-stage.show {
+      display: block;
+    }
+
+    .stage-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .signal-output {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.45;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-    }
-
-    .checklist {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       font-size: 12px;
       color: var(--muted);
     }
 
-    .checklist li {
-      background: rgba(11, 17, 32, 0.55);
+    .multiplier-box {
+      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--bg);
       border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .multiplier-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .mines-board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mine-cell {
+      height: 40px;
       border-radius: 8px;
-      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .mine-cell.safe {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .choice-btn {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .stage-log {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 20px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
 
     .btn-primary {
@@ -325,8 +374,8 @@
       background: var(--accent);
       color: #052e16;
       font-weight: 800;
-      font-size: 15px;
-      padding: 14px;
+      font-size: 14px;
+      padding: 13px;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -334,6 +383,17 @@
     .btn-primary:hover {
       background: var(--accent-hover);
       color: #ffffff;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 13px 14px;
+      cursor: pointer;
     }
 
     .cta-box {
@@ -435,17 +495,19 @@
         <div class="amount-note" id="amount-note"></div>
       </div>
 
-      <div class="status-box">
-        <div class="status-head">
-          <span id="active-game-label"></span>
-          <span id="attempt-label"></span>
+      <div class="game-stage" id="game-stage">
+        <div class="stage-top">
+          <span id="stage-game-title"></span>
+          <span id="stage-step-label"></span>
         </div>
-        <div class="signal-output" id="signal-output"></div>
+        <div id="stage-interactive"></div>
+        <div class="stage-log" id="stage-log"></div>
       </div>
 
-      <ul class="checklist" id="checklist"></ul>
-
-      <button class="btn-primary" id="generate-btn" onclick="generateSignal()"></button>
+      <div class="action-row">
+        <button class="btn-primary" id="enter-game-btn" onclick="openGameStage()"></button>
+        <button class="btn-secondary" id="reset-game-btn" onclick="resetStage()">Sıfırla</button>
+      </div>
 
       <div class="cta-box" id="cta-box">
         <div class="cta-title" id="cta-title"></div>
@@ -468,10 +530,9 @@
       feedTitle: "Son İşlem ve Kazanç Akışı (500 ₺+)",
       amounts: [500, 1000, 2000, 5000],
       defaultAmount: 500,
-      supportUrl: "https://t.me/your_support_or_chat",
-      supportText: "Sohbete Dön / Destek Al",
+      supportUrl: "https://t.me/mehmet_para",
+      supportText: "Destek Sohbeti (@mehmet_para)",
       redirectOnCta: false,
-      idlePrompt: "Strateji önerisi almak için butona dokunun.",
       winners: [
         { name: "Emre K.", city: "İstanbul", game: "Aviator", amount: "1.450 ₺", tag: "FTD", ago: "1 dk önce" },
         { name: "Zeynep A.", city: "Ankara", game: "Mines 5x5", amount: "2.800 ₺", tag: "RDP", ago: "2 dk önce" },
@@ -485,47 +546,37 @@
         { name: "Derya Ç.", city: "Kayseri", game: "Mines 5x5", amount: "2.190 ₺", tag: "RDP", ago: "11 dk önce" }
       ],
       games: [
-        { id: "aviator", name: "Aviator", sub: "Çarpan takibi", tips: ["1.45x - 1.75x kademeli çıkış", "Seri sonrası temkinli başlangıç"] },
-        { id: "mines", name: "Mines 5x5", sub: "Alan seçimi", tips: ["İlk 3 güvenli kare odağı", "Tek seri içinde limit kontrolü"] },
-        { id: "apple", name: "Apple Fortune", sub: "Adım planı", tips: ["İlk 2 satırda sabit tempo", "Hedef kademede durma kuralı"] },
-        { id: "penalty", name: "Penalty", sub: "Köşe senaryosu", tips: ["Sol / sağ dönüşümlü plan", "Düşük bakiye ile test adımı"] }
+        { id: "aviator", name: "Aviator", sub: "Çarpan ekranı" },
+        { id: "mines", name: "Mines 5x5", sub: "5x5 alan ekranı" },
+        { id: "apple", name: "Apple Fortune", sub: "Adım seçimi" },
+        { id: "penalty", name: "Penalty", sub: "Köşe seçimi" }
       ],
       modes: {
         ftd: {
-          subtitle: "Yeni başlayanlar için ilk adım ve temel erişim akışı (Min. 500 ₺)",
+          subtitle: "Yeni başlayanlar için oyun ekranı ve yatırım sonrası sinyal akışı (Min. 500 ₺)",
           level: "Seviye 1 / 4",
-          maxAttempts: 2,
-          amountLabel: "İlk adım bütçesi (Min. 500 ₺)",
-          amountNote: "Seçtiğiniz tutar (500 ₺ ve üzeri) başlangıç planı için referans olarak kaydedilir.",
-          generateText: "Öneri Oluştur",
-          checklist: [
-            "1. Oyun modunu ve 500 ₺ üzeri bütçe adımını seçin.",
-            "2. Hazır bağlantıya geçip ilk adımı tamamlayın."
-          ],
-          ctaTitle: "İlk Erişim ve Aktivasyon Adımı",
-          ctaText: "İlk adımı tamamlamak ve güncel erişimi açmak için bağlantıya geçin.",
+          amountLabel: "İlk yatırım tutarı (Min. 500 ₺)",
+          amountNote: "Örnek oyun ekranını test edin; tam sinyaller en az 500 ₺ yatırım sonrası açılır.",
+          enterGameText: "Oyuna Geç",
+          ctaTitle: "Sinyaller Yatırım Sonrası Açılır (FTD)",
+          ctaText: "Örnek adım tamamlandı. Güncel sinyalleri almak için bağlantıdan ilk yatırımı (min. 500 ₺) tamamlayın ve @mehmet_para desteğine yazın.",
           ctaButton: "İlk Adıma Geç (FTD)",
           ctaUrl: REF_URL,
           showCtaImmediately: false,
-          footer: "18+ • Sorumlu kullanım. Sayfa bilgilendirme ve adım yönlendirmesi amaçlıdır."
+          footer: "18+ • Sorumlu kullanım. Sinyaller yatırım adımı sonrasında sağlanır."
         },
         rdp: {
-          subtitle: "İlk adımı tamamlayanlar için devam ve seviye güncelleme akışı (Min. 500 ₺)",
+          subtitle: "İlk adımı tamamlayanlar için devam ekranı ve ek yatırım sinyalleri (Min. 500 ₺)",
           level: "Seviye 2 / 4",
-          maxAttempts: 2,
-          amountLabel: "Devam adımı bütçesi (Min. 500 ₺)",
-          amountNote: "Mevcut hesabınız için 500 ₺ üzeri devam adımı ve limit planını seçin.",
-          generateText: "Devam Planı Oluştur",
-          checklist: [
-            "1. Mevcut hesabınızın aktif olduğunu doğrulayın.",
-            "2. Yeni aşama için devam bağlantısını açın."
-          ],
-          ctaTitle: "Devam Adımı ve Güncel Erişim (RDP)",
-          ctaText: "Önceki adımı tamamladıysanız güncel devam akışına geçmek için bağlantıyı açın.",
+          amountLabel: "Devam yatırım tutarı (Min. 500 ₺)",
+          amountNote: "Devam ekranını inceleyin; yeni aşama sinyalleri 500 ₺ üzeri yatırım sonrası aktifleşir.",
+          enterGameText: "Devam Ekranına Geç",
+          ctaTitle: "Devam Sinyalleri Yatırım Sonrası (RDP)",
+          ctaText: "Yeni aşama sinyalleri için bağlantıdan devam yatırımını (min. 500 ₺) tamamlayın ve @mehmet_para hesabına bildirin.",
           ctaButton: "Devam Adımına Geç (RDP)",
           ctaUrl: REF_URL,
           showCtaImmediately: true,
-          footer: "18+ • Sorumlu kullanım. Devam akışı yalnızca mevcut kullanıcılar içindir."
+          footer: "18+ • Sorumlu kullanım. Devam sinyalleri ek yatırım sonrasında açılır."
         }
       }
     };
@@ -533,8 +584,10 @@
     let currentMode = "ftd";
     let currentGame = CONFIG.games[0];
     let currentAmount = CONFIG.defaultAmount;
-    let attempts = 0;
     let feedOffset = 0;
+    let stageActions = 0;
+    let aviatorInterval = null;
+    let aviatorMult = 1.0;
 
     function renderFeed() {
       document.getElementById("feed-title").textContent = CONFIG.feedTitle;
@@ -586,7 +639,7 @@
 
       const supportLink = document.getElementById("support-link");
       supportLink.textContent = CONFIG.supportText;
-      supportLink.href = buildTargetUrl(CONFIG.supportUrl);
+      supportLink.href = CONFIG.supportUrl;
     }
 
     function renderGames() {
@@ -597,7 +650,6 @@
           <span class="game-sub">${g.sub}</span>
         </button>
       `).join("");
-      document.getElementById("active-game-label").textContent = currentGame.name;
       refreshLinks();
     }
 
@@ -619,6 +671,9 @@
       currentGame = CONFIG.games.find(g => g.id === id) || CONFIG.games[0];
       trackEvent("select_game", { step: currentMode, game: currentGame.id });
       renderGames();
+      if (document.getElementById("game-stage").classList.contains("show")) {
+        openGameStage();
+      }
     }
 
     function selectAmount(val) {
@@ -627,67 +682,123 @@
       renderAmounts();
     }
 
+    function stopAviatorLoop() {
+      if (aviatorInterval) {
+        clearInterval(aviatorInterval);
+        aviatorInterval = null;
+      }
+    }
+
+    function completeStageStep(summaryText) {
+      stageActions += 1;
+      document.getElementById("stage-step-label").textContent = `Adım: ${stageActions} / 2`;
+      document.getElementById("stage-log").textContent = summaryText;
+      if (stageActions >= 2) {
+        document.getElementById("cta-box").classList.add("show");
+      }
+    }
+
+    function lockAviator() {
+      stopAviatorLoop();
+      completeStageStep(`Çarpan ${aviatorMult.toFixed(2)}x kaydedildi (${currentAmount} ${CONFIG.currency}). Sinyaller için yatırım adımına geçin.`);
+    }
+
+    function pickMine(btn, idx) {
+      if (btn.dataset.opened) return;
+      btn.dataset.opened = "1";
+      btn.classList.add("safe");
+      btn.textContent = "✓";
+      completeStageStep(`Kare #${idx + 1} kontrol edildi (${currentAmount} ${CONFIG.currency}). Tam sinyaller yatırım sonrası açılır.`);
+    }
+
+    function pickDirection(label) {
+      completeStageStep(`Seçim "${label}" kaydedildi (${currentAmount} ${CONFIG.currency}). Güncel sinyaller yatırım sonrası aktifleşir.`);
+    }
+
+    function openGameStage() {
+      stopAviatorLoop();
+      stageActions = 0;
+      const stage = document.getElementById("game-stage");
+      const container = document.getElementById("stage-interactive");
+      stage.classList.add("show");
+      document.getElementById("stage-game-title").textContent = `${currentGame.name} • ${currentAmount} ${CONFIG.currency}`;
+      document.getElementById("stage-step-label").textContent = "Adım: 0 / 2";
+      document.getElementById("stage-log").textContent = "Ekran içinde bir adım yapın.";
+
+      trackEvent("open_game_stage", { step: currentMode, game: currentGame.id, amount: currentAmount });
+
+      if (currentGame.id === "aviator") {
+        aviatorMult = 1.0;
+        container.innerHTML = `
+          <div class="multiplier-box">
+            <div class="multiplier-val" id="mult-val">1.00x</div>
+          </div>
+          <button class="btn-primary" onclick="lockAviator()">Çarpanı Sabitle</button>
+        `;
+        aviatorInterval = setInterval(() => {
+          aviatorMult = Math.min(2.45, aviatorMult + 0.08);
+          const el = document.getElementById("mult-val");
+          if (el) el.textContent = `${aviatorMult.toFixed(2)}x`;
+          if (aviatorMult >= 2.45) stopAviatorLoop();
+        }, 220);
+        return;
+      }
+
+      if (currentGame.id === "mines") {
+        const cells = Array.from({ length: 10 }, (_, i) =>
+          `<button class="mine-cell" onclick="pickMine(this, ${i})">?</button>`
+        ).join("");
+        container.innerHTML = `<div class="mines-board">${cells}</div>`;
+        return;
+      }
+
+      if (currentGame.id === "apple") {
+        container.innerHTML = `
+          <div class="choice-row">
+            <button class="choice-btn" onclick="pickDirection('1. Sıra Sol')">1. Sıra Sol</button>
+            <button class="choice-btn" onclick="pickDirection('1. Sıra Sağ')">1. Sıra Sağ</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="choice-row">
+          <button class="choice-btn" onclick="pickDirection('Sol Köşe')">Sol Köşe</button>
+          <button class="choice-btn" onclick="pickDirection('Sağ Köşe')">Sağ Köşe</button>
+        </div>
+      `;
+    }
+
+    function resetStage() {
+      stopAviatorLoop();
+      stageActions = 0;
+      document.getElementById("game-stage").classList.remove("show");
+      document.getElementById("cta-box").classList.toggle("show", Boolean(CONFIG.modes[currentMode].showCtaImmediately));
+    }
+
     function setMode(mode) {
       currentMode = CONFIG.modes[mode] ? mode : "ftd";
-      attempts = 0;
-
       const m = CONFIG.modes[currentMode];
+
       document.getElementById("brand-title").textContent = CONFIG.brand;
       document.getElementById("balance-badge").textContent = CONFIG.balance;
       document.getElementById("level-badge").textContent = m.level;
       document.getElementById("mode-subtitle").textContent = m.subtitle;
       document.getElementById("amount-label").textContent = m.amountLabel;
       document.getElementById("amount-note").textContent = m.amountNote;
-      document.getElementById("generate-btn").textContent = m.generateText;
+      document.getElementById("enter-game-btn").textContent = m.enterGameText;
       document.getElementById("cta-title").textContent = m.ctaTitle;
       document.getElementById("cta-text").textContent = m.ctaText;
       document.getElementById("footer-note").textContent = m.footer;
       document.getElementById("cta-link").textContent = m.ctaButton;
 
-      document.getElementById("checklist").innerHTML = m.checklist
-        .map(item => `<li>${item}</li>`)
-        .join("");
-
       document.getElementById("btn-ftd").classList.toggle("active", currentMode === "ftd");
       document.getElementById("btn-rdp").classList.toggle("active", currentMode === "rdp");
-      document.getElementById("cta-box").classList.toggle("show", Boolean(m.showCtaImmediately));
-      document.getElementById("signal-output").textContent = CONFIG.idlePrompt;
 
-      updateAttemptsLabel();
+      resetStage();
       renderAmounts();
       trackEvent("switch_step", { step: currentMode });
-    }
-
-    function updateAttemptsLabel() {
-      const max = CONFIG.modes[currentMode].maxAttempts;
-      document.getElementById("attempt-label").textContent = `Deneme: ${attempts} / ${max}`;
-    }
-
-    function generateSignal() {
-      const max = CONFIG.modes[currentMode].maxAttempts;
-      if (attempts >= max) {
-        document.getElementById("cta-box").classList.add("show");
-        return;
-      }
-
-      attempts += 1;
-      updateAttemptsLabel();
-
-      const tips = currentGame.tips;
-      const tip = tips[(attempts - 1) % tips.length];
-      document.getElementById("signal-output").textContent =
-        `${currentGame.name} (${currentAmount} ${CONFIG.currency}): ${tip}`;
-
-      trackEvent("generate_tip", {
-        step: currentMode,
-        game: currentGame.id,
-        amount: currentAmount,
-        attempt: attempts
-      });
-
-      if (attempts >= max) {
-        document.getElementById("cta-box").classList.add("show");
-      }
     }
 
     function handleCtaClick(event) {
