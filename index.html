@@ -371,8 +371,8 @@
 
     /* Блок пароля для RDP */
     .lock-box {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.55);
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 12px;
@@ -400,12 +400,12 @@
     }
 
     .lock-input {
-      background: rgba(6, 11, 22, 0.85);
+      background: rgba(6, 11, 22, 0.9);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       outline: none;
     }
@@ -576,6 +576,11 @@
 
     .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
 
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .btn-secondary {
       width: 100%;
       border: 1px solid var(--border);
@@ -722,7 +727,21 @@
         <button class="mode-btn" id="btn-rdp" onclick="setMode('rdp')">Devam Serisi (RDP 🔒)</button>
       </div>
 
-      <section class="panel">
+      <!-- Замок пароля сразу при переключении на RDP -->
+      <div class="lock-box" id="rdp-lock-box" style="display:none;">
+        <div class="lock-title">🔒 RDP 10 Sinyal Serisi Kilitli</div>
+        <div class="lock-desc">
+          Devam serisine (10 sinyal) geçmek için <strong>@mehmet_para</strong> tarafından verilen erişim şifresini girin:
+        </div>
+        <div class="lock-form">
+          <input type="password" inputmode="numeric" class="lock-input" id="rdp-pass-input" placeholder="Şifreyi girin..." onkeydown="if(event.key==='Enter') unlockRdp()" />
+          <button class="lock-submit" onclick="unlockRdp()">Kilidi Aç</button>
+        </div>
+        <div class="lock-error" id="rdp-lock-error">Hatalı şifre! Güncel şifreyi @mehmet_para üzerinden alın.</div>
+        <a class="lock-help" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()">Şifrem yok — @mehmet_para'dan iste →</a>
+      </div>
+
+      <section class="panel" id="screen1-config-panel">
         <div class="section-title" id="mode-subtitle"></div>
         <div class="games-grid" id="games-grid"></div>
 
@@ -748,21 +767,6 @@
       <section class="panel">
         <div class="section-title" id="screen2-title"></div>
 
-        <!-- Замок пароля для RDP -->
-        <div class="lock-box" id="rdp-lock-box" style="display:none;">
-          <div class="lock-title">🔒 RDP 10 Sinyal Serisi Kilitli</div>
-          <div class="lock-desc">
-            İlk yatırım (FTD) sonrası 10 sinyallik devam serisini açmak için <strong>@mehmet_para</strong> tarafından verilen erişim şifresini girin.
-          </div>
-          <div class="lock-form">
-            <input type="password" class="lock-input" id="rdp-pass-input" placeholder="Erişim şifresi..." onkeydown="if(event.key==='Enter') unlockRdp()" />
-            <button class="lock-submit" onclick="unlockRdp()">Kilidi Aç</button>
-          </div>
-          <div class="lock-error" id="rdp-lock-error">Hatalı şifre. Güncel kodu @mehmet_para üzerinden alın.</div>
-          <a class="lock-help" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="handleSupportClick()">Şifrem yok — @mehmet_para'dan iste →</a>
-        </div>
-
-        <!-- Контент сигналов (для FTD открыт сразу, для RDP после ввода пароля) -->
         <div id="signals-unlocked-area">
           <div class="progress-wrap" id="rdp-progress-wrap">
             <div class="progress-head">
@@ -837,13 +841,13 @@
   </div>
 
   <script>
-    // ПАРОЛЬ ДЛЯ РЕЖИМА RDP (можешь поменять на любой свой)
-    const RDP_PASSWORD = "500";
+    // ПАРОЛЬ ДЛЯ РЕЖИМА RDP
+    const RDP_PASSWORD = "2121";
 
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
     const SUPPORT_URL = "https://t.me/mehmet_para";
-    const STORAGE_KEY = "mehmet_tr_state_v2";
-    const UNLOCK_KEY = "mehmet_rdp_unlocked_v1";
+    const STORAGE_KEY = "mehmet_tr_state_v3";
+    const UNLOCK_KEY = "mehmet_rdp_unlocked_2121";
 
     const ART_SVGS = {
       aviator: `
@@ -1032,7 +1036,7 @@
     let currentAmount = CONFIG.defaultAmount;
     let currentScreen = 1;
     let ftdPreviewIndex = 0;
-    let rdpSignalIndex = 0; // 0..9 (10 сигналов)
+    let rdpSignalIndex = 0;
     let rdpUnlocked = false;
     let feedOffset = 0;
     let remainingSeconds = 299;
@@ -1049,6 +1053,10 @@
       return false;
     }
 
+    function isRdpBlocked() {
+      return currentMode === "rdp" && !rdpUnlocked;
+    }
+
     function unlockRdp() {
       const input = document.getElementById("rdp-pass-input");
       const err = document.getElementById("rdp-lock-error");
@@ -1063,27 +1071,37 @@
         renderSignalCard();
       } else {
         err.classList.add("show");
+        input.focus();
         trackEvent("unlock_rdp_failed");
       }
     }
 
     function updateRdpLockUI() {
       const lockBox = document.getElementById("rdp-lock-box");
-      const unlockedArea = document.getElementById("signals-unlocked-area");
+      const configPanel = document.getElementById("screen1-config-panel");
       const progressWrap = document.getElementById("rdp-progress-wrap");
+      const rdpBtn = document.getElementById("btn-rdp");
 
-      if (currentMode === "rdp" && !rdpUnlocked) {
+      rdpBtn.textContent = rdpUnlocked ? "Devam Serisi (RDP ✓)" : "Devam Serisi (RDP 🔒)";
+
+      if (isRdpBlocked()) {
         lockBox.style.display = "block";
-        unlockedArea.style.display = "none";
+        configPanel.style.display = "none";
       } else {
         lockBox.style.display = "none";
-        unlockedArea.style.display = "block";
+        configPanel.style.display = "block";
         progressWrap.classList.toggle("show", currentMode === "rdp");
       }
     }
 
     function goToScreen(num, direction = "next") {
       if (num < 1 || num > 3) return;
+      if (num > 1 && isRdpBlocked()) {
+        const input = document.getElementById("rdp-pass-input");
+        if (input) input.focus();
+        return;
+      }
+
       currentScreen = num;
 
       for (let i = 1; i <= 3; i++) {
@@ -1099,7 +1117,6 @@
         }
       }
       if (num === 2) {
-        updateRdpLockUI();
         renderSignalCard();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1224,7 +1241,6 @@
         return;
       }
 
-      // Режим RDP: 10 сигналов
       const currentNum = rdpSignalIndex + 1;
       const item = currentGame.rdpSignals[rdpSignalIndex];
 
@@ -1327,7 +1343,6 @@
 
       document.getElementById("btn-ftd").classList.toggle("active", currentMode === "ftd");
       document.getElementById("btn-rdp").classList.toggle("active", currentMode === "rdp");
-      document.getElementById("btn-rdp").textContent = rdpUnlocked ? "Devam Serisi (RDP ✓)" : "Devam Serisi (RDP 🔒)";
 
       const switchEl = document.getElementById("mode-switch");
       const bannerEl = document.getElementById("stage-banner");
@@ -1342,6 +1357,9 @@
       }
 
       updateRdpLockUI();
+      if (isRdpBlocked() && currentScreen > 1) {
+        goToScreen(1, "prev");
+      }
       renderSignalCard();
       renderAmounts();
       trackEvent("switch_step", { step: currentMode, locked: isStageLocked });
@@ -1425,7 +1443,7 @@
     setMode(initialMode);
 
     const initialStep = Number(urlParams.get("step"));
-    if (initialStep >= 1 && initialStep <= 3) {
+    if (initialStep >= 1 && initialStep <= 3 && !isRdpBlocked()) {
       goToScreen(initialStep, "next");
     }
   </script>
