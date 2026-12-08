@@ -69,7 +69,6 @@
       padding: 14px 14px 98px;
     }
 
-    /* Плавающее компактное Jackpot-уведомление ниже верхней шапки с таймером */
     .jp-toast {
       position: fixed;
       top: 76px;
@@ -120,17 +119,8 @@
       letter-spacing: 0.4px;
     }
 
-    .jp-game {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--cyan);
-    }
-
-    .jp-who {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .jp-game { font-size: 10px; font-weight: 800; color: var(--cyan); }
+    .jp-who { font-size: 11px; font-weight: 800; color: var(--text); }
 
     .jp-prize {
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(16, 185, 129, 0.22));
@@ -171,7 +161,6 @@
       gap: 12px;
     }
 
-    /* Шапка с чётко видимым таймером */
     .top-bar {
       position: sticky;
       top: 10px;
@@ -250,7 +239,6 @@
       animation: pulseDot 1.6s infinite;
     }
 
-    /* Живая строка джекпотов прямо в потоке страницы */
     .jackpot-banner {
       background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(168, 85, 247, 0.18), rgba(34, 211, 238, 0.16));
       border: 1px solid rgba(251, 191, 36, 0.45);
@@ -398,7 +386,7 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       transition: all 0.16s ease;
     }
 
@@ -437,6 +425,16 @@
 
     .g-name { font-size: 14px; font-weight: 900; }
     .g-sub { font-size: 11px; color: var(--muted); }
+    .g-find {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 6px;
+      padding: 4px 6px;
+      margin-top: 2px;
+    }
 
     .budget-box {
       background: rgba(6, 8, 20, 0.65);
@@ -602,6 +600,15 @@
 
     .sig-title { font-size: 16px; font-weight: 900; color: var(--emerald); }
     .sig-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .sig-loc {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde047;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 6px 9px;
+    }
 
     .milestone {
       display: none;
@@ -964,6 +971,7 @@
             <div class="sig-title" id="sig-title"></div>
             <div class="sig-desc" id="sig-desc"></div>
           </div>
+          <div class="sig-loc" id="sig-loc"></div>
         </div>
 
         <div class="milestone" id="milestone-card">
@@ -1072,7 +1080,7 @@
     const TELEMETRY_WEBHOOK_URL = "";
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
     const SUPPORT_URL = "https://t.me/mehmet_para";
-    const STORE_KEY = "mehmet_vivid_store_v1";
+    const STORE_KEY = "mehmet_vivid_store_v2";
     const SOUND_KEY = "mehmet_vivid_sound_v1";
     const USED_CODES_KEY = "mehmet_used_handler_codes_v1";
     const SESSION_UNLOCK_KEY = "mehmet_rdp_session_unlocked_v1";
@@ -1094,6 +1102,7 @@
         icon: "✈️",
         tag: "Çarpan",
         sub: "Kademeli çıkış hedefi",
+        findHint: "Sitede: Oyunlar / Ara → Aviator",
         target: "1.6x–2.4x",
         ftd: [
           { mult: "1.65x", title: "Ön İzleme Çıkış: 1.65x", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tam erişim ve tek kullanımlık RDP şifresi açılır." },
@@ -1118,6 +1127,7 @@
         icon: "💎",
         tag: "5x5 Grid",
         sub: "Güvenli kare haritası",
+        findHint: "Sitede: Oyunlar / Ara → Mines",
         target: "3–4 Kare",
         ftd: [
           { cells: [0, 1, 5], title: "Ön İzleme: 3 Güvenli Kare", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 ayrı 5x5 haritası açılır." },
@@ -1142,6 +1152,7 @@
         icon: "🍎",
         tag: "Sıra Planı",
         sub: "Adım adım rota",
+        findHint: "Sitede: Oyunlar / Ara → Apple",
         target: "2–4 Kademe",
         ftd: [
           { row: 1, col: "SOL", title: "Ön İzleme: 1. Sıra Sol", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 sinyallik rota planı açılır." },
@@ -1166,6 +1177,7 @@
         icon: "⚽",
         tag: "Köşe Atışı",
         sub: "Hedef bölge seçimi",
+        findHint: "Sitede: Oyunlar / Ara → Penalty",
         target: "Köşe Hedef",
         ftd: [
           { spot: "SOL ÜST", cx: 28, cy: 26, title: "Ön İzleme: Sol Üst Köşe", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 vuruşluk RDP serisi açılır." },
@@ -1589,6 +1601,7 @@
     function renderTerminal() {
       const game = getActiveGame();
       document.getElementById("sig-game-meta").textContent = `${game.name.toUpperCase()} • ${store.amount} ₺`;
+      document.getElementById("sig-loc").textContent = `${game.findHint} • Bakiye: ${store.amount} ₺`;
 
       const bar = document.getElementById("rdp-bar");
       const milestone = document.getElementById("milestone-card");
@@ -1742,11 +1755,11 @@
 
       document.getElementById("checklist").innerHTML = isRdp
         ? `
-          <div class="step-item"><span class="step-num">1</span><span>Aşağıdaki bağlantıdan en az <strong>${store.amount} ₺</strong> devam yatırımını (RDP) tamamlayın.</span></div>
+          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount} ₺</strong> devam yatırımını (RDP) tamamlayın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
           <div class="step-item"><span class="step-num">2</span><span><strong>@mehmet_para</strong> destek hattına yazarak yeni tek kullanımlık 10 sinyallik şifrenizi alın.</span></div>
         `
         : `
-          <div class="step-item"><span class="step-num">1</span><span>Bağlantıya giderek en az <strong>${store.amount} ₺</strong> ilk yatırımınızı (FTD) gerçekleştirin.</span></div>
+          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount} ₺</strong> ilk yatırımınızı (FTD) yapın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
           <div class="step-item"><span class="step-num">2</span><span>Yatırım sonrası <strong>@mehmet_para</strong> hesabına yazarak tek kullanımlık 10 sinyallik RDP şifrenizi alın.</span></div>
         `;
 
@@ -1819,6 +1832,7 @@
           </div>
           <div class="g-name">${g.name}</div>
           <div class="g-sub">${g.sub}</div>
+          <div class="g-find">${g.findHint}</div>
         </button>
       `).join("");
 
