@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MEHMET • TR Vivid Radar & Jackpot</title>
+  <title>MEHMET • TR Vivid Radar & VIP Club</title>
   <style>
     :root {
       --bg-deep: #060814;
@@ -13,14 +13,16 @@
       --cyan: #22d3ee;
       --emerald: #34d399;
       --gold: #fbbf24;
+      --gold-bright: #fef08a;
       --violet: #a855f7;
       --pink: #ec4899;
+      --ruby: #f43f5e;
       --danger: #fb7185;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.18);
       --glow-cyan: 0 10px 28px rgba(34, 211, 238, 0.25);
-      --glow-gold: 0 10px 28px rgba(251, 191, 36, 0.26);
+      --glow-gold: 0 12px 32px rgba(251, 191, 36, 0.34);
       --r-xl: 22px;
       --r-lg: 16px;
       --r-md: 12px;
@@ -69,6 +71,14 @@
       padding: 14px 14px 98px;
     }
 
+    body.vip-theme {
+      background-color: #09060d;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.28), transparent 46%),
+        radial-gradient(circle at 12% 22%, rgba(244, 63, 94, 0.2), transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(217, 119, 6, 0.22), transparent 52%);
+    }
+
     .jp-toast {
       position: fixed;
       top: 76px;
@@ -95,19 +105,8 @@
       pointer-events: auto;
     }
 
-    .jp-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .jp-tags {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 2px;
-    }
+    .jp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .jp-tags { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
 
     .jp-badge {
       background: linear-gradient(135deg, #fde047, #f59e0b);
@@ -177,6 +176,12 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
     }
 
+    body.vip-theme .top-bar {
+      background: linear-gradient(135deg, rgba(36, 22, 18, 0.96), rgba(22, 14, 24, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75), 0 0 22px rgba(251, 191, 36, 0.2);
+    }
+
     .brand { display: flex; align-items: center; gap: 10px; }
 
     .logo-box {
@@ -193,8 +198,14 @@
       box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
     }
 
+    body.vip-theme .logo-box {
+      background: linear-gradient(135deg, #fef08a, #f59e0b, #e11d48);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.5);
+    }
+
     .brand-name { font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
     .brand-geo { font-size: 11px; font-weight: 800; color: var(--emerald); }
+    body.vip-theme .brand-geo { color: #fde047; }
 
     .top-actions { display: flex; align-items: center; gap: 6px; }
 
@@ -229,8 +240,15 @@
       font-variant-numeric: tabular-nums;
     }
 
+    body.vip-theme .clock-box {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde047;
+    }
+
     .pulse-wrap { position: relative; width: 8px; height: 8px; }
     .pulse-core { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    body.vip-theme .pulse-core { background: #fde047; }
     .pulse-ring {
       position: absolute;
       inset: 0;
@@ -238,6 +256,7 @@
       background: var(--emerald);
       animation: pulseDot 1.6s infinite;
     }
+    body.vip-theme .pulse-ring { background: #fde047; }
 
     .jackpot-banner {
       background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(168, 85, 247, 0.18), rgba(34, 211, 238, 0.16));
@@ -306,6 +325,12 @@
       gap: 10px;
     }
 
+    body.vip-theme .feed-card {
+      background: linear-gradient(120deg, #1d1420, #271918);
+      border-color: rgba(251, 191, 36, 0.35);
+      border-left: 4px solid #fde047;
+    }
+
     .feed-who { font-size: 12px; font-weight: 800; }
     .feed-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .feed-gain {
@@ -321,12 +346,12 @@
 
     .stage-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--bg-card);
       border: 1px solid var(--border);
       padding: 5px;
       border-radius: var(--r-md);
-      gap: 6px;
+      gap: 5px;
     }
 
     .stage-switch.hidden { display: none; }
@@ -335,17 +360,97 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 11px 8px;
+      padding: 10px 4px;
       border-radius: var(--r-sm);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
 
     .stage-btn.active {
       background: linear-gradient(135deg, var(--cyan), var(--emerald));
       color: #060814;
       box-shadow: var(--glow-cyan);
+    }
+
+    .stage-btn.vip-tab.active {
+      background: linear-gradient(135deg, #fef08a, #f59e0b, #e11d48);
+      color: #070913;
+      box-shadow: var(--glow-gold);
+    }
+
+    /* Богатый VIP-блок внутри раздела */
+    .vip-vault {
+      display: none;
+      background:
+        linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(225, 29, 72, 0.16) 55%, rgba(24, 15, 28, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.72);
+      border-radius: var(--r-xl);
+      padding: 15px;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75), 0 0 28px rgba(251, 191, 36, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-vault.show { display: flex; }
+
+    .vip-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-crown-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fef08a, #fbbf24, #fda4af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .vip-code-pill {
+      background: rgba(251, 191, 36, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fef08a;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .vip-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .vip-f-box {
+      background: rgba(9, 6, 13, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 10px;
+      padding: 8px 7px;
+      text-align: center;
+    }
+
+    .vip-f-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .vip-f-txt {
+      display: block;
+      font-size: 10px;
+      color: #e2e8f0;
+      margin-top: 2px;
+      font-weight: 600;
     }
 
     .card {
@@ -359,8 +464,15 @@
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
     }
 
+    body.vip-theme .card {
+      background: linear-gradient(165deg, rgba(34, 20, 24, 0.95), rgba(18, 12, 22, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(251, 191, 36, 0.12);
+    }
+
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .card-h1 { font-size: 16px; font-weight: 900; }
+    body.vip-theme .card-h1 { color: #fef08a; }
     .card-p { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
     .pill-gold {
@@ -390,10 +502,21 @@
       transition: all 0.16s ease;
     }
 
+    body.vip-theme .game-tile {
+      background: rgba(15, 9, 18, 0.85);
+      border-color: rgba(251, 191, 36, 0.22);
+    }
+
     .game-tile.active {
       border-color: var(--cyan);
       background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.14));
       box-shadow: 0 0 0 1px var(--cyan), var(--glow-cyan);
+    }
+
+    body.vip-theme .game-tile.active {
+      border-color: #fde047;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.26), rgba(225, 29, 72, 0.18));
+      box-shadow: 0 0 0 1px #fde047, var(--glow-gold);
     }
 
     .g-top { display: flex; justify-content: space-between; align-items: center; }
@@ -436,6 +559,12 @@
       margin-top: 2px;
     }
 
+    body.vip-theme .g-find {
+      color: #fde047;
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
     .budget-box {
       background: rgba(6, 8, 20, 0.65);
       border: 1px solid var(--border);
@@ -444,6 +573,11 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    body.vip-theme .budget-box {
+      background: rgba(9, 6, 13, 0.78);
+      border-color: rgba(251, 191, 36, 0.35);
     }
 
     .b-top { display: flex; justify-content: space-between; align-items: center; }
@@ -485,19 +619,25 @@
       padding: 7px 8px;
     }
 
+    body.vip-theme .st-box {
+      background: rgba(28, 16, 22, 0.85);
+      border-color: rgba(251, 191, 36, 0.25);
+    }
+
     .st-k { display: block; font-size: 10px; color: var(--muted); }
     .st-v { display: block; font-size: 12px; font-weight: 900; color: var(--cyan); margin-top: 2px; }
     .st-v.em { color: var(--emerald); }
     .st-v.gd { color: #fde047; }
 
     .lock-card {
-      background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(168, 85, 247, 0.12));
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.18), rgba(225, 29, 72, 0.14));
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
       border-radius: var(--r-xl);
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: var(--glow-gold);
     }
 
     .lock-top { display: flex; align-items: center; gap: 11px; }
@@ -505,7 +645,7 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: rgba(251, 191, 36, 0.2);
+      background: rgba(251, 191, 36, 0.22);
       color: #fde047;
       display: flex;
       align-items: center;
@@ -517,17 +657,18 @@
     .lock-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .lock-input {
       background: var(--bg-deep);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: var(--r-sm);
       padding: 12px 14px;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #fef08a;
       outline: none;
     }
-    .lock-input:focus { border-color: var(--cyan); }
+    .lock-input:focus { border-color: #fde047; }
     .lock-btn {
-      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
       color: #070913;
       border: none;
       border-radius: var(--r-sm);
@@ -538,7 +679,7 @@
     }
     .lock-err { display: none; font-size: 12px; font-weight: 700; color: var(--danger); }
     .lock-err.show { display: block; }
-    .lock-link { font-size: 12px; font-weight: 800; color: var(--cyan); text-decoration: none; }
+    .lock-link { font-size: 12px; font-weight: 800; color: #fde047; text-decoration: none; }
 
     .rdp-bar {
       display: none;
@@ -560,6 +701,10 @@
       transition: width 0.3s ease;
     }
 
+    body.vip-theme .rdp-fill {
+      background: linear-gradient(90deg, #f59e0b, #fef08a, #f43f5e);
+    }
+
     .radar-box {
       background: #060917;
       border: 1px solid rgba(34, 211, 238, 0.4);
@@ -570,6 +715,12 @@
       gap: 11px;
       position: relative;
       overflow: hidden;
+    }
+
+    body.vip-theme .radar-box {
+      background: linear-gradient(160deg, #160b14, #0a070e);
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      box-shadow: inset 0 0 26px rgba(251, 191, 36, 0.08);
     }
 
     .scan-bar {
@@ -598,16 +749,42 @@
       padding: 8px;
     }
 
+    body.vip-theme .sig-canvas {
+      background: radial-gradient(circle at center, rgba(251, 191, 36, 0.2), rgba(14, 8, 14, 0.98));
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
     .sig-title { font-size: 16px; font-weight: 900; color: var(--emerald); }
+    body.vip-theme .sig-title { color: #fef08a; }
     .sig-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .sig-vip-spec {
+      display: none;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .sig-vip-spec.show { display: block; }
+
     .sig-loc {
       font-size: 11px;
       font-weight: 700;
-      color: #fde047;
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
       border-radius: 8px;
       padding: 6px 9px;
+    }
+
+    body.vip-theme .sig-loc {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.35);
     }
 
     .milestone {
@@ -639,6 +816,12 @@
       box-shadow: var(--glow-cyan);
     }
 
+    body.vip-theme .btn-vivid {
+      background: linear-gradient(135deg, #fef08a, #f59e0b, #e11d48);
+      color: #070913;
+      box-shadow: var(--glow-gold);
+    }
+
     .btn-scan {
       width: 100%;
       border: 1px solid rgba(168, 85, 247, 0.55);
@@ -649,6 +832,12 @@
       font-weight: 800;
       padding: 13px;
       cursor: pointer;
+    }
+
+    body.vip-theme .btn-scan {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(225, 29, 72, 0.18));
+      color: #fef08a;
     }
 
     .btn-scan:disabled { opacity: 0.6; cursor: wait; }
@@ -678,6 +867,11 @@
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
+    }
+
+    body.vip-theme .step-item {
+      background: rgba(12, 7, 15, 0.78);
+      border-color: rgba(251, 191, 36, 0.28);
     }
 
     .step-num {
@@ -796,6 +990,12 @@
       z-index: 80;
     }
 
+    body.vip-theme .dock {
+      background: rgba(24, 14, 22, 0.96);
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.8), 0 0 24px rgba(251, 191, 36, 0.18);
+    }
+
     .dock-btn {
       border: none;
       background: transparent;
@@ -815,6 +1015,12 @@
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.2));
       color: #fde047;
       box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45);
+    }
+
+    body.vip-theme .dock-btn.active {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(225, 29, 72, 0.22));
+      color: #fef08a;
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.7);
     }
 
     .dock-sub { font-size: 10px; opacity: 0.8; }
@@ -884,29 +1090,52 @@
 
       <div class="stage-switch" id="stage-tabs">
         <button class="stage-btn active" id="tab-ftd" onclick="dispatch({ type: 'SET_STAGE', stage: 'ftd' })">İlk Adım (FTD)</button>
-        <button class="stage-btn" id="tab-rdp" onclick="dispatch({ type: 'SET_STAGE', stage: 'rdp' })">Devam Serisi (RDP 🔒)</button>
+        <button class="stage-btn" id="tab-rdp" onclick="dispatch({ type: 'SET_STAGE', stage: 'rdp' })">Seri (RDP 🔒)</button>
+        <button class="stage-btn vip-tab" id="tab-vip" onclick="dispatch({ type: 'SET_STAGE', stage: 'vip' })">VIP Kulüp 👑</button>
+      </div>
+
+      <!-- Богатый VIP-блок внутри раздела -->
+      <div class="vip-vault" id="vip-vault">
+        <div class="vip-top-row">
+          <span class="vip-crown-title">👑 VIP KULÜP • ALTIN SERİ KASASI</span>
+          <span class="vip-code-pill">VIP KOD • 4 HANE</span>
+        </div>
+        <div class="vip-features">
+          <div class="vip-f-box">
+            <span class="vip-f-num">10 VIP SİNYAL</span>
+            <span class="vip-f-txt">Özel Keskin Hat</span>
+          </div>
+          <div class="vip-f-box">
+            <span class="vip-f-num">2.000–10.000 ₺</span>
+            <span class="vip-f-txt">Yüksek Kasa Planı</span>
+          </div>
+          <div class="vip-f-box">
+            <span class="vip-f-num">@mehmet_para</span>
+            <span class="vip-f-txt">Öncelikli VIP Destek</span>
+          </div>
+        </div>
       </div>
 
       <div class="lock-card" id="lock-card" style="display:none;">
         <div class="lock-top">
-          <div class="lock-ico">🔒</div>
+          <div class="lock-ico">👑</div>
           <div>
-            <div class="lock-title">Tek Kullanımlık RDP Şifresi</div>
-            <div class="lock-sub">Her şifre tek bir 10 sinyallik RDP serisi içindir. Şifreyi <strong>@mehmet_para</strong> üzerinden alın.</div>
+            <div class="lock-title" id="lock-title">Tek Kullanımlık RDP Şifresi</div>
+            <div class="lock-sub" id="lock-sub">Her şifre tek bir 10 sinyallik seri içindir. Şifreyi <strong>@mehmet_para</strong> üzerinden alın.</div>
           </div>
         </div>
         <div class="lock-form">
-          <input type="text" class="lock-input" id="lock-input" placeholder="Şifreyi girin..." onkeydown="if(event.key==='Enter') submitCode()" />
+          <input type="text" class="lock-input" id="lock-input" placeholder="••••" maxlength="6" onkeydown="if(event.key==='Enter') submitCode()" />
           <button class="lock-btn" onclick="submitCode()">Aç</button>
         </div>
         <div class="lock-err" id="lock-err"></div>
-        <a class="lock-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="emitTelemetry('click_support_lock')">Yeni şifre iste (@mehmet_para) →</a>
+        <a class="lock-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="emitTelemetry('click_support_lock')">Şifre iste (@mehmet_para) →</a>
       </div>
 
       <section class="card" id="config-card">
         <div class="card-top">
           <div>
-            <div class="card-h1">Oyun ve Bütçe Planı</div>
+            <div class="card-h1" id="config-title">Oyun ve Bütçe Planı</div>
             <div class="card-p" id="config-sub"></div>
           </div>
           <span class="pill-gold" id="slot-pill"></span>
@@ -916,7 +1145,7 @@
 
         <div class="budget-box">
           <div class="b-top">
-            <span class="b-lbl">Yatırım tutarı (Min. 500 ₺)</span>
+            <span class="b-lbl" id="budget-lbl">Yatırım tutarı (Min. 500 ₺)</span>
             <span class="b-val" id="budget-amount">500 ₺</span>
           </div>
           <div class="amt-row" id="amount-row"></div>
@@ -936,7 +1165,7 @@
           </div>
         </div>
 
-        <button class="btn-vivid" onclick="dispatch({ type: 'NAVIGATE', view: 2 })">Sinyal Radarına Geç →</button>
+        <button class="btn-vivid" id="go-term-btn" onclick="dispatch({ type: 'NAVIGATE', view: 2 })">Sinyal Radarına Geç →</button>
       </section>
     </main>
 
@@ -944,7 +1173,7 @@
       <section class="card">
         <div class="card-top">
           <div>
-            <div class="card-h1">Sinyal Radar Terminali</div>
+            <div class="card-h1" id="term-card-title">Sinyal Radar Terminali</div>
             <div class="card-p" id="sig-header-sub"></div>
           </div>
           <span class="pill-gold" id="sig-counter-pill"></span>
@@ -971,6 +1200,7 @@
             <div class="sig-title" id="sig-title"></div>
             <div class="sig-desc" id="sig-desc"></div>
           </div>
+          <div class="sig-vip-spec" id="sig-vip-spec"></div>
           <div class="sig-loc" id="sig-loc"></div>
         </div>
 
@@ -1012,7 +1242,7 @@
         <div class="sup-top">
           <div>
             <div class="sup-title">Destek Hattı • @mehmet_para</div>
-            <div class="sup-sub">Yatırım onayı ve tek kullanımlık RDP şifresi</div>
+            <div class="sup-sub">Yatırım onayı, tek kullanımlık RDP / VIP şifresi</div>
           </div>
           <a class="sup-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="emitTelemetry('click_support_direct')">@mehmet_para</a>
         </div>
@@ -1029,7 +1259,7 @@
   <div class="sheet-backdrop" id="sheet-backdrop" onclick="if(event.target===this) closeSheet()">
     <div class="sheet-panel">
       <div class="sheet-title">Slotunuz Hazır • <span id="sheet-badge">500 ₺</span></div>
-      <div class="sheet-text">Seçtiğiniz tutar ve oyun için yatırım bağlantısına geçebilir veya tek kullanımlık RDP şifresi için @mehmet_para ile yazışabilirsiniz.</div>
+      <div class="sheet-text">Seçtiğiniz tutar ve oyun için yatırım bağlantısına geçebilir veya tek kullanımlık erişim şifresi için @mehmet_para ile yazışabilirsiniz.</div>
       <div class="sheet-grid">
         <a class="btn-vivid" id="sheet-ref-link" href="#" target="_blank" rel="noopener noreferrer" onclick="onRefClick(); closeSheet();">Bağlantıya Git</a>
         <a class="btn-scan" style="text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center;" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="emitTelemetry('sheet_support_click'); closeSheet();">@mehmet_para</a>
@@ -1054,6 +1284,7 @@
   </nav>
 
   <script>
+    // Одноразовые коды обработчиков для RDP (не менять)
     const HANDLER_CODES = [
       "2121",
       "3030",
@@ -1065,36 +1296,41 @@
       "9090"
     ];
 
+    // Отдельный код доступа для VIP Kulüp
+    const VIP_ACCESS_CODE = "0000";
+
     const JACKPOT_SHOW_MS = 4500;
     const JACKPOT_EVERY_MS = 6000;
 
     const JACKPOTS = [
-      { badge: "JACKPOT", game: "Aviator • RDP", who: "Kerem Y. • İstanbul", prize: "+18.400 ₺" },
+      { badge: "VIP JACKPOT", game: "Aviator • VIP", who: "Kerem Y. • İstanbul", prize: "+28.400 ₺" },
       { badge: "MEGA KAZANÇ", game: "Mines 5x5 • RDP", who: "Selin K. • Ankara", prize: "+24.900 ₺" },
-      { badge: "JACKPOT", game: "Penalty • RDP", who: "Hakan M. • İzmir", prize: "+31.250 ₺" },
+      { badge: "VIP SERİ", game: "Penalty • VIP", who: "Hakan M. • İzmir", prize: "+34.250 ₺" },
       { badge: "BÜYÜK SERİ", game: "Apple Fortune • RDP", who: "Derya A. • Bursa", prize: "+15.600 ₺" },
       { badge: "JACKPOT", game: "Aviator • FTD", who: "Oğuzhan T. • Antalya", prize: "+12.850 ₺" },
-      { badge: "MEGA KAZANÇ", game: "Mines 5x5 • RDP", who: "İrem B. • Kocaeli", prize: "+27.300 ₺" }
+      { badge: "VIP KULÜP", game: "Mines 5x5 • VIP", who: "İrem B. • Kocaeli", prize: "+39.300 ₺" }
     ];
 
     const TELEMETRY_WEBHOOK_URL = "";
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
     const SUPPORT_URL = "https://t.me/mehmet_para";
-    const STORE_KEY = "mehmet_vivid_store_v2";
+    const STORE_KEY = "mehmet_vivid_store_v4";
     const SOUND_KEY = "mehmet_vivid_sound_v1";
     const USED_CODES_KEY = "mehmet_used_handler_codes_v1";
-    const SESSION_UNLOCK_KEY = "mehmet_rdp_session_unlocked_v1";
+    const SESSION_RDP_UNLOCK_KEY = "mehmet_rdp_session_unlocked_v1";
+    const SESSION_VIP_UNLOCK_KEY = "mehmet_vip_session_unlocked_v1";
     const SESSION_ID = "sess_" + Math.random().toString(36).slice(2, 10);
 
     const FEED_ITEMS = [
       { who: "Emre K. • İstanbul", sub: "Aviator • FTD • 1 dk önce", gain: "+1.450 ₺" },
-      { who: "Zeynep A. • Ankara", sub: "Mines 5x5 • RDP • 2 dk önce", gain: "+2.800 ₺" },
+      { who: "Zeynep A. • Ankara", sub: "Mines 5x5 • VIP • 2 dk önce", gain: "+6.800 ₺" },
       { who: "Burak Y. • İzmir", sub: "Apple Fortune • FTD • 3 dk önce", gain: "+920 ₺" },
       { who: "Merve T. • Bursa", sub: "Penalty • RDP • 4 dk önce", gain: "+4.150 ₺" },
-      { who: "Caner D. • Antalya", sub: "Aviator • FTD • 5 dk önce", gain: "+670 ₺" },
+      { who: "Caner D. • Antalya", sub: "Aviator • VIP • 5 dk önce", gain: "+9.400 ₺" },
       { who: "Elif S. • Adana", sub: "Mines 5x5 • RDP • 6 dk önce", gain: "+3.300 ₺" }
     ];
 
+    // Отдельные чёткие VIP-сигналы (явно отличаются от FTD и RDP)
     const GAMES = [
       {
         id: "aviator",
@@ -1104,9 +1340,10 @@
         sub: "Kademeli çıkış hedefi",
         findHint: "Sitede: Oyunlar / Ara → Aviator",
         target: "1.6x–2.4x",
+        vipTarget: "2.40x–4.20x KESKİN",
         ftd: [
-          { mult: "1.65x", title: "Ön İzleme Çıkış: 1.65x", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tam erişim ve tek kullanımlık RDP şifresi açılır." },
-          { mult: "1.82x", title: "Ön İzleme Çıkış: 1.82x", desc: "FTD tamamlandığında 10 sinyallik özel RDP serisine geçiş hakkı verilir." }
+          { mult: "1.65x", title: "Ön İzleme Çıkış: 1.65x", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tam erişim ve tek kullanımlık şifre açılır." },
+          { mult: "1.82x", title: "Ön İzleme Çıkış: 1.82x", desc: "FTD tamamlandığında 10 sinyallik özel seriye geçiş hakkı verilir." }
         ],
         rdp: [
           { mult: "1.55x", title: "RDP Sinyal #1 • 1.55x Çıkış", desc: "Seri açılışı: düşük riskli ilk tur sabit çarpan hedefi." },
@@ -1119,6 +1356,18 @@
           { mult: "1.88x", title: "RDP Sinyal #8 • 1.88x Çıkış", desc: "Final bloğu #8: disiplinli kademeli ilerleme." },
           { mult: "2.40x", title: "RDP Sinyal #9 • 2.40x Çıkış", desc: "Final bloğu #9: serinin en güçlü çarpan aralıklarından biri." },
           { mult: "2.05x", title: "RDP Sinyal #10 • 2.05x Final", desc: "10/10 seri tamamlandı! Yeni 10 sinyal döngüsü için yeni tek kullanımlık şifre isteyin." }
+        ],
+        vip: [
+          { mult: "2.45x", title: "VIP Kilit #01 • Tam Hedef 2.45x", desc: "VIP keskin giriş: tek hamlede 2.45x çarpan kilidi, beklemek yok.", spec: "VIP MOD: TEK ÇIKIŞ 2.45x • RİSK: DÜŞÜK-VIP" },
+          { mult: "2.80x", title: "VIP Kilit #02 • Tam Hedef 2.80x", desc: "VIP 2. tur: 2.80x noktasında net kapanış kuralı.", spec: "VIP MOD: TAM ÇIKIŞ 2.80x • SERİ: ALTIN 2/10" },
+          { mult: "3.15x", title: "VIP Kilit #03 • Tam Hedef 3.15x", desc: "VIP üst eşik: 3.15x çarpanında kesin kasa sabitleme.", spec: "VIP MOD: KESKİN 3.15x • SERİ: ALTIN 3/10" },
+          { mult: "2.60x", title: "VIP Kilit #04 • Tam Hedef 2.60x", desc: "VIP denge noktası: 2.60x üzerinde gecikmeden çıkış.", spec: "VIP MOD: NET 2.60x • SERİ: ALTIN 4/10" },
+          { mult: "3.40x", title: "VIP Kilit #05 • Yarı Seri Vuruşu 3.40x", desc: "VIP 5/10 dönüm noktası: 3.40x hedefli yüksek çarpan penceresi.", spec: "VIP MOD: MİDSTOK 3.40x • SERİ: ALTIN 5/10" },
+          { mult: "2.95x", title: "VIP Kilit #06 • Tam Hedef 2.95x", desc: "VIP 6. adım: 2.95x sabit çarpan ile seri ivmesini koruyun.", spec: "VIP MOD: SABİT 2.95x • SERİ: ALTIN 6/10" },
+          { mult: "3.70x", title: "VIP Kilit #07 • Tam Hedef 3.70x", desc: "VIP final öncesi: 3.70x yüksek çarpan kilit noktası.", spec: "VIP MOD: ÜST ÇARPAN 3.70x • SERİ: ALTIN 7/10" },
+          { mult: "3.10x", title: "VIP Kilit #08 • Tam Hedef 3.10x", desc: "VIP 8. adım: 3.10x noktasında temiz kapanış.", spec: "VIP MOD: FİNAL-A 3.10x • SERİ: ALTIN 8/10" },
+          { mult: "4.20x", title: "VIP Kilit #09 • Zirve Hedef 4.20x", desc: "VIP serinin zirve çarpanı: 4.20x hedef noktası.", spec: "VIP MOD: ZİRVE 4.20x • SERİ: ALTIN 9/10" },
+          { mult: "3.50x", title: "VIP Kilit #10 • Final Kapanış 3.50x", desc: "10/10 VIP seri tamamlandı! Yeni VIP döngüsü için @mehmet_para'dan yeni VIP şifre isteyin.", spec: "VIP MOD: TAMAMLANDI 10/10 • 3.50x" }
         ]
       },
       {
@@ -1129,9 +1378,10 @@
         sub: "Güvenli kare haritası",
         findHint: "Sitede: Oyunlar / Ara → Mines",
         target: "3–4 Kare",
+        vipTarget: "5–6 KESKİN KARE",
         ftd: [
           { cells: [0, 1, 5], title: "Ön İzleme: 3 Güvenli Kare", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 ayrı 5x5 haritası açılır." },
-          { cells: [2, 7, 12], title: "Ön İzleme: Merkez Hattı", desc: "FTD sonrası devam serisinde 10 sinyallik RDP erişimi aktifleşir." }
+          { cells: [2, 7, 12], title: "Ön İzleme: Merkez Hattı", desc: "FTD sonrası devam serisinde 10 sinyallik erişim aktifleşir." }
         ],
         rdp: [
           { cells: [0, 1, 5], title: "RDP Harita #1 • Sol Üst Blok", desc: "İşaretli 3 güvenli kareyi açıp kazancı sabitleyin." },
@@ -1143,7 +1393,19 @@
           { cells: [2, 7, 12, 17], title: "RDP Harita #7 • Dikey Eksen", desc: "7. sinyal: orta sütun boyunca 4 güvenli kare." },
           { cells: [6, 8, 16, 18], title: "RDP Harita #8 • Dört Köşe İç", desc: "Final bloğu #8: simetrik 4 kare haritası." },
           { cells: [10, 11, 12, 13], title: "RDP Harita #9 • Yatay Hat", desc: "Final bloğu #9: orta yatay eksende 4 adım." },
-          { cells: [0, 4, 12, 20, 24], title: "RDP Harita #10 • Final X-Şeması", desc: "10/10 seri tamamlandı! Yeni 10 harita için sonraki RDP turuna geçin." }
+          { cells: [0, 4, 12, 20, 24], title: "RDP Harita #10 • Final X-Şeması", desc: "10/10 seri tamamlandı! Yeni 10 harita için sonraki tura geçin." }
+        ],
+        vip: [
+          { cells: [0, 1, 2, 5, 6], title: "VIP Matris #01 • 5 Kare Kilit", desc: "VIP ilk matris: işaretli 5 kareyi sırayla açıp çekin.", spec: "VIP MOD: 5 KARE NET • ALTIN 1/10" },
+          { cells: [2, 7, 12, 17, 22], title: "VIP Matris #02 • Dikey Tam Hat", desc: "VIP orta sütun: 5 karelik dikey VIP şeması.", spec: "VIP MOD: 5 KARE DİKEY • ALTIN 2/10" },
+          { cells: [0, 4, 12, 20, 24, 6], title: "VIP Matris #03 • 6 Kare Çapraz+", desc: "VIP geniş şema: köşeler, merkez ve 6. kare kilidi.", spec: "VIP MOD: 6 KARE VIP • ALTIN 3/10" },
+          { cells: [1, 2, 3, 6, 8], title: "VIP Matris #04 • Üst Taç Şeması", desc: "VIP üst bölge: 5 keskin kare kombinasyonu.", spec: "VIP MOD: 5 KARE ÜST • ALTIN 4/10" },
+          { cells: [6, 7, 8, 11, 13, 17], title: "VIP Matris #05 • Merkez Elmas (6)", desc: "VIP 5/10 özel matris: merkez çevresi 6 kare.", spec: "VIP MOD: 6 KARE ELMAS • ALTIN 5/10" },
+          { cells: [15, 16, 17, 20, 22], title: "VIP Matris #06 • Alt Kasa Hattı", desc: "VIP alt blok: 5 güvenli kare ile kasa koruma.", spec: "VIP MOD: 5 KARE ALT • ALTIN 6/10" },
+          { cells: [0, 6, 12, 18, 24, 14], title: "VIP Matris #07 • Çapraz + Sağ (6)", desc: "VIP 7. adım: ana çapraz ve sağ kilit kare.", spec: "VIP MOD: 6 KARE ÇAPRAZ • ALTIN 7/10" },
+          { cells: [3, 4, 8, 9, 13, 14], title: "VIP Matris #08 • Sağ Blok (6)", desc: "VIP 8. adım: sağ sütunlarda 6 karelik seri.", spec: "VIP MOD: 6 KARE SAĞ • ALTIN 8/10" },
+          { cells: [1, 6, 11, 16, 21, 23], title: "VIP Matris #09 • Sol Koridor (6)", desc: "VIP 9. adım: yüksek hedefli 6 kare planı.", spec: "VIP MOD: 6 KARE SOL • ALTIN 9/10" },
+          { cells: [0, 4, 6, 8, 16, 18, 20, 24], title: "VIP Matris #10 • VIP Final Çerçeve", desc: "10/10 VIP seri tamamlandı! Yeni VIP şifre için @mehmet_para'ya yazın.", spec: "VIP MOD: TAMAMLANDI 10/10 • ÇERÇEVE" }
         ]
       },
       {
@@ -1154,9 +1416,10 @@
         sub: "Adım adım rota",
         findHint: "Sitede: Oyunlar / Ara → Apple",
         target: "2–4 Kademe",
+        vipTarget: "4–6 VIP KADEME",
         ftd: [
           { row: 1, col: "SOL", title: "Ön İzleme: 1. Sıra Sol", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 sinyallik rota planı açılır." },
-          { row: 2, col: "SAĞ", title: "Ön İzleme: 2. Sıra Sağ", desc: "FTD tamamlandığında 10 sinyallik RDP serisi aktifleşir." }
+          { row: 2, col: "SAĞ", title: "Ön İzleme: 2. Sıra Sağ", desc: "FTD tamamlandığında 10 sinyallik erişim aktifleşir." }
         ],
         rdp: [
           { row: 1, col: "SOL → ORTA", title: "RDP Rota #1 • Sol → Orta", desc: "İlk 2 kademede hızlı sabitleme rotası." },
@@ -1168,7 +1431,19 @@
           { row: 3, col: "SOL → SAĞ → SAĞ", title: "RDP Rota #7 • İvme Rotası", desc: "7. sinyal final bloğu öncesi hazırlık." },
           { row: 3, col: "SAĞ → SOL → ORTA", title: "RDP Rota #8 • Final Blok 1", desc: "Final bloğu #8: net 3 adımlı şema." },
           { row: 4, col: "ORTA → SAĞ → SOL → SOL", title: "RDP Rota #9 • 4 Kademe", desc: "Final bloğu #9: 4 adımlı üst seviye rota." },
-          { row: 4, col: "SOL → ORTA → SAĞ → ORTA", title: "RDP Rota #10 • Final Rotası", desc: "10/10 seri tamamlandı! Yeni 10 sinyal için RDP devam adımına geçin." }
+          { row: 4, col: "SOL → ORTA → SAĞ → ORTA", title: "RDP Rota #10 • Final Rotası", desc: "10/10 seri tamamlandı! Yeni 10 sinyal için devam adımına geçin." }
+        ],
+        vip: [
+          { row: 4, col: "SOL → ORTA → SAĞ → SOL", title: "VIP Rota #01 • 4 Kademe Net", desc: "VIP açılış rotası: ilk 4 katta tam VIP yönlendirme.", spec: "VIP MOD: 4 KAT KESİN • ALTIN 1/10" },
+          { row: 4, col: "SAĞ → ORTA → SOL → ORTA", title: "VIP Rota #02 • Ters 4 Kademe", desc: "VIP 2. rota: sağdan başlayıp 4. katta sabitleyin.", spec: "VIP MOD: 4 KAT TERS • ALTIN 2/10" },
+          { row: 5, col: "SOL → SAĞ → ORTA → SOL → SAĞ", title: "VIP Rota #03 • 5 Kademe VIP", desc: "VIP 5 katlı rota: yüksek çarpan kademesi.", spec: "VIP MOD: 5 KAT VIP • ALTIN 3/10" },
+          { row: 4, col: "ORTA → ORTA → SAĞ → SOL", title: "VIP Rota #04 • Merkez Kilit (4)", desc: "VIP merkez ağırlıklı 4 kademelik rota.", spec: "VIP MOD: 4 KAT MERKEZ • ALTIN 4/10" },
+          { row: 5, col: "SAĞ → SOL → ORTA → SAĞ → ORTA", title: "VIP Rota #05 • Yarı Seri 5 Kat", desc: "VIP 5/10 rotası: 5. katta güçlü çıkış hedefi.", spec: "VIP MOD: 5 KAT MİD • ALTIN 5/10" },
+          { row: 5, col: "SOL → ORTA → SOL → SAĞ → SOL", title: "VIP Rota #06 • Sol Seri 5 Kat", desc: "VIP 6. rota: sol hat odaklı 5 katlı ilerleme.", spec: "VIP MOD: 5 KAT SOL • ALTIN 6/10" },
+          { row: 6, col: "ORTA → SAĞ → SOL → ORTA → SAĞ → SOL", title: "VIP Rota #07 • 6 Kat VIP Zirve", desc: "VIP 7. adım: 6 katlı üst seviye VIP rota.", spec: "VIP MOD: 6 KAT ZİRVE • ALTIN 7/10" },
+          { row: 5, col: "SAĞ → SAĞ → ORTA → SOL → ORTA", title: "VIP Rota #08 • Final Blok 5 Kat", desc: "VIP 8. adım: final öncesi 5 katlı sabitleme.", spec: "VIP MOD: 5 KAT FİNAL-A • ALTIN 8/10" },
+          { row: 6, col: "SOL → SOL → ORTA → SAĞ → ORTA → SAĞ", title: "VIP Rota #09 • 6 Kat Süper Rota", desc: "VIP 9. adım: 6 katlı yüksek hedef rotası.", spec: "VIP MOD: 6 KAT SÜPER • ALTIN 9/10" },
+          { row: 6, col: "ORTA → SOL → SAĞ → ORTA → SOL → SAĞ", title: "VIP Rota #10 • VIP Final Rota", desc: "10/10 VIP seri tamamlandı! Yeni VIP şifre için @mehmet_para'ya yazın.", spec: "VIP MOD: TAMAMLANDI 10/10 • 6 KAT" }
         ]
       },
       {
@@ -1179,8 +1454,9 @@
         sub: "Hedef bölge seçimi",
         findHint: "Sitede: Oyunlar / Ara → Penalty",
         target: "Köşe Hedef",
+        vipTarget: "ÇİFT KÖŞE VIP",
         ftd: [
-          { spot: "SOL ÜST", cx: 28, cy: 26, title: "Ön İzleme: Sol Üst Köşe", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 vuruşluk RDP serisi açılır." },
+          { spot: "SOL ÜST", cx: 28, cy: 26, title: "Ön İzleme: Sol Üst Köşe", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 vuruşluk seri açılır." },
           { spot: "SAĞ ÜST", cx: 92, cy: 26, title: "Ön İzleme: Sağ Üst Köşe", desc: "FTD sonrası devam serisinde 10 sinyal şeması aktifleşir." }
         ],
         rdp: [
@@ -1193,17 +1469,30 @@
           { spot: "SAĞ ÜST → ORTA", cx: 60, cy: 24, title: "RDP Vuruş #7 • Merkez Geçiş", desc: "7. sinyal final bloğu öncesi ivme." },
           { spot: "SOL ALT → SAĞ ÜST", cx: 92, cy: 26, title: "RDP Vuruş #8 • Final Blok 1", desc: "Final bloğu #8: çapraz üst köşe." },
           { spot: "ORTA ÜST → SOL ÜST", cx: 28, cy: 26, title: "RDP Vuruş #9 • Final Blok 2", desc: "Final bloğu #9: yüksek oran hedefi." },
-          { spot: "SAĞ ÜST FİNAL", cx: 92, cy: 26, title: "RDP Vuruş #10 • Final Atışı", desc: "10/10 seri tamamlandı! Yeni 10 sinyal döngüsü için RDP adımını tekrarlayın." }
+          { spot: "SAĞ ÜST FİNAL", cx: 92, cy: 26, title: "RDP Vuruş #10 • Final Atışı", desc: "10/10 seri tamamlandı! Yeni 10 sinyal döngüsü için devam adımını tekrarlayın." }
+        ],
+        vip: [
+          { spot: "SOL ÜST 90", cx: 24, cy: 22, title: "VIP Vuruş #01 • Sol Üst Doksan", desc: "VIP ilk vuruş: sol üst 90 noktasına net vuruş.", spec: "VIP MOD: DOKSAN 90 • ALTIN 1/10" },
+          { spot: "SAĞ ÜST 90", cx: 96, cy: 22, title: "VIP Vuruş #02 • Sağ Üst Doksan", desc: "VIP 2. vuruş: sağ üst 90 köşe hedefi.", spec: "VIP MOD: DOKSAN 90 • ALTIN 2/10" },
+          { spot: "SOL ALT → SAĞ ÜST", cx: 96, cy: 22, title: "VIP Vuruş #03 • Çapraz VIP", desc: "VIP 3. vuruş: çapraz köşe kombinasyonu.", spec: "VIP MOD: ÇAPRAZ VIP • ALTIN 3/10" },
+          { spot: "SAĞ ALT → SOL ÜST", cx: 24, cy: 22, title: "VIP Vuruş #04 • Ters Çapraz VIP", desc: "VIP 4. vuruş: sağ alt → sol üst dönüşü.", spec: "VIP MOD: TERS ÇAPRAZ • ALTIN 4/10" },
+          { spot: "ORTA ÜST → SAĞ ÜST", cx: 96, cy: 22, title: "VIP Vuruş #05 • Yarı Seri VIP", desc: "VIP 5/10 vuruşu: üst hat çift köşe hedefi.", spec: "VIP MOD: YARI SERİ VIP • ALTIN 5/10" },
+          { spot: "SOL ÜST → SOL ALT", cx: 24, cy: 54, title: "VIP Vuruş #06 • Sol Direk VIP", desc: "VIP 6. vuruş: sol dikey hat kilit vuruşu.", spec: "VIP MOD: SOL DİREK • ALTIN 6/10" },
+          { spot: "SAĞ ÜST → SAĞ ALT", cx: 96, cy: 54, title: "VIP Vuruş #07 • Sağ Direk VIP", desc: "VIP 7. vuruş: sağ dikey hat kilit vuruşu.", spec: "VIP MOD: SAĞ DİREK • ALTIN 7/10" },
+          { spot: "SOL ÜST → ORTA → SAĞ ÜST", cx: 96, cy: 22, title: "VIP Vuruş #08 • Üçlü VIP Hat", desc: "VIP 8. vuruş: üç noktalı VIP kombinasyon.", spec: "VIP MOD: ÜÇLÜ HAT • ALTIN 8/10" },
+          { spot: "SAĞ ALT → ORTA → SOL ÜST", cx: 24, cy: 22, title: "VIP Vuruş #09 • Zirve VIP Vuruş", desc: "VIP 9. vuruş: yüksek hedefli son hazırlık.", spec: "VIP MOD: ZİRVE VURUŞ • ALTIN 9/10" },
+          { spot: "SOL ÜST 90 FİNAL", cx: 24, cy: 22, title: "VIP Vuruş #10 • VIP Final Gol", desc: "10/10 VIP seri tamamlandı! Yeni VIP şifre için @mehmet_para'ya yazın.", spec: "VIP MOD: TAMAMLANDI 10/10 • FİNAL" }
         ]
       }
     ];
 
-    const AMOUNTS = [500, 1000, 2000, 5000];
+    const AMOUNTS_STD = [500, 1000, 2000, 5000];
+    const AMOUNTS_VIP = [2000, 3000, 5000, 10000];
     const TRACK_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "sub1", "sub2", "sub3", "sub4", "sub5"];
 
     const urlParams = new URLSearchParams(window.location.search);
     const lockedStage = (urlParams.get("stage") || urlParams.get("mode") || "").toLowerCase();
-    const isLockedByUrl = lockedStage === "ftd" || lockedStage === "rdp";
+    const isLockedByUrl = lockedStage === "ftd" || lockedStage === "rdp" || lockedStage === "vip";
 
     const store = {
       stage: "ftd",
@@ -1212,7 +1501,8 @@
       view: 1,
       ftdIdx: 0,
       rdpIdx: 0,
-      unlocked: false,
+      rdpUnlocked: false,
+      vipUnlocked: false,
       simulating: false,
       sheetShown: false,
       soundEnabled: true,
@@ -1225,14 +1515,30 @@
     let jpTimer = null;
     let clockSec = 299;
 
+    function isSeriesStage() {
+      return store.stage === "rdp" || store.stage === "vip";
+    }
+
+    function isVipStage() {
+      return store.stage === "vip";
+    }
+
+    function isCurrentStageUnlocked() {
+      if (store.stage === "ftd") return true;
+      if (store.stage === "vip") return store.vipUnlocked;
+      return store.rdpUnlocked;
+    }
+
+    function isStageLocked() {
+      return isSeriesStage() && !isCurrentStageUnlocked();
+    }
+
     function ensureAudio() {
       if (!store.soundEnabled) return null;
       const AudioClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioClass) return null;
       if (!audioCtx) audioCtx = new AudioClass();
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       return audioCtx;
     }
 
@@ -1253,20 +1559,15 @@
       osc.stop(t0 + dur + 0.02);
     }
 
-    function playClickSound() {
-      beep(680, 0.08, "triangle", 0, 0.16);
-    }
-
+    function playClickSound() { beep(680, 0.08, "triangle", 0, 0.16); }
     function playScanSound() {
       beep(520, 0.1, "square", 0, 0.1);
       beep(880, 0.12, "triangle", 0.09, 0.16);
     }
-
     function playReadySound() {
       beep(987.77, 0.1, "triangle", 0, 0.18);
       beep(1318.5, 0.18, "sine", 0.09, 0.2);
     }
-
     function playJackpotFanfare() {
       beep(587.33, 0.13, "triangle", 0, 0.2);
       beep(783.99, 0.13, "triangle", 0.11, 0.2);
@@ -1280,9 +1581,7 @@
       const btn = document.getElementById("btn-sound");
       btn.textContent = store.soundEnabled ? "🔊 Ses" : "🔇 Kapalı";
       btn.classList.toggle("muted", !store.soundEnabled);
-      if (store.soundEnabled) {
-        playReadySound();
-      }
+      if (store.soundEnabled) playReadySound();
     }
 
     function triggerJackpot(customItem = null, playSoundNow = true) {
@@ -1347,9 +1646,17 @@
       }
     }
 
-    function consumeCodeIfValid(rawCode) {
+    function verifyAndConsumeCode(rawCode, targetStage) {
       const code = (rawCode || "").trim().toUpperCase();
-      if (!code) return { ok: false, reason: "Lütfen tek kullanımlık şifreyi girin." };
+      if (!code) return { ok: false, reason: "Lütfen erişim şifresini girin." };
+
+      if (targetStage === "vip") {
+        if (code !== VIP_ACCESS_CODE) {
+          return { ok: false, reason: "VIP Kulüp şifresi hatalı. Güncel VIP şifresini @mehmet_para üzerinden alın." };
+        }
+        try { sessionStorage.setItem(SESSION_VIP_UNLOCK_KEY, "1"); } catch (_) {}
+        return { ok: true, code };
+      }
 
       const validList = HANDLER_CODES.map(c => c.toUpperCase());
       if (!validList.includes(code)) {
@@ -1362,17 +1669,29 @@
       }
 
       markCodeUsed(code);
-      try { sessionStorage.setItem(SESSION_UNLOCK_KEY, "1"); } catch (_) {}
+      try { sessionStorage.setItem(SESSION_RDP_UNLOCK_KEY, "1"); } catch (_) {}
       return { ok: true, code };
     }
 
-    function initUnlock() {
+    function initRdpUnlock() {
       try {
-        if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1") return true;
+        if (sessionStorage.getItem(SESSION_RDP_UNLOCK_KEY) === "1") return true;
       } catch (_) {}
       const keyParam = urlParams.get("key") || urlParams.get("pass") || "";
-      if (keyParam) {
-        const res = consumeCodeIfValid(keyParam);
+      if (keyParam && lockedStage !== "vip") {
+        const res = verifyAndConsumeCode(keyParam, "rdp");
+        if (res.ok) return true;
+      }
+      return false;
+    }
+
+    function initVipUnlock() {
+      try {
+        if (sessionStorage.getItem(SESSION_VIP_UNLOCK_KEY) === "1") return true;
+      } catch (_) {}
+      const keyParam = urlParams.get("key") || urlParams.get("pass") || "";
+      if (keyParam && lockedStage === "vip") {
+        const res = verifyAndConsumeCode(keyParam, "vip");
         if (res.ok) return true;
       }
       return false;
@@ -1403,7 +1722,7 @@
         const raw = sessionStorage.getItem(STORE_KEY);
         if (!raw) return;
         const p = JSON.parse(raw);
-        if (p.stage === "ftd" || p.stage === "rdp") store.stage = p.stage;
+        if (p.stage === "ftd" || p.stage === "rdp" || p.stage === "vip") store.stage = p.stage;
         if (GAMES.some(g => g.id === p.gameId)) store.gameId = p.gameId;
         if (Number(p.amount) >= 500) store.amount = Number(p.amount);
         if (Number(p.view) >= 1 && Number(p.view) <= 3) store.view = Number(p.view);
@@ -1423,7 +1742,7 @@
         stage: store.stage,
         game: store.gameId,
         amount: store.amount,
-        rdp_step: store.stage === "rdp" ? store.rdpIdx + 1 : null,
+        rdp_step: isSeriesStage() ? store.rdpIdx + 1 : null,
         ...store.tracking,
         ...extra
       };
@@ -1451,18 +1770,18 @@
       return GAMES.find(g => g.id === store.gameId) || GAMES[0];
     }
 
-    function isRdpLocked() {
-      return store.stage === "rdp" && !store.unlocked;
-    }
-
     function dispatch(action) {
       playClickSound();
       if (action.type === "SET_STAGE") {
-        store.stage = action.stage === "rdp" ? "rdp" : "ftd";
+        const s = action.stage;
+        store.stage = (s === "rdp" || s === "vip") ? s : "ftd";
         store.ftdIdx = 0;
         store.rdpIdx = 0;
+        if (store.stage === "vip" && store.amount < 2000) {
+          store.amount = 2000;
+        }
         document.getElementById("lock-err").classList.remove("show");
-        if (isRdpLocked() && store.view > 1) store.view = 1;
+        if (isStageLocked() && store.view > 1) store.view = 1;
         persistStore();
         renderAll();
         emitTelemetry("stage_changed");
@@ -1474,14 +1793,15 @@
         renderAll();
         emitTelemetry("game_selected");
       } else if (action.type === "SELECT_AMOUNT") {
-        store.amount = Math.max(500, Number(action.amount) || 500);
+        const minAmt = isVipStage() ? 2000 : 500;
+        store.amount = Math.max(minAmt, Number(action.amount) || minAmt);
         persistStore();
         renderAll();
         emitTelemetry("amount_selected");
       } else if (action.type === "NAVIGATE") {
         const nextView = Number(action.view);
         if (nextView < 1 || nextView > 3) return;
-        if (nextView > 1 && isRdpLocked()) {
+        if (nextView > 1 && isStageLocked()) {
           const inp = document.getElementById("lock-input");
           if (inp) inp.focus();
           return;
@@ -1496,50 +1816,61 @@
     function submitCode() {
       const inp = document.getElementById("lock-input");
       const err = document.getElementById("lock-err");
-      const res = consumeCodeIfValid(inp.value);
+      const res = verifyAndConsumeCode(inp.value, store.stage);
 
       if (res.ok) {
-        store.unlocked = true;
+        if (isVipStage()) store.vipUnlocked = true;
+        else store.rdpUnlocked = true;
         err.classList.remove("show");
         inp.value = "";
         vibrateDevice(30);
         renderAll();
-        emitTelemetry("rdp_code_activated", { used_code: res.code });
+        emitTelemetry("series_code_activated", { used_code: res.code, stage: store.stage });
         triggerJackpot({
-          badge: "RDP AÇILDI",
+          badge: isVipStage() ? "VIP KULÜP AÇILDI" : "RDP AÇILDI",
           game: `${getActiveGame().name} • 10 Sinyal`,
-          who: "VIP Seri Aktif",
-          prize: `${store.amount} ₺`
+          who: isVipStage() ? "VIP Altın Seri Aktif" : "Devam Serisi Aktif",
+          prize: `${store.amount.toLocaleString("tr-TR")} ₺`
         }, true);
       } else {
         beep(240, 0.18, "sawtooth", 0, 0.14);
         err.textContent = res.reason;
         err.classList.add("show");
         inp.focus();
-        emitTelemetry("rdp_code_denied", { reason: res.reason });
+        emitTelemetry("series_code_denied", { reason: res.reason, stage: store.stage });
       }
     }
 
+    function getCurrentSignalObj(game) {
+      if (!isSeriesStage()) {
+        return game.ftd[store.ftdIdx % game.ftd.length];
+      }
+      if (isVipStage()) {
+        return game.vip[store.rdpIdx % game.vip.length];
+      }
+      return game.rdp[store.rdpIdx % game.rdp.length];
+    }
+
     function buildSignalSvg(game, obj) {
+      const vipMode = isVipStage();
       if (game.id === "aviator") {
         const mult = obj.mult || "1.65x";
+        const strokeGrad = vipMode
+          ? `<stop offset="0%" stop-color="#f59e0b"/><stop offset="55%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f43f5e"/>`
+          : `<stop offset="0%" stop-color="#22d3ee"/><stop offset="55%" stop-color="#34d399"/><stop offset="100%" stop-color="#fbbf24"/>`;
         return `
           <svg width="260" height="122" viewBox="0 0 260 122" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="22" y1="100" x2="238" y2="100" stroke="rgba(34,211,238,0.28)" stroke-width="1.5"/>
-            <line x1="22" y1="18" x2="22" y2="100" stroke="rgba(34,211,238,0.28)" stroke-width="1.5"/>
-            <path d="M22 98 C 85 92, 148 60, 216 22" stroke="url(#vLine)" stroke-width="3.8" stroke-linecap="round"/>
-            <path d="M22 98 C 85 92, 148 60, 216 22 L 216 100 L 22 100 Z" fill="url(#vArea)" opacity="0.32"/>
-            <circle cx="216" cy="22" r="7" fill="#fbbf24" stroke="#ec4899" stroke-width="2.5"/>
-            <rect x="36" y="18" width="88" height="32" rx="8" fill="#10162b" stroke="#22d3ee"/>
-            <text x="80" y="39" text-anchor="middle" fill="#fde047" font-size="15" font-weight="900">${mult}</text>
+            <line x1="22" y1="100" x2="238" y2="100" stroke="${vipMode ? "rgba(251,191,36,0.3)" : "rgba(34,211,238,0.28)"}" stroke-width="1.5"/>
+            <line x1="22" y1="18" x2="22" y2="100" stroke="${vipMode ? "rgba(251,191,36,0.3)" : "rgba(34,211,238,0.28)"}" stroke-width="1.5"/>
+            <path d="M22 98 C 85 92, 148 60, 216 22" stroke="url(#vLine)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M22 98 C 85 92, 148 60, 216 22 L 216 100 L 22 100 Z" fill="url(#vArea)" opacity="0.34"/>
+            <circle cx="216" cy="22" r="7.5" fill="#fef08a" stroke="${vipMode ? "#f43f5e" : "#22d3ee"}" stroke-width="2.5"/>
+            <rect x="34" y="16" width="96" height="34" rx="9" fill="#120c14" stroke="${vipMode ? "#fef08a" : "#22d3ee"}"/>
+            <text x="82" y="38" text-anchor="middle" fill="${vipMode ? "#fef08a" : "#fde047"}" font-size="15" font-weight="900">${mult}</text>
             <defs>
-              <linearGradient id="vLine" x1="22" y1="98" x2="216" y2="22" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#22d3ee"/>
-                <stop offset="55%" stop-color="#34d399"/>
-                <stop offset="100%" stop-color="#fbbf24"/>
-              </linearGradient>
+              <linearGradient id="vLine" x1="22" y1="98" x2="216" y2="22" gradientUnits="userSpaceOnUse">${strokeGrad}</linearGradient>
               <linearGradient id="vArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="0%" stop-color="${vipMode ? "#fbbf24" : "#22d3ee"}"/>
                 <stop offset="100%" stop-color="transparent"/>
               </linearGradient>
             </defs>
@@ -1558,9 +1889,9 @@
           const ok = safeSet.has(i);
           cells += `
             <rect x="${x}" y="${y}" width="23" height="18" rx="4"
-              fill="${ok ? "rgba(52, 211, 153, 0.28)" : "#10162b"}"
-              stroke="${ok ? "#34d399" : "rgba(168, 85, 247, 0.3)"}" stroke-width="1.4"/>
-            ${ok ? `<circle cx="${x + 11.5}" cy="${y + 9}" r="3.8" fill="#fbbf24"/>` : ""}
+              fill="${ok ? (vipMode ? "rgba(251, 191, 36, 0.28)" : "rgba(52, 211, 153, 0.28)") : "#10162b"}"
+              stroke="${ok ? (vipMode ? "#fef08a" : "#34d399") : "rgba(148, 163, 184, 0.24)"}" stroke-width="1.5"/>
+            ${ok ? `<circle cx="${x + 11.5}" cy="${y + 9}" r="4" fill="${vipMode ? "#f43f5e" : "#fbbf24"}"/>` : ""}
           `;
         }
         return `<svg width="260" height="124" viewBox="0 0 260 124" fill="none" xmlns="http://www.w3.org/2000/svg">${cells}</svg>`;
@@ -1570,14 +1901,14 @@
         const col = obj.col || "SOL";
         return `
           <svg width="260" height="122" viewBox="0 0 260 122" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="16" width="56" height="34" rx="8" fill="${col.startsWith("SOL") ? "rgba(52,211,153,0.26)" : "#10162b"}" stroke="${col.startsWith("SOL") ? "#34d399" : "rgba(34,211,238,0.28)"}"/>
-            <rect x="102" y="16" width="56" height="34" rx="8" fill="${col.startsWith("ORTA") ? "rgba(52,211,153,0.26)" : "#10162b"}" stroke="${col.startsWith("ORTA") ? "#34d399" : "rgba(34,211,238,0.28)"}"/>
-            <rect x="174" y="16" width="56" height="34" rx="8" fill="${col.startsWith("SAĞ") ? "rgba(52,211,153,0.26)" : "#10162b"}" stroke="${col.startsWith("SAĞ") ? "#34d399" : "rgba(34,211,238,0.28)"}"/>
+            <rect x="30" y="16" width="56" height="34" rx="8" fill="${col.startsWith("SOL") ? "rgba(251,191,36,0.25)" : "#10162b"}" stroke="${col.startsWith("SOL") ? "#fef08a" : "rgba(148,163,184,0.25)"}"/>
+            <rect x="102" y="16" width="56" height="34" rx="8" fill="${col.startsWith("ORTA") ? "rgba(251,191,36,0.25)" : "#10162b"}" stroke="${col.startsWith("ORTA") ? "#fef08a" : "rgba(148,163,184,0.25)"}"/>
+            <rect x="174" y="16" width="56" height="34" rx="8" fill="${col.startsWith("SAĞ") ? "rgba(251,191,36,0.25)" : "#10162b"}" stroke="${col.startsWith("SAĞ") ? "#fef08a" : "rgba(148,163,184,0.25)"}"/>
             <text x="58" y="37" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">SOL</text>
             <text x="130" y="37" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">ORTA</text>
             <text x="202" y="37" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">SAĞ</text>
-            <rect x="30" y="66" width="200" height="34" rx="8" fill="rgba(168,85,247,0.2)" stroke="#a855f7"/>
-            <text x="130" y="87" text-anchor="middle" fill="#fde047" font-size="12" font-weight="900">ROTA: ${col}</text>
+            <rect x="20" y="66" width="220" height="34" rx="8" fill="${vipMode ? "rgba(244,63,94,0.18)" : "rgba(168,85,247,0.2)"}" stroke="${vipMode ? "#fef08a" : "#a855f7"}"/>
+            <text x="130" y="87" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="900">ROTA: ${col}</text>
           </svg>
         `;
       }
@@ -1588,29 +1919,36 @@
       return `
         <svg width="260" height="122" viewBox="0 0 260 122" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(70, 6)">
-            <rect x="6" y="8" width="108" height="58" rx="6" fill="#10162b" stroke="#22d3ee" stroke-width="2"/>
-            <line x1="60" y1="92" x2="${cx}" y2="${cy}" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 4"/>
-            <circle cx="${cx}" cy="${cy}" r="8" fill="#34d399" stroke="#fbbf24" stroke-width="2"/>
+            <rect x="6" y="8" width="108" height="58" rx="6" fill="#10162b" stroke="${vipMode ? "#fef08a" : "#22d3ee"}" stroke-width="2"/>
+            <line x1="60" y1="92" x2="${cx}" y2="${cy}" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="4 4"/>
+            <circle cx="${cx}" cy="${cy}" r="8" fill="#fef08a" stroke="#f43f5e" stroke-width="2.2"/>
             <circle cx="60" cy="94" r="5.5" fill="#f8fafc"/>
           </g>
-          <text x="130" y="114" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">HEDEF: ${spot}</text>
+          <text x="130" y="114" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="900">HEDEF: ${spot}</text>
         </svg>
       `;
     }
 
     function renderTerminal() {
       const game = getActiveGame();
-      document.getElementById("sig-game-meta").textContent = `${game.name.toUpperCase()} • ${store.amount} ₺`;
-      document.getElementById("sig-loc").textContent = `${game.findHint} • Bakiye: ${store.amount} ₺`;
+      const isVip = isVipStage();
+      const labelStage = isVip ? "VIP KULÜP" : (store.stage === "rdp" ? "RDP" : "FTD");
+      document.getElementById("term-card-title").textContent = isVip
+        ? "👑 VIP Keskin Sinyal Terminali"
+        : "Sinyal Radar Terminali";
+      document.getElementById("sig-game-meta").textContent = `${game.name.toUpperCase()} • ${store.amount.toLocaleString("tr-TR")} ₺ (${labelStage})`;
+      document.getElementById("sig-loc").textContent = `${game.findHint} • Bakiye: ${store.amount.toLocaleString("tr-TR")} ₺`;
 
       const bar = document.getElementById("rdp-bar");
       const milestone = document.getElementById("milestone-card");
+      const vipSpec = document.getElementById("sig-vip-spec");
       const btn = document.getElementById("sig-action-btn");
 
-      if (store.stage === "ftd") {
+      if (!isSeriesStage()) {
         bar.classList.remove("show");
         milestone.classList.remove("show");
-        const item = game.ftd[store.ftdIdx % game.ftd.length];
+        vipSpec.classList.remove("show");
+        const item = getCurrentSignalObj(game);
         document.getElementById("sig-header-sub").textContent = "İlk yatırım (min. 500 ₺) öncesi örnek sinyal ön izlemesi";
         document.getElementById("sig-counter-pill").textContent = `Ön İzleme ${store.ftdIdx + 1}/2`;
         document.getElementById("sig-stage").innerHTML = buildSignalSvg(game, item);
@@ -1622,16 +1960,26 @@
 
       bar.classList.add("show");
       const num = store.rdpIdx + 1;
-      const item = game.rdp[store.rdpIdx];
+      const item = getCurrentSignalObj(game);
+      const tagPrefix = isVip ? "VIP" : "RDP";
 
-      document.getElementById("sig-header-sub").textContent = "RDP • Tek kullanımlık şifre ile 10 sinyal aktif";
-      document.getElementById("sig-counter-pill").textContent = `RDP ${num} / 10`;
+      if (isVip && item.spec) {
+        vipSpec.classList.add("show");
+        vipSpec.textContent = item.spec;
+      } else {
+        vipSpec.classList.remove("show");
+      }
+
+      document.getElementById("sig-header-sub").textContent = isVip
+        ? "VIP Kulüp • Keskin 10 VIP sinyal serisi aktif"
+        : "RDP • Tek kullanımlık şifre ile 10 sinyal aktif";
+      document.getElementById("sig-counter-pill").textContent = `${tagPrefix} ${num} / 10`;
       document.getElementById("rdp-count-txt").textContent = `Sinyal ${num} / 10`;
       document.getElementById("rdp-fill").style.width = `${num * 10}%`;
 
-      if (num <= 3) document.getElementById("rdp-phase-txt").textContent = "Aşama 1 / 3 • Başlangıç";
-      else if (num <= 7) document.getElementById("rdp-phase-txt").textContent = "Aşama 2 / 3 • Orta Seri";
-      else document.getElementById("rdp-phase-txt").textContent = "Aşama 3 / 3 • Final Bloğu";
+      if (num <= 3) document.getElementById("rdp-phase-txt").textContent = isVip ? "VIP Blok 1 / 3 • Başlangıç" : "Aşama 1 / 3 • Başlangıç";
+      else if (num <= 7) document.getElementById("rdp-phase-txt").textContent = isVip ? "VIP Blok 2 / 3 • Altın Seri" : "Aşama 2 / 3 • Orta Seri";
+      else document.getElementById("rdp-phase-txt").textContent = isVip ? "VIP Blok 3 / 3 • Zirve Final" : "Aşama 3 / 3 • Final Bloğu";
 
       document.getElementById("sig-stage").innerHTML = buildSignalSvg(game, item);
       document.getElementById("sig-title").textContent = item.title;
@@ -1639,12 +1987,12 @@
 
       if (num === 5) {
         milestone.classList.add("show");
-        document.getElementById("milestone-title").textContent = "5 / 10 Sinyal Tamamlandı";
-        document.getElementById("milestone-desc").textContent = "Serinin yarısına geldiniz. Kalan 5 sinyali açabilir veya sonraki RDP adımı için hazırlanabilirsiniz.";
+        document.getElementById("milestone-title").textContent = `5 / 10 ${tagPrefix} Sinyali Tamamlandı`;
+        document.getElementById("milestone-desc").textContent = "Serinin yarısına geldiniz. Kalan 5 sinyali açabilir veya sonraki adım için hazırlanabilirsiniz.";
       } else if (num === 10) {
         milestone.classList.add("show");
-        document.getElementById("milestone-title").textContent = "10 / 10 RDP Serisi Tamamlandı";
-        document.getElementById("milestone-desc").textContent = "Bu tek kullanımlık şifreyle 10 sinyali tamamladınız. Yeni 10 sinyal için yeni RDP yatırımı yapıp @mehmet_para'dan yeni şifre isteyin.";
+        document.getElementById("milestone-title").textContent = `10 / 10 ${tagPrefix} Serisi Tamamlandı`;
+        document.getElementById("milestone-desc").textContent = "Bu seri tamamlandı. Yeni 10 sinyal için yeni yatırım yapıp @mehmet_para'dan yeni şifre isteyin.";
       } else {
         milestone.classList.remove("show");
       }
@@ -1652,16 +2000,16 @@
       if (store.simulating) {
         btn.textContent = "Radar Taranıyor...";
       } else if (num < 10) {
-        btn.textContent = `Sonraki RDP Sinyalini Aç (${num + 1} / 10) →`;
+        btn.textContent = `Sonraki ${tagPrefix} Sinyalini Aç (${num + 1} / 10) →`;
       } else {
-        btn.textContent = "10/10 Tamamlandı • Yeni RDP Döngüsüne Geç →";
+        btn.textContent = `10/10 Tamamlandı • Yeni ${tagPrefix} Döngüsüne Geç →`;
       }
     }
 
     function runRoundSimulation() {
       if (store.simulating) return;
 
-      if (store.stage === "rdp" && store.rdpIdx >= 9) {
+      if (isSeriesStage() && store.rdpIdx >= 9) {
         playClickSound();
         dispatch({ type: "NAVIGATE", view: 3 });
         return;
@@ -1673,43 +2021,44 @@
       const meta = document.getElementById("sig-status-meta");
       const btn = document.getElementById("sig-action-btn");
       scan.classList.add("active");
-      meta.textContent = "⟳ RADAR ANALİZİ";
-      meta.style.color = "#fde047";
+      meta.textContent = isVipStage() ? "⟳ VIP ANALİZ" : "⟳ RADAR ANALİZİ";
+      meta.style.color = "#fef08a";
       btn.disabled = true;
 
       setTimeout(() => {
-        if (store.stage === "ftd") {
+        if (!isSeriesStage()) {
           store.ftdIdx = (store.ftdIdx + 1) % getActiveGame().ftd.length;
           emitTelemetry("ftd_preview_cycled");
           playReadySound();
         } else if (store.rdpIdx < 9) {
           store.rdpIdx += 1;
           const nextNum = store.rdpIdx + 1;
+          const tagPrefix = isVipStage() ? "VIP" : "RDP";
           if (nextNum === 5) {
-            emitTelemetry("rdp_halfway_5_of_10");
+            emitTelemetry("series_halfway_5_of_10", { stage: store.stage });
             triggerJackpot({
-              badge: "5 / 10 SERİ",
-              game: `${getActiveGame().name} • RDP`,
+              badge: `5 / 10 ${tagPrefix}`,
+              game: `${getActiveGame().name} • ${tagPrefix}`,
               who: "Yarı Seri Hedefi",
-              prize: `+${(store.amount * 3.4).toLocaleString("tr-TR")} ₺`
+              prize: `+${(store.amount * (isVipStage() ? 4.5 : 3.4)).toLocaleString("tr-TR")} ₺`
             }, true);
           } else if (nextNum === 10) {
-            emitTelemetry("rdp_completed_10_of_10");
+            emitTelemetry("series_completed_10_of_10", { stage: store.stage });
             triggerJackpot({
-              badge: "JACKPOT 10/10",
-              game: `${getActiveGame().name} • RDP`,
+              badge: `JACKPOT 10/10 ${tagPrefix}`,
+              game: `${getActiveGame().name} • ${tagPrefix}`,
               who: "Seri Tamamlandı",
-              prize: `+${(store.amount * 6.8).toLocaleString("tr-TR")} ₺`
+              prize: `+${(store.amount * (isVipStage() ? 8.2 : 6.8)).toLocaleString("tr-TR")} ₺`
             }, true);
           } else {
             playReadySound();
           }
-          emitTelemetry("rdp_signal_opened", { signal_index: nextNum });
+          emitTelemetry("series_signal_opened", { signal_index: nextNum, stage: store.stage });
         }
         store.simulating = false;
         scan.classList.remove("active");
-        meta.textContent = "● RADAR HAZIR";
-        meta.style.color = "var(--emerald)";
+        meta.textContent = isVipStage() ? "● VIP HAZIR" : "● RADAR HAZIR";
+        meta.style.color = isVipStage() ? "#fef08a" : "var(--emerald)";
         btn.disabled = false;
         persistStore();
         vibrateDevice(20);
@@ -1734,41 +2083,53 @@
     function buildSupportMsg() {
       const game = getActiveGame();
       const extraTag = store.tracking.utm_campaign ? ` [${store.tracking.utm_campaign}]` : "";
-      if (store.stage === "rdp") {
-        return `Selam, RDP devam adımı için ${game.name} (${store.amount} ₺) seçtim. Yeni tek kullanımlık RDP şifresi için bilgi almak istiyorum.${extraTag}`;
+      if (isVipStage()) {
+        return `Selam, VIP Kulüp bölümü için ${game.name} (${store.amount.toLocaleString("tr-TR")} ₺) seçtim. VIP keskin 10 sinyallik erişim şifresi için yazıyorum.${extraTag}`;
       }
-      return `Selam, FTD ilk yatırım (${store.amount} ₺) için ${game.name} seçtim. Yatırım sonrası tek kullanımlık RDP şifresi için yazıyorum.${extraTag}`;
+      if (store.stage === "rdp") {
+        return `Selam, RDP devam adımı için ${game.name} (${store.amount.toLocaleString("tr-TR")} ₺) seçtim. Yeni tek kullanımlık RDP şifresi için bilgi almak istiyorum.${extraTag}`;
+      }
+      return `Selam, FTD ilk yatırım (${store.amount.toLocaleString("tr-TR")} ₺) için ${game.name} seçtim. Yatırım sonrası tek kullanımlık RDP şifresi için yazıyorum.${extraTag}`;
     }
 
     function renderAccessView() {
       const game = getActiveGame();
+      const isVip = isVipStage();
       const isRdp = store.stage === "rdp";
-      document.getElementById("cta-pill").textContent = `${store.amount} ₺ • ${isRdp ? "RDP" : "FTD"}`;
+      const badgeTxt = isVip ? "VIP KULÜP" : (isRdp ? "RDP" : "FTD");
+      document.getElementById("cta-pill").textContent = `${store.amount.toLocaleString("tr-TR")} ₺ • ${badgeTxt}`;
 
-      document.getElementById("cta-title").textContent = isRdp
-        ? "Yeni 10 Sinyal Döngüsü (RDP)"
-        : "1. Adım: İlk Yatırım ve RDP Şifresi";
-
-      document.getElementById("cta-sub").textContent = isRdp
-        ? "Yeni 10 sinyallik paketi aktif tutmak için devam yatırımınızı tamamlayın."
-        : "İlk yatırım (min. 500 ₺) sonrası @mehmet_para size tek kullanımlık RDP şifresini verir.";
-
-      document.getElementById("checklist").innerHTML = isRdp
-        ? `
-          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount} ₺</strong> devam yatırımını (RDP) tamamlayın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
+      if (isVip) {
+        document.getElementById("cta-title").textContent = "👑 VIP Kulüp • Özel Erişim ve Şifre";
+        document.getElementById("cta-sub").textContent = "VIP yüksek limitli 10 sinyallik paketi aktif tutmak için yatırımınızı tamamlayın.";
+        document.getElementById("checklist").innerHTML = `
+          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount.toLocaleString("tr-TR")} ₺</strong> VIP yatırımınızı tamamlayın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
+          <div class="step-item"><span class="step-num">2</span><span><strong>@mehmet_para</strong> VIP destek hattına hazır mesajı göndererek 10 sinyallik VIP şifrenizi alın.</span></div>
+        `;
+      } else if (isRdp) {
+        document.getElementById("cta-title").textContent = "Yeni 10 Sinyal Döngüsü (RDP)";
+        document.getElementById("cta-sub").textContent = "Yeni 10 sinyallik paketi aktif tutmak için devam yatırımınızı tamamlayın.";
+        document.getElementById("checklist").innerHTML = `
+          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount.toLocaleString("tr-TR")} ₺</strong> devam yatırımını (RDP) tamamlayın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
           <div class="step-item"><span class="step-num">2</span><span><strong>@mehmet_para</strong> destek hattına yazarak yeni tek kullanımlık 10 sinyallik şifrenizi alın.</span></div>
-        `
-        : `
-          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount} ₺</strong> ilk yatırımınızı (FTD) yapın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
+        `;
+      } else {
+        document.getElementById("cta-title").textContent = "1. Adım: İlk Yatırım ve RDP Şifresi";
+        document.getElementById("cta-sub").textContent = "İlk yatırım (min. 500 ₺) sonrası @mehmet_para size tek kullanımlık RDP şifresini verir.";
+        document.getElementById("checklist").innerHTML = `
+          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount.toLocaleString("tr-TR")} ₺</strong> ilk yatırımınızı (FTD) yapın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
           <div class="step-item"><span class="step-num">2</span><span>Yatırım sonrası <strong>@mehmet_para</strong> hesabına yazarak tek kullanımlık 10 sinyallik RDP şifrenizi alın.</span></div>
         `;
+      }
 
       const href = buildRefUrl();
       const ctaBtn = document.getElementById("ref-cta-btn");
       ctaBtn.href = href;
-      ctaBtn.textContent = isRdp ? `RDP Yatırımına Geç (${store.amount} ₺) →` : `İlk Adıma Geç (${store.amount} ₺) →`;
+      ctaBtn.textContent = isVip
+        ? `VIP Kulüp Bağlantısına Geç (${store.amount.toLocaleString("tr-TR")} ₺) →`
+        : (isRdp ? `RDP Yatırımına Geç (${store.amount.toLocaleString("tr-TR")} ₺) →` : `İlk Adıma Geç (${store.amount.toLocaleString("tr-TR")} ₺) →`);
 
-      document.getElementById("sheet-badge").textContent = `${store.amount} ₺ • ${game.name}`;
+      document.getElementById("sheet-badge").textContent = `${store.amount.toLocaleString("tr-TR")} ₺ • ${game.name}`;
       document.getElementById("sheet-ref-link").href = href;
       document.getElementById("msg-preview").textContent = `"${buildSupportMsg()}"`;
     }
@@ -1785,50 +2146,70 @@
 
     function renderAll() {
       const game = getActiveGame();
+      const isVip = isVipStage();
       const isRdp = store.stage === "rdp";
+
+      document.body.classList.toggle("vip-theme", isVip);
 
       const soundBtn = document.getElementById("btn-sound");
       soundBtn.textContent = store.soundEnabled ? "🔊 Ses" : "🔇 Kapalı";
       soundBtn.classList.toggle("muted", !store.soundEnabled);
 
-      document.getElementById("header-geo").textContent = isRdp ? "TR • RDP 10 Sinyal • AKTİF" : "TR • TRY (₺) • AKTİF";
+      document.getElementById("header-geo").textContent = isVip
+        ? "TR • VIP KULÜP 👑 • TRY (₺)"
+        : (isRdp ? "TR • RDP 10 Sinyal • AKTİF" : "TR • TRY (₺) • AKTİF");
 
       const banner = document.getElementById("deep-banner");
       const tabs = document.getElementById("stage-tabs");
       if (isLockedByUrl) {
         tabs.classList.add("hidden");
         banner.classList.add("show");
-        document.getElementById("deep-banner-text").textContent = isRdp ? "Devam Serisi Aktif" : "Yeni Üye Başlangıç Akışı";
-        document.getElementById("deep-banner-chip").textContent = isRdp ? "RDP • 10 SİNYAL" : "FTD • MİN 500 ₺";
+        document.getElementById("deep-banner-text").textContent = isVip
+          ? "VIP Oyuncu Bölümü Aktif"
+          : (isRdp ? "Devam Serisi Aktif" : "Yeni Üye Başlangıç Akışı");
+        document.getElementById("deep-banner-chip").textContent = isVip
+          ? "VIP • 10 SİNYAL"
+          : (isRdp ? "RDP • 10 SİNYAL" : "FTD • MİN 500 ₺");
       } else {
         tabs.classList.remove("hidden");
         banner.classList.remove("show");
       }
 
-      document.getElementById("tab-ftd").classList.toggle("active", !isRdp);
+      document.getElementById("tab-ftd").classList.toggle("active", store.stage === "ftd");
       document.getElementById("tab-rdp").classList.toggle("active", isRdp);
-      document.getElementById("tab-rdp").textContent = store.unlocked ? "Devam Serisi (RDP ✓)" : "Devam Serisi (RDP 🔒)";
+      document.getElementById("tab-vip").classList.toggle("active", isVip);
+      document.getElementById("tab-rdp").textContent = store.rdpUnlocked ? "Seri (RDP ✓)" : "Seri (RDP 🔒)";
+      document.getElementById("tab-vip").textContent = store.vipUnlocked ? "VIP Kulüp ✓" : "VIP Kulüp 👑";
+
+      document.getElementById("vip-vault").classList.toggle("show", isVip);
 
       const lockCard = document.getElementById("lock-card");
       const cfgCard = document.getElementById("config-card");
-      if (isRdpLocked()) {
+      if (isStageLocked()) {
         lockCard.style.display = "flex";
         cfgCard.style.display = "none";
+        document.getElementById("lock-title").textContent = isVip
+          ? "VIP Kulüp Erişim Şifresi"
+          : "Tek Kullanımlık RDP Şifresi";
+        document.getElementById("lock-sub").innerHTML = isVip
+          ? "VIP 10 sinyallik özel seriyi açmak için VIP şifresini girin veya <strong>@mehmet_para</strong> üzerinden alın."
+          : "Her şifre tek bir 10 sinyallik seri içindir. Şifreyi <strong>@mehmet_para</strong> üzerinden alın.";
       } else {
         lockCard.style.display = "none";
         cfgCard.style.display = "flex";
       }
 
-      document.getElementById("config-sub").textContent = isRdp
-        ? "10 sinyallik devam serisi için oyun ve bütçe seçin"
-        : "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tek kullanımlık RDP şifresi açılır";
-      document.getElementById("slot-pill").textContent = isRdp ? "10 Sinyal Paketi" : "4 / 12 Slot";
+      document.getElementById("config-title").textContent = isVip ? "VIP Oyun ve Yüksek Kasa Planı" : "Oyun ve Bütçe Planı";
+      document.getElementById("config-sub").textContent = isVip
+        ? "VIP üyeler için 2.000 ₺ – 10.000 ₺ arası keskin 10 VIP sinyal planı"
+        : (isRdp ? "10 sinyallik devam serisi için oyun ve bütçe seçin" : "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tek kullanımlık RDP şifresi açılır");
+      document.getElementById("slot-pill").textContent = isVip ? "VIP 10 Sinyal" : (isRdp ? "10 Sinyal Paketi" : "4 / 12 Slot");
 
       document.getElementById("games-grid").innerHTML = GAMES.map(g => `
         <button class="game-tile ${g.id === store.gameId ? "active" : ""}" onclick="dispatch({ type: 'SELECT_GAME', gameId: '${g.id}' })">
           <div class="g-top">
             <span class="g-ico">${g.icon}</span>
-            <span class="g-tag">${g.tag}</span>
+            <span class="g-tag">${isVip ? "VIP" : g.tag}</span>
           </div>
           <div class="g-name">${g.name}</div>
           <div class="g-sub">${g.sub}</div>
@@ -1836,17 +2217,25 @@
         </button>
       `).join("");
 
-      document.getElementById("budget-amount").textContent = `${store.amount} ₺`;
-      document.getElementById("amount-row").innerHTML = AMOUNTS.map(val => `
-        <button class="amt-btn ${val === store.amount ? "active" : ""}" onclick="dispatch({ type: 'SELECT_AMOUNT', amount: ${val} })">${val} ₺</button>
+      const amtList = isVip ? AMOUNTS_VIP : AMOUNTS_STD;
+      document.getElementById("budget-lbl").textContent = isVip
+        ? "VIP Yatırım tutarı (Min. 2.000 ₺)"
+        : "Yatırım tutarı (Min. 500 ₺)";
+      document.getElementById("budget-amount").textContent = `${store.amount.toLocaleString("tr-TR")} ₺`;
+      document.getElementById("amount-row").innerHTML = amtList.map(val => `
+        <button class="amt-btn ${val === store.amount ? "active" : ""}" onclick="dispatch({ type: 'SELECT_AMOUNT', amount: ${val} })">${val.toLocaleString("tr-TR")} ₺</button>
       `).join("");
 
       const steps = store.amount >= 2000 ? 5 : 4;
-      const baseStep = Math.round((store.amount * 0.75) / steps);
+      const baseStep = Math.round((store.amount * (isVip ? 0.8 : 0.75)) / steps);
       const reserve = store.amount - baseStep * steps;
-      document.getElementById("m-step").textContent = `${baseStep} ₺`;
-      document.getElementById("m-reserve").textContent = `${reserve} ₺`;
-      document.getElementById("m-target").textContent = game.target;
+      document.getElementById("m-step").textContent = `${baseStep.toLocaleString("tr-TR")} ₺`;
+      document.getElementById("m-reserve").textContent = `${reserve.toLocaleString("tr-TR")} ₺`;
+      document.getElementById("m-target").textContent = isVip ? game.vipTarget : game.target;
+
+      document.getElementById("go-term-btn").textContent = isVip
+        ? "VIP Sinyal Terminaline Geç →"
+        : "Sinyal Radarına Geç →";
 
       renderViews();
       renderTerminal();
@@ -1906,9 +2295,11 @@
 
     store.tracking = extractTracking();
     hydrateStore();
-    store.unlocked = initUnlock();
+    store.rdpUnlocked = initRdpUnlock();
+    store.vipUnlocked = initVipUnlock();
 
     if (isLockedByUrl) store.stage = lockedStage;
+    if (isVipStage() && store.amount < 2000) store.amount = 2000;
 
     const pGame = (urlParams.get("game") || "").toLowerCase();
     if (GAMES.some(g => g.id === pGame)) store.gameId = pGame;
@@ -1917,7 +2308,7 @@
     if (pAmount >= 500) store.amount = pAmount;
 
     const pStep = Number(urlParams.get("step"));
-    if (pStep >= 1 && pStep <= 3 && !isRdpLocked()) store.view = pStep;
+    if (pStep >= 1 && pStep <= 3 && !isStageLocked()) store.view = pStep;
 
     persistStore();
     rotateFeed();
